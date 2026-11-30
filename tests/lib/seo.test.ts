@@ -30,6 +30,24 @@ describe('SEO canonical URL rules', () => {
     );
   });
 
+  it('redirects the legacy compatibility URL to the current guide permanently', () => {
+    const response = middleware(
+      new NextRequest('https://starfate.day/blog/love-compatibility-guide?utm_source=gsc'),
+    );
+
+    expect(response.status).toBe(301);
+    expect(response.headers.get('location')).toBe(
+      'https://starfate.day/blog/zodiac-compatibility-guide?utm_source=gsc',
+    );
+  });
+
+  it('leaves other paths untouched', () => {
+    const response = middleware(new NextRequest('https://starfate.day/blog/zodiac-compatibility-guide'));
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('location')).toBeNull();
+  });
+
   it('publishes only unique non-www URLs in the sitemap', () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
