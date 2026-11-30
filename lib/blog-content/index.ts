@@ -18,6 +18,9 @@ import { saturnReturn, lunarCalendarRule } from './saturn-lunar';
 import { ancientEgypt } from './ancient-egypt';
 import { medievalArt, starNameEtymology } from './medieval-starnames';
 import { islamicLegacy } from './islamic-legacy';
+import { myChineseZodiacSign } from './zodiac-sign-check';
+import { zodiacSignDates } from './zodiac-sign-dates';
+import { sajuTermsGuide } from './saju-terms';
 
 export type { BlogArticleContent } from './types';
 export { ARTICLE_UI } from './types';
@@ -49,6 +52,9 @@ export const BLOG_CONTENT: Record<string, BlogArticleContent> = {
   'zodiac-in-medieval-art': medievalArt,
   'star-name-etymology': starNameEtymology,
   'islamic-astronomy-legacy': islamicLegacy,
+  'my-chinese-zodiac-sign': myChineseZodiacSign,
+  'zodiac-sign-dates': zodiacSignDates,
+  'saju-terms-guide': sajuTermsGuide,
 };
 
 // Articles that are published and in the sitemap but kept out of the /blog

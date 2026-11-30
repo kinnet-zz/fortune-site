@@ -35,6 +35,7 @@ const CATEGORY = {
   data: { ko: '데이터 분석', en: 'Data analysis', zh: '数据分析', ja: 'データ分析' },
   history: { ko: '별자리 역사', en: 'Zodiac history', zh: '星座历史', ja: '星座の歴史' },
   calendar: { ko: '달력과 시간', en: 'Calendars & time', zh: '历法与时间', ja: '暦と時間' },
+  saju: { ko: '사주·명리', en: 'Saju & myeongri', zh: '四柱命理', ja: '四柱推命' },
 } satisfies Record<string, Record<Lang, string>>;
 
 type CategoryKey = keyof typeof CATEGORY;
@@ -506,6 +507,63 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       en: "The translations of the House of Wisdom, al-Khwarizmi, the Maragha observatory of 1259 and the Tusi couple, Ulugh Beg's Samarkand observations, the Toledo translations and the Alfonsine tables — the lineage of calculation Europe inherited.",
       zh: '智慧宫的翻译、花拉子米、1259年马拉盖天文台与图西双轮、乌鲁伯格在撒马尔罕的观测、托莱多翻译与阿方索星表，欧洲天文学继承的计算技术谱系。',
       ja: '知恵の館の翻訳、アル・フワーリズミー、1259年のマラーガ天文台とトゥースィーの対、ウルグ・ベクのサマルカンド観測、トレド翻訳とアルフォンソ表まで。ヨーロッパ天文学が受け継いだ計算技術の系譜。',
+    },
+  ),
+  article(
+    'my-chinese-zodiac-sign',
+    '2026-11-30',
+    9,
+    '🐉',
+    'calendar',
+    {
+      ko: '내 띠 확인하는 법 — 설날 기준과 입춘 기준, 12띠 연도 표',
+      en: 'How to find your animal sign — lunar new year, the start of spring, and a full year table',
+      zh: '如何确认自己的生肖——以春节为准还是立春为准，十二生肖年份表',
+      ja: '自分の干支を確かめる方法——旧正月と立春、十二支の年表',
+    },
+    {
+      ko: '2000년 1월생은 용띠가 아니고, 1996년 2월 초생은 쥐띠가 아니다. 띠가 바뀌는 진짜 기준과 1~2월 출생자가 자주 틀리는 네 가지 사례, 12띠 연도 표.',
+      en: 'Born in January 2000? You are not a dragon. Born in early February 1996? You are not a rat. The real boundary of the zodiac year, four common mistakes, and a full year table.',
+      zh: '2000年1月出生并不是属龙，1996年2月初出生也不是属鼠。生肖转换的真正基准、1至2月出生者常见的四个错误，以及十二生肖年份表。',
+      ja: '2000年1月生まれは龍年ではなく、1996年2月初め生まれはねずみ年ではない。干支が変わる本当の区切りと、1〜2月生まれが間違えやすい四つの例、十二支の年表。',
+    },
+  ),
+  article(
+    'zodiac-sign-dates',
+    '2026-11-30',
+    8,
+    '♈',
+    'basics',
+    {
+      ko: '12별자리 날짜와 경계일 총정리 — 생일로 내 별자리 찾기',
+      en: 'Zodiac sign dates and cusps — finding your sign from your birthday',
+      zh: '十二星座日期与交界日总整理——用生日找到自己的星座',
+      ja: '12星座の日付とカスプ——誕生日から自分の星座を探す',
+    },
+    {
+      ko: '3월 21일과 2월 19일 같은 경계일에 태어났다면 별자리가 달라질 수 있습니다. 12별자리 날짜 표, 경계일 처리법, 1월 1일·12월 25일·2월 29일생의 실제 별자리까지.',
+      en: 'Born on a cusp such as March 21 or February 19? Your sign can change with the year and the hour. Dates for all twelve signs, how cusps work, and the real sign for January 1, December 25 and February 29.',
+      zh: '出生在3月21日、2月19日等交界日的人，星座可能因年份和时刻而不同。十二星座日期表、交界日的处理方式，以及1月1日、12月25日、2月29日出生者的实际星座。',
+      ja: '3月21日や2月19日のようなカスプに生まれた人は、年と時刻で星座が変わります。12星座の日付表、カスプの扱い、1月1日・12月25日・2月29日生まれの実際の星座まで。',
+    },
+  ),
+  article(
+    'saju-terms-guide',
+    '2026-11-30',
+    11,
+    '🧭',
+    'saju',
+    {
+      ko: '사주 용어 정리 — 식신, 정관, 용신, 대운이 무슨 말인지',
+      en: 'Saju vocabulary explained — sipsin, yongsin, daeun and the rest',
+      zh: '四柱用语整理——食神、正官、用神、大运到底是什么',
+      ja: '四柱推命の用語整理——食神・正官・用神・大運とは何か',
+    },
+    {
+      ko: '상담을 받고 나면 남는 말들, 식신·정관·편재·용신·대운·신살. 십신 열 가지 관계표와 함께 각 용어가 실제로 무엇을 가리키는지, 상담 전에 알아두면 좋은 태도까지 정리했습니다.',
+      en: 'The words left after a consultation — sipsin, jeonggwan, yongsin, daeun, sinsal. A table of the ten relations, what each term actually points to, and how to use a reading without handing over the decision.',
+      zh: '咨询之后留下的那些词——食神、正官、偏财、用神、大运、神煞。十神关系表、每个用语实际指什么，以及咨询前值得了解的态度。',
+      ja: '鑑定のあとに残る言葉、食神・正官・偏財・用神・大運・神煞。十神の関係表と各用語が実際に何を指すのか、鑑定前に知っておきたい姿勢まで。',
     },
   ),
 ];

@@ -26,6 +26,8 @@ const COPY: Record<Lang, {
   linkHow: string;
   linkZodiac: string;
   linkFortune: string;
+  deepTitle: string;
+  deepParagraphs: string[];
 }> = {
   ko: {
     backToBlog: '블로그 목록으로',
@@ -44,6 +46,13 @@ const COPY: Record<Lang, {
     linkHow: '운세를 건강하게 읽는 법',
     linkZodiac: '12별자리 상세 가이드',
     linkFortune: '생년월일 맞춤 운세',
+    deepTitle: '오늘의 운세는 무엇을 보고 쓰나요',
+    deepParagraphs: [
+      '별자리마다 원소와 지배 행성이 정해져 있습니다. 양자리·사자자리·사수자리는 불, 황소·처녀·염소는 땅, 쌍둥이·천칭·물병은 공기, 게·전갈·물고기는 물입니다. 지배 행성은 양자리와 전갈이 화성, 황소와 천칭이 금성, 사자와 게가 태양과 달처럼 서로 다릅니다. 이 페이지의 문장은 그날의 날짜와 각 별자리의 원소·지배 행성을 함께 놓고, 매일 KST 자정 이후 새로 만듭니다. 그래서 어제와 오늘의 문장이 같지 않고, 점수도 매일 달라집니다.',
+      '점수는 55점에서 95점 사이에서 나옵니다. 100점 만점의 성적표가 아니라 하루의 흐름이 얼마나 순조로운지를 나타내는 눈금입니다. 90점대여도 중요한 계약을 검토 없이 서두를 이유가 되지 않고, 60점대여도 하던 일을 멈출 이유가 되지 않습니다. 점수 하나보다 네 항목(종합·연애·금전·직업·건강)의 문장이 서로 다른 방향을 가리키는지를 보는 편이 훨씬 쓸모 있습니다. 예를 들어 직업운은 좋은데 금전운이 낮다면, 일은 밀고 돈이 나가는 결정은 미루라는 뜻으로 읽을 수 있습니다.',
+      '같은 별자리인데 사람마다 다르게 느껴지는 이유는 태양 별자리만으로 사람이 정해지지 않기 때문입니다. 달 별자리는 감정 반응을, 상승 별자리는 첫인상과 생활 방식을 담당합니다. 이 페이지는 태양 별자리를 기준으로 쓴 공통 문장이므로, 자신의 달·상승 별자리까지 알고 있다면 그 두 가지를 함께 겹쳐 읽을 때 더 구체적인 해석이 됩니다. 날짜별 점수를 며칠 모아 보면 자신이 어떤 요일과 상황에서 흔들리는지도 보입니다.',
+      '이 페이지의 운세는 오락과 자기성찰을 위한 참고 문장이며, 실제 사건을 예측하거나 투자·치료·법률 판단을 대신하지 않습니다.',
+    ],
   },
   en: {
     backToBlog: 'Back to the blog',
@@ -62,6 +71,13 @@ const COPY: Record<Lang, {
     linkHow: 'How to read a fortune well',
     linkZodiac: 'Full guide to the 12 signs',
     linkFortune: 'Fortune from your birth date',
+    deepTitle: "What today's reading is built from",
+    deepParagraphs: [
+      'Every sign has an element and a ruling planet. Aries, Leo and Sagittarius are fire; Taurus, Virgo and Capricorn are earth; Gemini, Libra and Aquarius are air; Cancer, Scorpio and Pisces are water. The ruling planets differ too — Mars for Aries and Scorpio, Venus for Taurus and Libra, the Sun and Moon for Leo and Cancer. The sentences on this page are written fresh after midnight KST each day from the date and the sign\'s element and ruler, so yesterday\'s wording and score are not repeated.',
+      'Scores fall between 55 and 95. It is not a report card out of 100 but a reading of how smooth the day\'s current is. A high score is no reason to sign an important contract without reading it, and a low one is no reason to stop work you already planned. Reading whether the five sections point in different directions is far more useful than the number alone.',
+      'Two people with the same sign feel different things because a sun sign alone does not define a person. The moon sign carries emotional reactions and the rising sign carries first impressions and daily habits. This page writes for the sun sign, so overlapping your moon and rising signs gives a more personal reading. Collecting a few days of scores also shows which days and situations unsettle you most.',
+      'The readings here are for entertainment and self-reflection. They do not predict events and do not replace investment, medical or legal advice.',
+    ],
   },
   zh: {
     backToBlog: '返回博客列表',
@@ -79,6 +95,13 @@ const COPY: Record<Lang, {
     linkHow: '如何健康地看待运势',
     linkZodiac: '十二星座详细指南',
     linkFortune: '按生日查看运势',
+    deepTitle: '今日运势是根据什么写的',
+    deepParagraphs: [
+      '每个星座都有自己的元素和守护星。白羊、狮子、射手属火，金牛、处女、摩羯属土，双子、天秤、水瓶属风，巨蟹、天蝎、双鱼属水。守护星也各不相同：白羊与天蝎是火星，金牛与天秤是金星，狮子与巨蟹分别是太阳和月亮。本页的文字每天在韩国时间午夜之后，依据当天的日期与星座的元素、守护星重新撰写，因此昨天与今天的句子与分数不会重复。',
+      '分数在55到95之间，它不是百分制的成绩单，而是表示当天运势顺遂程度的刻度。分数高也不意味着可以不看合同就签字，分数低也不意味着要停下已经计划好的事。比起数字本身，观察综合、爱情、金钱、事业、健康五项指向是否一致更有用。',
+      '同一个星座的人感受不同，是因为太阳星座并不能决定一个人。月亮星座负责情绪反应，上升星座负责第一印象与生活习惯。本页以太阳星座为准写成，若同时知道自己的月亮与上升星座，将三者叠加阅读会更具体。',
+      '本页运势仅供娱乐与自我反思，不预测实际事件，也不代替投资、医疗或法律判断。',
+    ],
   },
   ja: {
     backToBlog: 'ブログ一覧へ',
@@ -97,6 +120,13 @@ const COPY: Record<Lang, {
     linkHow: '運勢を健全に読む方法',
     linkZodiac: '12星座の詳しいガイド',
     linkFortune: '生年月日から見る運勢',
+    deepTitle: '今日の運勢は何をもとに書いているか',
+    deepParagraphs: [
+      '星座にはそれぞれ元素と守護惑星があります。牡羊・獅子・射手は火、牡牛・乙女・山羊は地、双子・天秤・水瓶は風、蟹・蠍・魚は水です。守護惑星も異なり、牡羊と蠍は火星、牡牛と天秤は金星、獅子と蟹は太陽と月が担います。このページの文章は、その日の日付と星座の元素・守護惑星を合わせて、毎日韓国時間の0時以降に新しく作られます。昨日と今日で文もスコアも変わるのはそのためです。',
+      'スコアは55から95の間に収まります。100点満点の成績表ではなく、その日の流れがどれだけ滑らかかを示す目盛りです。高い日でも契約書を読まずに署名する理由にはならず、低い日でも予定していた仕事を止める理由にはなりません。数字より、総合・恋愛・金運・仕事・健康の5項目が同じ方向を指しているかを見るほうが役に立ちます。',
+      '同じ星座でも感じ方が違うのは、太陽星座だけで人は決まらないからです。月星座は感情の反応を、アセンダントは第一印象と生活の仕方を担います。このページは太陽星座を基準に書いているため、月とアセンダントも重ねて読むとより具体的になります。',
+      'このページの運勢は娯楽と自己省察のための参考文章であり、実際の出来事を予測したり、投資・医療・法律の判断を代行したりするものではありません。',
+    ],
   },
 };
 
@@ -276,6 +306,14 @@ export default function DailyHoroscopePage() {
           <h2 className="font-display text-[1.15rem] font-semibold text-[var(--ink)]">{copy.howTitle}</h2>
           <p className="text-[0.82rem] leading-7 text-[var(--muted)] text-keep-all">{copy.howBody1}</p>
           <p className="text-[0.82rem] leading-7 text-[var(--muted)] text-keep-all">{copy.howBody2}</p>
+          <div className="space-y-3 border-t border-[var(--line)] pt-5">
+            <h2 className="font-display text-[1.15rem] font-semibold text-[var(--ink)]">{copy.deepTitle}</h2>
+            {copy.deepParagraphs.map((paragraph, index) => (
+              <p key={index} className="text-[0.82rem] leading-7 text-[var(--muted)] text-keep-all">
+                {paragraph}
+              </p>
+            ))}
+          </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--line)] pt-4 text-[0.76rem]">
             <Link href="/blog/how-to-read-daily-fortune" className="text-[var(--gold)] transition-colors hover:text-[#f2f0ea]">
               {copy.linkHow} →

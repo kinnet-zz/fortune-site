@@ -5,6 +5,7 @@ import { useLang } from '@/lib/useLang';
 import { t } from '@/lib/i18n';
 import { siteCopy } from '@/lib/site-copy';
 import type { ChineseZodiacEntry } from '@/lib/chinese-zodiac-data';
+import { CHINESE_ZODIAC_DEEP } from '@/lib/chinese-zodiac-deep';
 import type { Lang } from '@/lib/i18n';
 
 export interface ChineseAnimalKo {
@@ -67,6 +68,18 @@ export default function ChineseZodiacDetailView({
   const unit = lang === 'ja' || lang === 'zh' ? '年' : '';
   const displayName = `${tr.chineseZodiacAnimals[index]}${unit}`;
   const element = isKo ? data.element : ELEMENT_NAMES[data.element]?.[lang as Exclude<Lang, 'ko'>] ?? data.element;
+  const deep = isKo ? CHINESE_ZODIAC_DEEP[data.slug] : undefined;
+  const faqStructuredData = deep
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: deep.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      }
+    : null;
 
   return (
     <div style={bgStyle}>
@@ -178,6 +191,46 @@ export default function ChineseZodiacDetailView({
               </div>
             </div>
           </section>
+        )}
+
+        {/* 심화 해설 (한국어) — 띠별 고유 본문 */}
+        {deep && (
+          <>
+            {deep.sections.map((section) => (
+              <section key={section.title} className="mb-6 p-6 rounded-2xl bg-[#101620]/[0.04] border border-white/10">
+                <h2 className="text-lg font-bold text-[#f2f0ea] mb-3">
+                  {section.icon} {section.title}
+                </h2>
+                {section.paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className={`leading-relaxed text-[#f2f0ea]/72 ${index < section.paragraphs.length - 1 ? 'mb-3' : ''}`}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </section>
+            ))}
+
+            <section className="mb-6 p-6 rounded-2xl bg-[#101620]/[0.04] border border-white/10">
+              <h2 className="text-lg font-bold text-[#f2f0ea] mb-4">❓ 자주 묻는 질문</h2>
+              <dl className="space-y-4">
+                {deep.faq.map((item) => (
+                  <div key={item.q}>
+                    <dt className="text-sm font-semibold text-[#e6ecf5] mb-1">{item.q}</dt>
+                    <dd className="text-sm leading-relaxed text-[#f2f0ea]/72">{item.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            {faqStructuredData && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData).replace(/</g, '\\u003c') }}
+              />
+            )}
+          </>
         )}
 
         {/* CTA */}

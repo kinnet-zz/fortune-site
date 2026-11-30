@@ -32,6 +32,9 @@ const BLOG_SLUGS = [
   'saturn-return-psychology',
   'star-name-etymology',
   'islamic-astronomy-legacy',
+  'my-chinese-zodiac-sign',
+  'zodiac-sign-dates',
+  'saju-terms-guide',
 ];
 
 const GUIDE_SLUGS = [
