@@ -7,6 +7,8 @@ import { t } from '@/lib/i18n';
 import { siteCopy } from '@/lib/site-copy';
 import type { ZodiacEntry } from '@/lib/zodiac-data';
 import type { Lang } from '@/lib/i18n';
+import { ZODIAC_DEEP } from '@/lib/zodiac-deep';
+import type { DailyZodiacSlug } from '@/lib/dailyHoroscope';
 
 export interface ZodiacDetailKo {
   slug: string;
@@ -84,6 +86,7 @@ export default function ZodiacDetailView({
   const money = isKo ? data.money : entry.money;
   const compatible = isKo ? data.compatible : entry.compatible;
   const lucky = isKo ? data.lucky : entry.lucky;
+  const deep = isKo ? ZODIAC_DEEP[data.slug as DailyZodiacSlug] : null;
 
   return (
     <div className="relative min-h-screen">
@@ -225,6 +228,49 @@ export default function ZodiacDetailView({
             </>
           )}
         </section>
+
+        {/* 심화 읽기 (한국어 상세에만 존재) */}
+        {deep && (
+          <div className="mt-10 space-y-8">
+            {deep.sections.map((section, index) => (
+              <section key={section.title} className="border-t border-[var(--line)] pt-6">
+                <div className="mb-3 flex items-baseline gap-3">
+                  <span className="font-display text-[0.8rem] italic tracking-[0.18em]" style={{ color: '#4b4680' }}>
+                    {String(6 + index).padStart(2, '0')}
+                  </span>
+                  <h2 className="border-0 pt-0 font-display text-[1.15rem] font-semibold text-[var(--ink)]">{section.title}</h2>
+                </div>
+                {section.paragraphs.map((paragraph, paragraphIndex) => (
+                  <p key={paragraphIndex} className="mb-3 text-[0.86rem] leading-8 text-[var(--muted)] text-keep-all last:mb-0">
+                    {paragraph}
+                  </p>
+                ))}
+              </section>
+            ))}
+          </div>
+        )}
+
+        {deep && (
+          <section className="mt-10 rounded-[0.4rem] border border-[var(--line)] bg-[#101620] p-6">
+            <h2 className="mb-4 border-0 pt-0 font-display text-[1.1rem] font-semibold text-[var(--ink)]">
+              자주 묻는 질문
+            </h2>
+            <dl className="space-y-4">
+              {deep.faq.map((item) => (
+                <div key={item.q}>
+                  <dt className="mb-1 text-[0.84rem] font-medium text-[var(--ink)]">{item.q}</dt>
+                  <dd className="text-[0.8rem] leading-7 text-[var(--muted)] text-keep-all">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-5 text-[0.68rem] leading-5 text-[var(--muted-2)]">
+              작성·검토 StarFate 운영자 ·{' '}
+              <Link href="/about" className="text-[var(--gold)] underline underline-offset-2">
+                편집 기준과 광고 고지
+              </Link>
+            </p>
+          </section>
+        )}
 
         {/* CTA */}
         <div className="mt-10 flex flex-col items-center gap-4 rounded-2xl border border-[rgba(184,199,220,0.14)] bg-[#121722] px-6 py-10 text-center">

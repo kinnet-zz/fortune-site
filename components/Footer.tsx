@@ -31,6 +31,14 @@ export default function Footer() {
         ? 'Cookie设置'
         : 'Cookie設定';
 
+  const policyLabels = lang === 'ko'
+    ? { editorial: '편집 기준', ads: '광고 고지' }
+    : lang === 'en'
+      ? { editorial: 'Editorial standards', ads: 'Ad disclosure' }
+      : lang === 'zh'
+        ? { editorial: '编辑标准', ads: '广告披露' }
+        : { editorial: '編集基準', ads: '広告の開示' };
+
   return (
     <footer className="relative z-10 mt-16 border-t border-[rgba(184,199,220,0.14)] bg-[#121722]">
       <div className="mx-auto max-w-6xl px-6 py-14">
@@ -89,6 +97,22 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <Link
+                  href="/about#editorial"
+                  className="text-[0.8rem] text-[#bdc5d1] transition-colors hover:text-[#e6ecf5]"
+                >
+                  {policyLabels.editorial}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about#advertising"
+                  className="text-[0.8rem] text-[#bdc5d1] transition-colors hover:text-[#e6ecf5]"
+                >
+                  {policyLabels.ads}
+                </Link>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={openCookieSettings}
@@ -111,6 +135,10 @@ export default function Footer() {
             {tr.footerDisclaimer}
           </p>
         </div>
+
+        <p className="mt-3 text-[0.68rem] leading-5 text-[#9aa3b2] text-keep-all">
+          {copy.adsDisclosure}
+        </p>
       </div>
     </footer>
   );

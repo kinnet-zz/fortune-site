@@ -111,7 +111,7 @@ export default function AboutContent() {
         </section>
 
         {/* 콘텐츠 운영 및 편집 기준 */}
-        <section className="mb-12" aria-labelledby="team-heading">
+        <section className="mb-12" id="editorial" aria-labelledby="team-heading">
           <h2 id="team-heading" className="text-xl font-bold text-[#f2f0ea] mb-4">{copy.about.editorialTitle}</h2>
           <div
             className="rounded-2xl p-6"
@@ -141,6 +141,58 @@ export default function AboutContent() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* 콘텐츠 제작 과정 */}
+        <section className="mb-12" id="process" aria-labelledby="process-heading">
+          <h2 id="process-heading" className="mb-4 font-display text-[1.35rem] font-normal tracking-[-0.02em] text-[#f6f9fd]">{copy.about.processTitle}</h2>
+          <div
+            className="rounded-2xl p-6 text-sm leading-relaxed space-y-4"
+            style={{ background: 'rgba(230,236,245,0.035)', border: '1px solid rgba(184,199,220,0.12)' }}
+          >
+            {copy.about.processSteps.map(({ title, body }, i) => (
+              <div key={title} className="flex gap-3">
+                <span className="text-[#e6ecf5] font-bold text-lg flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 className="text-[#f2f0ea] font-semibold mb-1">{title}</h3>
+                  <p className="text-[#bdc5d1]">{body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* AI 활용 범위 */}
+        <section className="mb-12" id="ai" aria-labelledby="ai-use-heading">
+          <h2 id="ai-use-heading" className="mb-4 font-display text-[1.35rem] font-normal tracking-[-0.02em] text-[#f6f9fd]">{copy.about.aiTitle}</h2>
+          <div
+            className="rounded-2xl p-6 text-sm leading-relaxed"
+            style={{ background: 'rgba(230,236,245,0.035)', border: '1px solid rgba(184,199,220,0.12)' }}
+          >
+            <p className="text-[#bdc5d1]">{copy.about.aiBody}</p>
+          </div>
+        </section>
+
+        {/* 광고 및 제휴 고지 */}
+        <section className="mb-12" id="advertising" aria-labelledby="ads-heading">
+          <h2 id="ads-heading" className="mb-4 font-display text-[1.35rem] font-normal tracking-[-0.02em] text-[#f6f9fd]">{copy.about.adsTitle}</h2>
+          <div
+            className="rounded-2xl p-6 text-sm leading-relaxed"
+            style={{ background: 'rgba(206,220,238,0.08)', border: '1px solid rgba(206,220,238,0.12)' }}
+          >
+            <p className="text-[#bdc5d1]">{copy.about.adsBody}</p>
+          </div>
+        </section>
+
+        {/* 정정과 업데이트 */}
+        <section className="mb-12" id="corrections" aria-labelledby="correction-heading">
+          <h2 id="correction-heading" className="mb-4 font-display text-[1.35rem] font-normal tracking-[-0.02em] text-[#f6f9fd]">{copy.about.correctionTitle}</h2>
+          <div
+            className="rounded-2xl p-6 text-sm leading-relaxed"
+            style={{ background: 'rgba(230,236,245,0.035)', border: '1px solid rgba(184,199,220,0.12)' }}
+          >
+            <p className="text-[#bdc5d1]">{copy.about.correctionBody}</p>
           </div>
         </section>
 

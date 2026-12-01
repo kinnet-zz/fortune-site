@@ -6,6 +6,7 @@ import type { Lang } from './i18n';
 
 export interface SiteCopy {
   brandTagline: string;
+  adsDisclosure: string;
   home: {
     editorialTitleLead: string;
     editorialTitleAccent: string;
@@ -40,6 +41,14 @@ export interface SiteCopy {
     body2: string;
     emailCta: string;
     contactCta: string;
+    processTitle: string;
+    processSteps: { title: string; body: string }[];
+    aiTitle: string;
+    aiBody: string;
+    adsTitle: string;
+    adsBody: string;
+    correctionTitle: string;
+    correctionBody: string;
   };
   zodiac: {
     heroLead: string;
@@ -82,6 +91,7 @@ export interface SiteCopy {
 export const SITE_COPY: Record<Lang, SiteCopy> = {
   ko: {
     brandTagline: '별자리 · 운세',
+    adsDisclosure: '이 사이트는 Google AdSense 광고로 운영되며, 광고주는 콘텐츠 제작에 관여하지 않습니다.',
     home: {
       editorialTitleLead: 'StarFate는 별자리와 12지를 ',
       editorialTitleAccent: '하루의 자기성찰 언어',
@@ -184,6 +194,34 @@ export const SITE_COPY: Record<Lang, SiteCopy> = {
         '사실을 다루는 글은 가능한 한 원 논문·공식기관·학술 자료를 확인하고, 출처를 확인할 수 없는 단정적 표현은 사용하지 않는 것을 원칙으로 합니다. 점성술 해석과 일일 운세는 과학적 예측이 아닌 오락 및 자기성찰용 참고 콘텐츠로 구분합니다. 오류나 수정 요청은 아래 이메일로 접수합니다.',
       emailCta: '✉ 문의하기',
       contactCta: '📝 문의 페이지',
+      processTitle: '콘텐츠를 만드는 순서',
+      processSteps: [
+        {
+          title: '주제 선정',
+          body: '별자리·12지·수비학·타로 가운데 독자가 실제로 검색하는 질문을 기준으로 주제를 고릅니다.',
+        },
+        {
+          title: '자료 확인',
+          body: '천문·역법·문화사처럼 사실을 다루는 부분은 공식 기관 자료와 학술 자료를 확인하고, 확인할 수 없는 단정은 쓰지 않습니다.',
+        },
+        {
+          title: '작성과 검수',
+          body: '초안을 쓴 뒤 수치·날짜·출처 링크를 다시 확인하고, 오락 콘텐츠와 사실 콘텐츠를 구분해 표시합니다.',
+        },
+        {
+          title: '배포 후 수정',
+          body: '오류 제보가 들어오면 해당 글을 고치고 수정 날짜를 남깁니다.',
+        },
+      ],
+      aiTitle: 'AI 활용 범위',
+      aiBody:
+        '일일 운세 문장은 정해 둔 생성 규칙에 따라 AI가 만들고, 운영자가 그 규칙과 표현 기준을 관리합니다. 별자리·12지·가이드 글은 운영자가 작성하며, AI는 초안 정리와 번역 보조에만 사용합니다. AI가 만든 문장을 검수 없이 그대로 게시하지 않는 것을 원칙으로 합니다.',
+      adsTitle: '광고 및 제휴 고지',
+      adsBody:
+        'starfate.day는 Google AdSense를 통해 광고를 게재하며 광고 수익으로 운영됩니다. 광고는 Google의 정책과 방문자의 쿠키 동의 설정에 따라 표시되고, 광고주가 콘텐츠의 주제나 해석을 정하지는 않습니다. 운세·해석 콘텐츠는 광고비를 받고 작성된 것이 아니며, 제휴 링크가 포함된 경우에는 해당 글 안에 따로 표시합니다.',
+      correctionTitle: '정정과 업데이트',
+      correctionBody:
+        '잘못된 내용을 발견하시면 dhcho0607@gmail.com으로 알려 주세요. 확인 후 본문을 수정하고, 중요한 정정은 글 하단에 날짜와 함께 남깁니다.',
     },
     zodiac: {
       heroLead: '열두 개의 별자리,',
@@ -226,6 +264,7 @@ export const SITE_COPY: Record<Lang, SiteCopy> = {
 
   en: {
     brandTagline: 'Zodiac · Fortune',
+    adsDisclosure: 'This site is supported by Google AdSense advertising; advertisers do not influence the content.',
     home: {
       editorialTitleLead: 'StarFate reads the zodiac and the twelve animals as ',
       editorialTitleAccent: 'a language for everyday self-reflection',
@@ -328,6 +367,34 @@ export const SITE_COPY: Record<Lang, SiteCopy> = {
         'For articles that deal with facts, we check original papers, official institutions and academic sources wherever possible, and we avoid definitive claims whose sources cannot be verified. Astrological interpretation and daily fortunes are treated as entertainment and self-reflection reference, not scientific prediction. Corrections can be sent to the email below.',
       emailCta: '✉ Email us',
       contactCta: '📝 Contact page',
+      processTitle: 'How content is made',
+      processSteps: [
+        {
+          title: 'Choosing topics',
+          body: 'Topics are chosen from the questions readers actually search for across the zodiac, the twelve animals, numerology and tarot.',
+        },
+        {
+          title: 'Checking sources',
+          body: 'For facts such as astronomy, calendars and cultural history, we check official and academic sources and avoid definitive claims we cannot verify.',
+        },
+        {
+          title: 'Writing and review',
+          body: 'After drafting, we re-check numbers, dates and source links, and label entertainment content separately from factual content.',
+        },
+        {
+          title: 'Corrections after publishing',
+          body: 'When a correction is reported, we fix the article and record the date.',
+        },
+      ],
+      aiTitle: 'How AI is used',
+      aiBody:
+        'Daily horoscope texts are produced by AI under generation rules we maintain, and the operator manages those rules and the tone. Zodiac, twelve-animal and guide articles are written by the operator; AI is used only to tidy drafts and assist translation. We do not publish AI output unedited.',
+      adsTitle: 'Advertising and affiliate disclosure',
+      adsBody:
+        'starfate.day is supported by advertising served through Google AdSense. Ads are shown according to Google policy and your cookie consent choices, and advertisers do not choose or influence the editorial content. No fortune or interpretation on this site was written in exchange for payment. Where an article contains an affiliate link, the article says so.',
+      correctionTitle: 'Corrections and updates',
+      correctionBody:
+        'If you find something wrong, email dhcho0607@gmail.com. We check it, correct the text, and note significant corrections with a date at the end of the article.',
     },
     zodiac: {
       heroLead: 'Twelve signs,',
@@ -370,6 +437,7 @@ export const SITE_COPY: Record<Lang, SiteCopy> = {
 
   zh: {
     brandTagline: '星座 · 运势',
+    adsDisclosure: '本站通过 Google AdSense 广告运营，广告主不参与内容。',
     home: {
       editorialTitleLead: 'StarFate 把星座与十二生肖写成',
       editorialTitleAccent: '每日自省的语言',
@@ -471,6 +539,34 @@ export const SITE_COPY: Record<Lang, SiteCopy> = {
         '涉及事实的文章尽量核对原始论文、官方机构与学术资料，原则上不使用无法确认来源的断定表达。占星解读与每日运势属于娱乐与自省参考，而非科学预测。错误或修改请求请发送至下方邮箱。',
       emailCta: '✉ 联系我们',
       contactCta: '📝 联系页面',
+      processTitle: '内容制作流程',
+      processSteps: [
+        {
+          title: '选题',
+          body: '以读者实际搜索的问题为标准，选择星座、十二生肖、数字命理与塔罗主题。',
+        },
+        {
+          title: '资料核对',
+          body: '涉及天文、历法、文化史等事实部分时，核对官方与学术资料，不使用无法确认的断言。',
+        },
+        {
+          title: '撰写与审校',
+          body: '完成初稿后再次核对数值、日期与来源链接，并区分娱乐内容与事实内容。',
+        },
+        {
+          title: '发布后修订',
+          body: '收到错误反馈后修正文章，并记录修订日期。',
+        },
+      ],
+      aiTitle: 'AI 使用范围',
+      aiBody:
+        '每日运势文字按既定生成规则由 AI 生成，运营者管理规则与表达标准。星座、十二生肖与指南文章由运营者撰写，AI 仅用于整理初稿与辅助翻译。我们不直接发布未经编辑的 AI 输出。',
+      adsTitle: '广告与推广披露',
+      adsBody:
+        'starfate.day 通过 Google AdSense 展示广告并以广告收入运营。广告按 Google 政策与您的 Cookie 同意设置显示，广告主不会决定或影响内容。站内的运势与解读内容并非收取广告费后撰写。含推广链接的文章会在文中另行标注。',
+      correctionTitle: '更正与更新',
+      correctionBody:
+        '如发现错误，请发送邮件至 dhcho0607@gmail.com。确认后我们会修正正文，重要更正会在文末注明日期。',
     },
     zodiac: {
       heroLead: '十二个星座，',
@@ -513,6 +609,7 @@ export const SITE_COPY: Record<Lang, SiteCopy> = {
 
   ja: {
     brandTagline: '星座 · 運勢',
+    adsDisclosure: '当サイトはGoogle AdSenseの広告で運営されており、広告主は内容に関与しません。',
     home: {
       editorialTitleLead: 'StarFateは星座と十二支を',
       editorialTitleAccent: '毎日の自己省察のことば',
@@ -615,6 +712,34 @@ export const SITE_COPY: Record<Lang, SiteCopy> = {
         '事実を扱う記事は可能な限り原論文・公的機関・学術資料を確認し、出典を確認できない断定的な表現は使わないことを原則とします。占星術の解釈と毎日の運勢は科学的予測ではなく、娯楽・自己省察のための参考として区別します。誤りや修正のご依頼は下記メールで受け付けます。',
       emailCta: '✉ お問い合わせ',
       contactCta: '📝 お問い合わせページ',
+      processTitle: 'コンテンツ制作の流れ',
+      processSteps: [
+        {
+          title: 'テーマ選定',
+          body: '星座・十二支・数秘術・タロットについて、読者が実際に検索する疑問を基準にテーマを選びます。',
+        },
+        {
+          title: '資料の確認',
+          body: '天文・暦・文化史など事実に関わる部分は、公的機関や学術資料を確認し、確認できない断定は避けます。',
+        },
+        {
+          title: '執筆と校閲',
+          body: '下書きの後、数値・日付・出典リンクを再確認し、娯楽コンテンツと事実コンテンツを区別して示します。',
+        },
+        {
+          title: '公開後の修正',
+          body: '誤りの指摘があった場合は該当記事を修正し、修正日を残します。',
+        },
+      ],
+      aiTitle: 'AIの利用範囲',
+      aiBody:
+        '毎日の運勢文は、定めた生成ルールに基づいてAIが作成し、運営者がルールと表現基準を管理しています。星座・十二支・ガイド記事は運営者が執筆し、AIは下書きの整理と翻訳補助にのみ使います。AIの出力を校閲せずにそのまま公開しないことを原則としています。',
+      adsTitle: '広告・アフィリエイトの開示',
+      adsBody:
+        'starfate.dayはGoogle AdSenseの広告で運営されています。広告はGoogleのポリシーとCookieの同意設定に従って表示され、広告主が記事の内容や解釈を決めることはありません。運勢・解釈の記事は広告料を受け取って書いたものではありません。アフィリエイトリンクを含む記事には、その旨を記事内に表示します。',
+      correctionTitle: '訂正と更新',
+      correctionBody:
+        '誤りを見つけたら dhcho0607@gmail.com までお知らせください。確認のうえ本文を修正し、重要な訂正は記事末尾に日付とともに記載します。',
     },
     zodiac: {
       heroLead: '十二の星座、',

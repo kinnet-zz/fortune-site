@@ -9,6 +9,7 @@ import {
   type HoroscopeLang,
 } from '@/lib/dailyHoroscope';
 import { DAILY_DETAIL_COPY, ZODIAC_STATIC_INFO } from '@/lib/daily-zodiac-info';
+import { DAILY_PRACTICE } from '@/lib/zodiac-deep';
 import { normalizeLang } from '@/lib/i18n';
 import { useLang } from '@/lib/useLang';
 
@@ -88,6 +89,7 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
   const formattedDate = `${dateMain} (${weekday})`;
   const pageUrl = `https://starfate.day/blog/daily/${slug}`;
   const inLanguage = lang === 'ko' ? 'ko-KR' : lang === 'ja' ? 'ja-JP' : 'en-US';
+  const practice = lang === 'ko' ? DAILY_PRACTICE[slug] : null;
   const structuredData = [
     {
       '@context': 'https://schema.org',
@@ -111,6 +113,19 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
         { '@type': 'ListItem', position: 3, name: copy.headline(name), item: pageUrl },
       ],
     },
+    ...(practice
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: practice.faq.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a },
+            })),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -275,6 +290,49 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
           </div>
         </section>
 
+        {practice && (
+        <section className="mt-10">
+          <h2 className="text-[#f2f0ea] font-bold text-lg mb-2">오늘의 실전 가이드</h2>
+          <p className="text-[#9aa3b2] text-xs leading-relaxed mb-4">
+            운세 점수는 하루의 방향을 정하는 참고값입니다. 아래는 오늘 바로 적용할 수 있는 시간대별 활용법과 주의할 습관을 정리한 것입니다.
+          </p>
+          <div className="space-y-4">
+            {practice.sections.map((section) => (
+              <div
+                key={section.title}
+                className="rounded-2xl p-5"
+                style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.05)' }}
+              >
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-xl">{section.icon}</span>
+                  <h3 className="text-[#f2f0ea] font-semibold text-sm">{section.title}</h3>
+                </div>
+                {section.paragraphs.map((paragraph, index) => (
+                  <p key={index} className="text-[#bdc5d1] text-sm leading-relaxed mb-2 last:mb-0">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <div
+            className="mt-4 rounded-2xl p-5"
+            style={{ background: 'rgba(206,220,238,0.09)', border: '1px solid rgba(206,220,238,0.28)' }}
+          >
+            <h3 className="text-[#f2f0ea] font-semibold text-sm mb-3">자주 묻는 질문</h3>
+            <dl className="space-y-3">
+              {practice.faq.map((item) => (
+                <div key={item.q}>
+                  <dt className="text-[#f2f0ea] text-sm font-medium mb-1">{item.q}</dt>
+                  <dd className="text-[#bdc5d1] text-sm leading-relaxed">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+        )}
+
         <section className="mt-10">
           <h2 className="text-[#f2f0ea] font-bold text-lg mb-4">{copy.relatedTitle(name)}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -305,6 +363,12 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
         <footer className="mt-8 border-t border-white/10 pt-5 text-sm leading-relaxed text-[#f2f0ea]/72">
           <p>{copy.updated(formattedDate)}</p>
           <p className="mt-2">{copy.footerNote}</p>
+          <p className="mt-2 text-xs text-[#9aa3b2]">
+            작성·검토 StarFate 운영자 ·{' '}
+            <Link href="/about" className="text-[#e6ecf5] hover:text-[#e6ecf5] underline underline-offset-2">
+              편집 기준과 광고 고지
+            </Link>
+          </p>
         </footer>
       </article>
     </div>

@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ZodiacDetailView from '@/components/ZodiacDetailView';
 import { ZODIAC_CONTENT } from '@/lib/zodiac-data';
+import { ZODIAC_DEEP } from '@/lib/zodiac-deep';
 import { t, VALID_LANGS, type Lang } from '@/lib/i18n';
 
 const ZODIAC_SIGNS = [
@@ -325,5 +326,50 @@ export default async function ZodiacSignPage({
     VALID_LANGS.map((lang) => [lang, ZODIAC_CONTENT[lang][index]]),
   ) as Record<Lang, (typeof ZODIAC_CONTENT)['ko'][number]>;
 
-  return <ZodiacDetailView data={data} localized={localized} index={index} otherSigns={OTHER_SIGNS} />;
+  const deep = ZODIAC_DEEP[data.slug as keyof typeof ZODIAC_DEEP];
+  const pageUrl = `https://starfate.day/zodiac/${data.slug}`;
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: `${data.name}(${data.english}) 별자리 완벽 가이드`,
+      description: `${data.name} 별자리의 성격, 연애, 금전, 직업, 건강, 신화와 궁합을 정리한 가이드입니다.`,
+      mainEntityOfPage: pageUrl,
+      author: { '@type': 'Organization', name: 'StarFate 운영자' },
+      publisher: { '@type': 'Organization', name: 'StarFate', url: 'https://starfate.day' },
+      inLanguage: 'ko-KR',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'StarFate', item: 'https://starfate.day/' },
+        { '@type': 'ListItem', position: 2, name: '별자리', item: 'https://starfate.day/zodiac' },
+        { '@type': 'ListItem', position: 3, name: data.name, item: pageUrl },
+      ],
+    },
+    ...(deep
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: deep.faq.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a },
+            })),
+          },
+        ]
+      : []),
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+      />
+      <ZodiacDetailView data={data} localized={localized} index={index} otherSigns={OTHER_SIGNS} />
+    </>
+  );
 }
