@@ -255,6 +255,8 @@ export interface DailyDetailCopy {
   headline: (name: string) => string;
   structuredAuthor: string;
   aboutKeywords: (name: string) => string[];
+  byline: string;
+  bylineLink: string;
 }
 
 export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
@@ -293,6 +295,8 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
     headline: (name) => `${name} 오늘의 운세`,
     structuredAuthor: 'StarFate 편집팀',
     aboutKeywords: (name) => [name, '오늘의 운세', '별자리 운세'],
+    byline: '작성·검토 StarFate 운영자',
+    bylineLink: '편집 기준과 광고 고지',
   },
   en: {
     backToDaily: '← All of today\'s readings',
@@ -329,6 +333,8 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
     headline: (name) => `${name} — today's horoscope`,
     structuredAuthor: 'StarFate editorial team',
     aboutKeywords: (name) => [name, 'daily horoscope', 'zodiac reading'],
+    byline: 'Written and reviewed by the StarFate editor',
+    bylineLink: 'Editorial standards and ad disclosure',
   },
   ja: {
     backToDaily: '← 今日の運勢一覧へ',
@@ -365,6 +371,8 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
     headline: (name) => `${name}の今日の運勢`,
     structuredAuthor: 'StarFate編集チーム',
     aboutKeywords: (name) => [name, '今日の運勢', '星座占い'],
+    byline: '執筆・校閲 StarFate運営者',
+    bylineLink: '編集基準と広告の開示',
   },
 };
 

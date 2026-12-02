@@ -364,9 +364,9 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
           <p>{copy.updated(formattedDate)}</p>
           <p className="mt-2">{copy.footerNote}</p>
           <p className="mt-2 text-xs text-[#9aa3b2]">
-            작성·검토 StarFate 운영자 ·{' '}
+            {copy.byline} ·{' '}
             <Link href="/about" className="text-[#e6ecf5] hover:text-[#e6ecf5] underline underline-offset-2">
-              편집 기준과 광고 고지
+              {copy.bylineLink}
             </Link>
           </p>
         </footer>
