@@ -206,6 +206,49 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
           <p className="text-[#9aa3b2] text-xs mt-2">{copy.adviceNote}</p>
         </div>
 
+        {practice && (
+        <section className="mt-10">
+          <h2 className="text-[#f2f0ea] font-bold text-lg mb-2">오늘의 실전 가이드</h2>
+          <p className="text-[#9aa3b2] text-xs leading-relaxed mb-4">
+            운세 점수는 하루의 방향을 정하는 참고값입니다. 아래는 오늘 바로 적용할 수 있는 시간대별 활용법과 주의할 습관을 정리한 것입니다.
+          </p>
+          <div className="space-y-4">
+            {practice.sections.map((section) => (
+              <div
+                key={section.title}
+                className="rounded-2xl p-5"
+                style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.05)' }}
+              >
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-xl">{section.icon}</span>
+                  <h3 className="text-[#f2f0ea] font-semibold text-sm">{section.title}</h3>
+                </div>
+                {section.paragraphs.map((paragraph, index) => (
+                  <p key={index} className="text-[#bdc5d1] text-sm leading-relaxed mb-2 last:mb-0">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <div
+            className="mt-4 rounded-2xl p-5"
+            style={{ background: 'rgba(206,220,238,0.09)', border: '1px solid rgba(206,220,238,0.28)' }}
+          >
+            <h3 className="text-[#f2f0ea] font-semibold text-sm mb-3">자주 묻는 질문</h3>
+            <dl className="space-y-3">
+              {practice.faq.map((item) => (
+                <div key={item.q}>
+                  <dt className="text-[#f2f0ea] text-sm font-medium mb-1">{item.q}</dt>
+                  <dd className="text-[#bdc5d1] text-sm leading-relaxed">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+        )}
+
         <nav className="mt-10">
           <p className="text-[#9aa3b2] text-xs mb-4 text-center">{copy.otherSigns}</p>
           <div className="flex flex-wrap gap-2 justify-center">
@@ -289,49 +332,6 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
             </Link>
           </div>
         </section>
-
-        {practice && (
-        <section className="mt-10">
-          <h2 className="text-[#f2f0ea] font-bold text-lg mb-2">오늘의 실전 가이드</h2>
-          <p className="text-[#9aa3b2] text-xs leading-relaxed mb-4">
-            운세 점수는 하루의 방향을 정하는 참고값입니다. 아래는 오늘 바로 적용할 수 있는 시간대별 활용법과 주의할 습관을 정리한 것입니다.
-          </p>
-          <div className="space-y-4">
-            {practice.sections.map((section) => (
-              <div
-                key={section.title}
-                className="rounded-2xl p-5"
-                style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.05)' }}
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-xl">{section.icon}</span>
-                  <h3 className="text-[#f2f0ea] font-semibold text-sm">{section.title}</h3>
-                </div>
-                {section.paragraphs.map((paragraph, index) => (
-                  <p key={index} className="text-[#bdc5d1] text-sm leading-relaxed mb-2 last:mb-0">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            ))}
-          </div>
-
-          <div
-            className="mt-4 rounded-2xl p-5"
-            style={{ background: 'rgba(206,220,238,0.09)', border: '1px solid rgba(206,220,238,0.28)' }}
-          >
-            <h3 className="text-[#f2f0ea] font-semibold text-sm mb-3">자주 묻는 질문</h3>
-            <dl className="space-y-3">
-              {practice.faq.map((item) => (
-                <div key={item.q}>
-                  <dt className="text-[#f2f0ea] text-sm font-medium mb-1">{item.q}</dt>
-                  <dd className="text-[#bdc5d1] text-sm leading-relaxed">{item.a}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-        )}
 
         <section className="mt-10">
           <h2 className="text-[#f2f0ea] font-bold text-lg mb-4">{copy.relatedTitle(name)}</h2>
