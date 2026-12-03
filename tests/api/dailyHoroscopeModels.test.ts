@@ -119,6 +119,19 @@ describe('Gemini model recovery', () => {
     expect(records.has('horoscope:v5:ko:2026-12-05:aries')).toBe(true);
   });
 
+  it('keeps future pre-generated content until the end of the target KST day and refreshes old entries', async () => {
+    vi.setSystemTime(new Date('2026-12-04T00:00:00Z'));
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(success()));
+    await getDailyHoroscope('aries', date, { generate: true });
+    expect(kv.put.mock.calls[0][2]).toEqual({ expirationTtl: 140400 });
+    kv.get.mockResolvedValue(kv.put.mock.calls[0][1]);
+    kv.put.mockClear();
+    expect(await getDailyHoroscope('aries', date, { generate: true })).toMatchObject({ source: 'ai', cacheStatus: 'HIT' });
+    expect(kv.put.mock.calls[0][2]).toEqual({ expirationTtl: 140400 });
+    kv.put.mockRejectedValueOnce(new Error('KV unavailable'));
+    expect((await getDailyHoroscope('aries', date, { generate: true })).cacheStatus).toBe('HIT');
+  });
+
   it('handles Retry-After seconds, HTTP dates, cap, past and invalid values', () => {
     const now = Date.parse('2026-12-04T00:00:00Z');
     expect(parseRetryAfter('2', now)).toBe(2000);

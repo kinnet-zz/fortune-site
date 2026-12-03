@@ -4,6 +4,7 @@ import { getRequestContext } from '@cloudflare/next-on-pages';
 import {
   buildFallbackHoroscope,
   getDailyZodiac,
+  getTodayKST,
   normalizeDailyHoroscope,
   type DailyHoroscope,
   type DailyZodiacSlug,
@@ -81,6 +82,13 @@ const FALLBACK_CACHE_TTL_SECONDS = 300;
 const GEMINI_TIMEOUT_MS = 25000;
 const GEMINI_MODELS = ['gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'] as const;
 const GENERATION_BUDGET_MS = 90000;
+
+function aiCacheTtl(date: string): number {
+  // An explicitly pre-generated future date must survive its whole KST day,
+  // not expire 24h after today's smoke test (after scheduled recovery ran).
+  const endOfDayKST = Date.parse(`${date}T15:00:00Z`);
+  return Math.max(AI_CACHE_TTL_SECONDS, Math.ceil((endOfDayKST - Date.now()) / 1000));
+}
 
 export function parseRetryAfter(value: string | null, now = Date.now()): number | undefined {
   if (value === null || !value.trim()) return undefined;
@@ -350,6 +358,13 @@ export async function getDailyHoroscope(
       const cached = await kv.get(cacheKey);
       if (cached) {
         const record = JSON.parse(cached);
+        if (options.generate && date > getTodayKST()) {
+          try {
+            await kv.put(cacheKey, cached, { expirationTtl: aiCacheTtl(date) });
+          } catch {
+            // Keep serving the valid cached reading if TTL refresh fails.
+          }
+        }
         return {
           horoscope: normalizeDailyHoroscope(record, zodiacSlug, date, {
             preserveGeneratedAt: true,
@@ -390,7 +405,7 @@ export async function getDailyHoroscope(
       if (kv) {
         try {
           await kv.put(cacheKey, JSON.stringify({ ...horoscope, _generationModel: model }), {
-            expirationTtl: AI_CACHE_TTL_SECONDS,
+            expirationTtl: aiCacheTtl(date),
           });
         } catch {
           // A persistence failure should not discard valid generated content.
