@@ -27,6 +27,16 @@ export interface DailyHoroscopeResult {
   upstreamStatus?: number;
   upstreamCode?: string;
   upstreamMessage?: string;
+  model?: string;
+  attempts?: GenerationAttempt[];
+}
+
+export interface GenerationAttempt {
+  model: string;
+  error?: DailyHoroscopeGenerationError;
+  upstreamStatus?: number;
+  upstreamCode?: string;
+  upstreamMessage?: string;
 }
 
 export type DailyHoroscopeGenerationError =
@@ -41,6 +51,8 @@ class DailyHoroscopeGenerationFailure extends Error {
     readonly upstreamStatus?: number,
     readonly upstreamCode?: string,
     readonly upstreamMessage?: string,
+    readonly retryAfterMs?: number,
+    readonly attempts?: GenerationAttempt[],
   ) {
     super(code);
   }
@@ -58,9 +70,7 @@ function truncateMessage(message: string | undefined): string | undefined {
 // The request URL carries the API key, so a provider or runtime message that
 // happens to quote it must not travel into the job log.
 function sanitizeMessage(message: string | undefined, apiKey: string): string | undefined {
-  const truncated = truncateMessage(message);
-  if (!truncated) return undefined;
-  return apiKey ? truncated.split(apiKey).join('[redacted]') : truncated;
+  return truncateMessage(apiKey ? message?.split(apiKey).join('[redacted]') : message);
 }
 
 const AI_CACHE_TTL_SECONDS = 86400;
@@ -69,7 +79,15 @@ const FALLBACK_CACHE_TTL_SECONDS = 300;
 // part of the daily batch was aborted mid-generation and every zodiac fell back
 // to the same static template, so the timeout leaves room for a full response.
 const GEMINI_TIMEOUT_MS = 25000;
-const GEMINI_MODEL = 'gemini-3.1-flash-lite';
+const GEMINI_MODELS = ['gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'] as const;
+const GENERATION_BUDGET_MS = 90000;
+
+export function parseRetryAfter(value: string | null, now = Date.now()): number | undefined {
+  if (value === null || !value.trim()) return undefined;
+  const seconds = /^\d+(\.\d+)?$/.test(value.trim()) ? Number(value) : undefined;
+  const delay = seconds === undefined ? Date.parse(value) - now : seconds * 1000;
+  return Number.isFinite(delay) ? Math.min(15000, Math.max(0, delay)) : undefined;
+}
 
 function getCloudflareEnv(): Record<string, unknown> | undefined {
   try {
@@ -198,6 +216,8 @@ async function generateWithGemini(
   zodiacSlug: DailyZodiacSlug,
   date: string,
   lang: HoroscopeLang,
+  model: string,
+  timeoutMs: number,
 ): Promise<DailyHoroscope> {
   const zodiac = getDailyZodiac(zodiacSlug);
   if (!zodiac) throw new Error('Invalid zodiac sign');
@@ -208,11 +228,12 @@ async function generateWithGemini(
   const prompt = buildPrompt(zodiacSlug, date, lang);
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   let response: Response;
+  let responseText: string;
   try {
     response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -220,6 +241,7 @@ async function generateWithGemini(
         signal: controller.signal,
       },
     );
+    responseText = await response.text();
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') {
       throw new DailyHoroscopeGenerationFailure('timeout');
@@ -240,8 +262,12 @@ async function generateWithGemini(
     error?: { message?: string; status?: string };
   };
   try {
-    json = await response.json() as typeof json;
+    json = JSON.parse(responseText) as typeof json;
   } catch {
+    if (!response.ok) {
+      throw new DailyHoroscopeGenerationFailure('upstream', response.status, undefined, undefined,
+        response.status === 429 ? parseRetryAfter(response.headers.get('Retry-After')) : undefined);
+    }
     throw new DailyHoroscopeGenerationFailure('invalid-response');
   }
 
@@ -253,16 +279,57 @@ async function generateWithGemini(
       response.status,
       json.error?.status,
       sanitizeMessage(json.error?.message, apiKey),
+      response.status === 429 ? parseRetryAfter(response.headers.get('Retry-After')) : undefined,
     );
   }
 
   const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? '';
   const cleaned = text.replace(/^```json\n?/i, '').replace(/\n?```$/, '').trim();
   try {
-    return normalizeDailyHoroscope(JSON.parse(cleaned), zodiacSlug, date, { lang });
+    const value = JSON.parse(cleaned);
+    const fields = ['summary', 'overall', 'love', 'money', 'work', 'health', 'luckyColor', 'luckyItem', 'advice'];
+    if (!value || !fields.every((field) => typeof value[field] === 'string' && value[field].trim())
+      || !Number.isFinite(value.score) || !Number.isFinite(value.luckyNumber)) {
+      throw new Error('Incomplete model response');
+    }
+    return normalizeDailyHoroscope(value, zodiacSlug, date, { lang });
   } catch {
     throw new DailyHoroscopeGenerationFailure('invalid-response');
   }
+}
+
+async function generateWithModelChain(zodiac: DailyZodiacSlug, date: string, lang: HoroscopeLang) {
+  const attempts: GenerationAttempt[] = [];
+  const deadline = Date.now() + GENERATION_BUDGET_MS;
+  let retried = false;
+  for (const model of GEMINI_MODELS) {
+    for (;;) {
+      try {
+        const remaining = deadline - Date.now();
+        if (remaining <= 0) throw new DailyHoroscopeGenerationFailure('timeout');
+        const horoscope = await generateWithGemini(zodiac, date, lang, model, Math.min(GEMINI_TIMEOUT_MS, remaining));
+        attempts.push({ model });
+        return { horoscope, model, attempts };
+      } catch (error) {
+        if (!(error instanceof DailyHoroscopeGenerationFailure)) throw error;
+        attempts.push({ model, error: error.code, upstreamStatus: error.upstreamStatus,
+          upstreamCode: error.upstreamCode, upstreamMessage: error.upstreamMessage });
+        if (error.upstreamStatus === 429 && error.retryAfterMs !== undefined && !retried
+          && Date.now() + error.retryAfterMs < deadline) {
+          retried = true;
+          await new Promise((resolve) => setTimeout(resolve, error.retryAfterMs));
+          continue;
+        }
+        const retryable = error.code === 'timeout' || error.upstreamStatus === 429 || error.upstreamStatus === 503;
+        if (!retryable || model === GEMINI_MODELS[GEMINI_MODELS.length - 1] || Date.now() >= deadline) {
+          throw new DailyHoroscopeGenerationFailure(error.code, error.upstreamStatus,
+            error.upstreamCode, error.upstreamMessage, undefined, attempts);
+        }
+        break;
+      }
+    }
+  }
+  throw new DailyHoroscopeGenerationFailure('timeout', undefined, undefined, undefined, undefined, attempts);
 }
 
 export async function getDailyHoroscope(
@@ -282,13 +349,15 @@ export async function getDailyHoroscope(
     try {
       const cached = await kv.get(cacheKey);
       if (cached) {
+        const record = JSON.parse(cached);
         return {
-          horoscope: normalizeDailyHoroscope(JSON.parse(cached), zodiacSlug, date, {
+          horoscope: normalizeDailyHoroscope(record, zodiacSlug, date, {
             preserveGeneratedAt: true,
             lang,
           }),
           cacheStatus: 'HIT',
           source: 'ai',
+          model: typeof record._generationModel === 'string' ? record._generationModel : undefined,
         };
       }
 
@@ -314,25 +383,27 @@ export async function getDailyHoroscope(
   let upstreamStatus: number | undefined;
   let upstreamCode: string | undefined;
   let upstreamMessage: string | undefined;
+  let attempts: GenerationAttempt[] | undefined;
   if (options.generate) {
     try {
-      const horoscope = await generateWithGemini(zodiacSlug, date, lang);
+      const { horoscope, model, attempts } = await generateWithModelChain(zodiacSlug, date, lang);
       if (kv) {
         try {
-          await kv.put(cacheKey, JSON.stringify(horoscope), {
+          await kv.put(cacheKey, JSON.stringify({ ...horoscope, _generationModel: model }), {
             expirationTtl: AI_CACHE_TTL_SECONDS,
           });
         } catch {
           // A persistence failure should not discard valid generated content.
         }
       }
-      return { horoscope, cacheStatus: 'MISS', source: 'ai' };
+      return { horoscope, cacheStatus: 'MISS', source: 'ai', model, attempts };
     } catch (error) {
       if (error instanceof DailyHoroscopeGenerationFailure) {
         generationError = error.code;
         upstreamStatus = error.upstreamStatus;
         upstreamCode = error.upstreamCode;
         upstreamMessage = error.upstreamMessage;
+        attempts = error.attempts;
       } else {
         generationError = 'invalid-response';
       }
@@ -359,5 +430,7 @@ export async function getDailyHoroscope(
     upstreamStatus,
     upstreamCode,
     upstreamMessage,
+    model: attempts?.[attempts.length - 1]?.model,
+    attempts,
   };
 }

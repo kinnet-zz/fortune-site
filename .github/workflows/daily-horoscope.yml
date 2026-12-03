@@ -3,7 +3,9 @@ name: Daily Horoscope Generation
 on:
   # 매일 오전 0:05 KST (전날 15:05 UTC)
   schedule:
-    - cron: '5 15 * * *'
+    - cron: '5 15 * * *' # 00:05 KST
+    - cron: '5 18 * * *' # 03:05 KST recovery
+    - cron: '5 21 * * *' # 06:05 KST recovery
   # 수동 실행도 가능
   workflow_dispatch:
     inputs:
@@ -16,11 +18,16 @@ on:
         required: false
         default: ''
 
+concurrency:
+  group: daily-horoscope-generation
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - uses: actions/checkout@v4
       - name: Generate daily horoscopes
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
@@ -28,68 +35,15 @@ jobs:
           INPUT_LANG: ${{ github.event.inputs.lang }}
         run: |
           set -u
-          DATE="${INPUT_DATE:-$(TZ=Asia/Seoul date '+%Y-%m-%d')}"
-          echo "Generating horoscopes for $DATE"
-
-          if [ -n "${INPUT_LANG:-}" ]; then
-            LANGS="$INPUT_LANG"
-          else
-            LANGS="ko en ja"
-          fi
-
-          # 언어마다 따로 요청한다. 별자리 하나에 KV 읽기·모델 호출·KV 쓰기로 하위
-          # 요청이 3개씩 나가는데, Cloudflare는 Worker 호출 1회의 하위 요청 수에
-          # 한도가 있어 36개(3개 언어)를 한 번에 보내면 17번째 부근에서
-          # 'Too many subrequests by single Worker invocation.' 으로 끊긴다.
-          # 언어별 12개(하위 요청 약 36개)로 나누면 한도 안에서 끝난다.
-          # 이미 생성된 별자리는 서버 캐시에서 그대로 돌아오므로 재시도는 실패한
-          # 별자리만 다시 만들고, 실패분은 1분 간격으로 최대 3번까지 다시 시도한다.
-          MAX_TRIES=3
-          FAILED_LANGS=""
-
-          for LANG in $LANGS; do
-            LANG_RESULT=""
-            ATTEMPT=1
-            while [ "$ATTEMPT" -le "$MAX_TRIES" ]; do
-              FAILED=""
-              BODY="{\"date\":\"$DATE\",\"langs\":[\"$LANG\"]}"
-              RESPONSE=$(curl -s --max-time 120 -w "\n%{http_code}" -X POST \
-                "https://fortune-site-6dg.pages.dev/api/daily-horoscope/generate-all" \
-                -H "Authorization: Bearer $CRON_SECRET" \
-                -H "Content-Type: application/json" \
-                -d "$BODY")
-              HTTP_CODE=$(printf '%s\n' "$RESPONSE" | tail -n1)
-              BODY_RESP=$(printf '%s\n' "$RESPONSE" | sed '$d')
-
-              echo "[$LANG / 시도 $ATTEMPT] HTTP Status: $HTTP_CODE"
-              echo "Response: $BODY_RESP"
-
-              if [ "$HTTP_CODE" = "200" ]; then
-                FAILED=$(printf '%s' "$BODY_RESP" | grep -o '"failed":[0-9]*' | head -n1 | grep -o '[0-9]*$')
-                if [ "${FAILED:-1}" = "0" ]; then
-                  echo "$LANG 12개 별자리 운세 생성 완료 ✅"
-                  LANG_RESULT=""
-                  break
-                fi
-                LANG_RESULT="${FAILED:-?}개 실패"
-              else
-                LANG_RESULT="HTTP $HTTP_CODE"
-              fi
-
-              if [ "$ATTEMPT" -lt "$MAX_TRIES" ]; then
-                echo "::warning::$LANG 운세 생성 실패 ($LANG_RESULT) — 60초 뒤 다시 시도합니다"
-                sleep 60
-              fi
-              ATTEMPT=$((ATTEMPT + 1))
-            done
-
-            if [ -n "$LANG_RESULT" ]; then
-              FAILED_LANGS="$FAILED_LANGS $LANG($LANG_RESULT)"
-            fi
-          done
-
-          if [ -n "$FAILED_LANGS" ]; then
-            echo "::error::재시도 후에도 생성하지 못한 운세:$FAILED_LANGS"
-            exit 1
-          fi
-          echo "모든 언어의 별자리 운세를 생성했습니다 ✅"
+          args=()
+          if [ -n "${INPUT_DATE:-}" ]; then args+=(--date "$INPUT_DATE"); fi
+          if [ -n "${INPUT_LANG:-}" ]; then args+=(--lang "$INPUT_LANG"); fi
+          python3 scripts/generate_daily_horoscopes.py "${args[@]}" --output generation-results.json
+      - name: Upload generation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: horoscope-generation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: generation-results.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -8,9 +8,11 @@ import {
   getTodayKST,
   isHoroscopeLang,
   isValidDailyDate,
+  getDailyZodiac,
+  type DailyZodiacSlug,
   type HoroscopeLang,
 } from '@/lib/dailyHoroscope';
-import { getDailyHoroscope } from '@/lib/dailyHoroscopeServer';
+import { getDailyHoroscope, type GenerationAttempt } from '@/lib/dailyHoroscopeServer';
 
 interface GenerationResult {
   lang: HoroscopeLang;
@@ -22,17 +24,14 @@ interface GenerationResult {
   upstreamStatus?: number;
   upstreamCode?: string;
   upstreamMessage?: string;
+  model?: string;
+  attempts?: GenerationAttempt[];
 }
 
-const GENERATION_CONCURRENCY = 4;
-// Small gap between the jobs of one run: the provider starts answering with
-// upstream errors when a dozen requests land in the same breath, and the gap
-// costs a couple of seconds for a whole language.
-const JOB_GAP_MS = 300;
-// Signs that failed get another try after a pause, then one more later. The
-// provider is usually back within seconds; a longer outage still surfaces as a
-// failed run, which is the signal worth keeping.
-const RETRY_DELAYS_MS = [2000, 8000];
+const GENERATION_CONCURRENCY = 1;
+// Legacy full-batch clients remain supported without bursts. The daily job
+// submits a single sign and owns its 4–8s jitter and failed-only 5min retry.
+const JOB_GAP_MS = 5000;
 // Cloudflare allows a fixed number of subrequests per Worker invocation, and a
 // sign needs three (KV read, model call, KV write). Once the runtime says the
 // budget is gone, every further sign and every retry fails the same way, so the
@@ -45,9 +44,9 @@ function sleep(ms: number): Promise<void> {
 
 // POST /api/daily-horoscope/generate-all
 // Authorization: Bearer {CRON_SECRET}
-// body: { date?: "2026-03-28", force?: true, lang?: "ko" | "en" | "ja" | [...], langs?: [...] }
+// body: { date?, force?, lang?, langs?, zodiac?: "aries", zodiacs?: ["aries", "taurus"] }
 //   lang/langs restrict the run; omitting both generates every offered language.
-//   The daily workflow calls this once per language so each request stays
+//   The daily workflow calls this once per sign so each request stays
 //   within the edge request budget and a sign that fails can be retried later
 //   without regenerating the languages that already succeeded.
 export async function POST(request: NextRequest) {
@@ -67,11 +66,13 @@ export async function POST(request: NextRequest) {
   let date: string;
   let force = false;
   let requestedLangs: unknown;
+  let requestedZodiacs: unknown;
   try {
-    const body = await request.json() as { date?: string; force?: boolean; lang?: unknown; langs?: unknown };
+    const body = await request.json() as { date?: string; force?: boolean; lang?: unknown; langs?: unknown; zodiac?: unknown; zodiacs?: unknown };
     date = body.date ?? getTodayKST();
     force = body.force === true;
     requestedLangs = body.langs ?? body.lang;
+    requestedZodiacs = body.zodiacs !== undefined ? body.zodiacs : body.zodiac;
   } catch {
     date = getTodayKST();
   }
@@ -89,7 +90,13 @@ export async function POST(request: NextRequest) {
   }
 
   const langs = Array.from(new Set(list as HoroscopeLang[]));
-  const jobs = langs.flatMap((lang) => DAILY_ZODIACS.map((zodiac) => ({ lang, zodiac: zodiac.slug })));
+  const signs = requestedZodiacs === undefined ? DAILY_ZODIACS.map((zodiac) => zodiac.slug)
+    : (Array.isArray(requestedZodiacs) ? requestedZodiacs : [requestedZodiacs]);
+  if (!signs.length || !signs.every((sign) => typeof sign === 'string' && getDailyZodiac(sign))) {
+    return NextResponse.json({ error: 'Invalid zodiac sign' }, { status: 400 });
+  }
+  const zodiacs = Array.from(new Set(signs as DailyZodiacSlug[]));
+  const jobs = langs.flatMap((lang) => zodiacs.map((zodiac) => ({ lang, zodiac })));
   const results: (GenerationResult | null)[] = jobs.map(() => null);
   let budgetExhausted = false;
 
@@ -110,6 +117,8 @@ export async function POST(request: NextRequest) {
         status: result.source === 'ai' ? 'ok' : 'error',
         cached: result.cacheStatus === 'HIT',
         ai: result.source === 'ai',
+        model: result.model,
+        attempts: result.attempts,
         ...(result.generationError ? { error: result.generationError } : {}),
         ...(result.upstreamStatus ? { upstreamStatus: result.upstreamStatus } : {}),
         ...(result.upstreamCode ? { upstreamCode: result.upstreamCode } : {}),
@@ -120,10 +129,8 @@ export async function POST(request: NextRequest) {
     }
   };
 
-  // A few signs at a time: twelve model calls at the full timeout would
-  // outlast the request budget, and bursts larger than a dozen a minute start
-  // coming back as upstream errors. Languages run one after another rather
-  // than all at once, with a short gap between the signs of each language.
+  // Legacy batch callers are serial and paced too. Scheduled production calls
+  // use one sign per request to stay within edge subrequest/wall-time limits.
   const runBatch = async (indexes: number[]) => {
     let cursor = 0;
     const worker = async () => {
@@ -158,23 +165,6 @@ export async function POST(request: NextRequest) {
     await runBatch(indexes);
   }
 
-  // Only an upstream hiccup (or a timeout) is worth asking for again; a missing
-  // key or a malformed answer will fail the same way a second later.
-  const retryableIndexes = () => results
-    .map((result, index) => (
-      result?.status === 'error' && (result.error === 'upstream' || result.error === 'timeout')
-        ? index
-        : -1
-    ))
-    .filter((index) => index >= 0);
-
-  let failedIndexes = retryableIndexes();
-  for (const delay of RETRY_DELAYS_MS) {
-    if (failedIndexes.length === 0 || budgetExhausted) break;
-    await sleep(delay);
-    await runBatch(failedIndexes);
-    failedIndexes = retryableIndexes();
-  }
 
   const settled = results.map((result, index) => result ?? {
     lang: jobs[index].lang,
@@ -187,6 +177,7 @@ export async function POST(request: NextRequest) {
     date,
     force,
     langs,
+    zodiacs,
     total: jobs.length,
     generated: ok,
     failed: jobs.length - ok,

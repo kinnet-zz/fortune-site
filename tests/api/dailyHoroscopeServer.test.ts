@@ -10,7 +10,7 @@ vi.mock('@cloudflare/next-on-pages', () => ({
   getRequestContext: getRequestContextMock,
 }));
 
-import { getDailyHoroscope } from '../../lib/dailyHoroscopeServer';
+import { getDailyHoroscope, parseRetryAfter } from '../../lib/dailyHoroscopeServer';
 
 function createKV() {
   return {
@@ -116,10 +116,10 @@ describe('daily horoscope server orchestration', () => {
     const kv = createKV();
     kv.get.mockResolvedValue(null);
     setCloudflareEnv(kv);
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(() => Promise.resolve(new Response(
       JSON.stringify({ error: { message: 'temporary outage' } }),
       { status: 503 },
-    )));
+    ))));
 
     const result = await getDailyHoroscope('pisces', '2026-07-20', {
       force: true,
@@ -140,12 +140,12 @@ describe('daily horoscope server orchestration', () => {
     const kv = createKV();
     kv.get.mockResolvedValue(null);
     setCloudflareEnv(kv);
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(() => Promise.resolve(new Response(
       JSON.stringify({
         error: { code: 429, message: 'Quota exceeded', status: 'RESOURCE_EXHAUSTED' },
       }),
       { status: 429 },
-    )));
+    ))));
 
     const result = await getDailyHoroscope('virgo', '2026-07-20', {
       force: true,

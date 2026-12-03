@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
 const { getRequestContextMock, getDailyHoroscopeMock } = vi.hoisted(() => ({
@@ -17,7 +17,7 @@ vi.mock('@/lib/dailyHoroscopeServer', () => ({
 import { POST } from '../../app/api/daily-horoscope/generate-all/route';
 
 function post(body: Record<string, unknown>) {
-  return POST(new NextRequest(
+  const response = POST(new NextRequest(
     'https://starfate.day/api/daily-horoscope/generate-all',
     {
       method: 'POST',
@@ -28,9 +28,12 @@ function post(body: Record<string, unknown>) {
       body: JSON.stringify(body),
     },
   ));
+  return vi.runAllTimersAsync().then(() => response);
 }
 
+beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
+  vi.useRealTimers();
   getRequestContextMock.mockReset();
   getDailyHoroscopeMock.mockReset();
   vi.unstubAllGlobals();
@@ -171,7 +174,7 @@ describe('daily horoscope generation job', () => {
     expect(body.results.some((result) => result.error === 'deferred')).toBe(true);
   });
 
-  it('retries the signs that failed once more', async () => {
+  it('leaves failed-only delayed retries to the workflow instead of multiplying calls', async () => {
     getRequestContextMock.mockReturnValue({ env: { CRON_SECRET: 'cron-secret' } });
     let calls = 0;
     getDailyHoroscopeMock.mockImplementation(async () => {
@@ -191,7 +194,27 @@ describe('daily horoscope generation job', () => {
     const response = await post({ date: '2026-07-20', lang: 'en' });
     const body = await response.json() as { generated: number; failed: number };
 
-    expect(getDailyHoroscopeMock).toHaveBeenCalledTimes(24);
-    expect(body).toMatchObject({ generated: 12, failed: 0 });
+    expect(getDailyHoroscopeMock).toHaveBeenCalledTimes(12);
+    expect(body).toMatchObject({ generated: 0, failed: 12 });
   }, 30000);
+
+  it('accepts singular and deduplicated subset parameters and passes model diagnostics', async () => {
+    getRequestContextMock.mockReturnValue({ env: { CRON_SECRET: 'cron-secret' } });
+    getDailyHoroscopeMock.mockResolvedValue({ source: 'ai', cacheStatus: 'MISS',
+      model: 'gemini-2.5-flash-lite', attempts: [{ model: 'gemini-2.5-flash-lite' }] });
+    const single = await (await post({ lang: 'ja', zodiac: 'aries' })).json();
+    expect(single).toMatchObject({ total: 1, generated: 1, failed: 0,
+      results: [{ zodiac: 'aries', model: 'gemini-2.5-flash-lite' }] });
+    const subset = await (await post({ langs: ['en', 'ko'], zodiacs: ['taurus', 'aries', 'aries'] })).json();
+    expect(subset.total).toBe(4);
+    expect(subset.zodiacs).toEqual(['taurus', 'aries']);
+  });
+
+  it.each([[], ['aries', 'invalid'], null, 42, 'Aries'])(
+    'rejects invalid zodiac subset %j before generation', async (zodiacs) => {
+      getRequestContextMock.mockReturnValue({ env: { CRON_SECRET: 'cron-secret' } });
+      expect((await post({ zodiacs })).status).toBe(400);
+      expect(getDailyHoroscopeMock).not.toHaveBeenCalled();
+    },
+  );
 });
