@@ -53,6 +53,8 @@ def request_one(date: str, lang: str, zodiac: str, secret: str, opener: Callable
     payload = json.dumps({"date": date, "lang": lang, "zodiac": zodiac}).encode()
     req = urllib.request.Request(ENDPOINT, data=payload, headers={
         "Authorization": f"Bearer {secret}", "Content-Type": "application/json",
+        # Cloudflare rejects Python's default urllib User-Agent before the API.
+        "User-Agent": "Mozilla/5.0",
     }, method="POST")
     try:
         with opener(req, timeout=REQUEST_TIMEOUT) as response:

@@ -1,7 +1,8 @@
+import json
 import unittest
 from unittest.mock import Mock
 
-from scripts.generate_daily_horoscopes import parse_response, run, summarize
+from scripts.generate_daily_horoscopes import parse_response, request_one, run, summarize
 
 
 class Clock:
@@ -16,6 +17,20 @@ class Clock:
 
 
 class RunnerTests(unittest.TestCase):
+    def test_request_uses_browser_user_agent_and_single_sign_payload(self):
+        response = Mock(status=200)
+        response.read.return_value = json.dumps({"results": [{"lang": "ko", "zodiac": "aries", "status": "ok"}]}).encode()
+        manager = Mock()
+        manager.__enter__ = Mock(return_value=response)
+        manager.__exit__ = Mock(return_value=False)
+        opener = Mock(return_value=manager)
+        result = request_one("2026-12-05", "ko", "aries", "test-secret", opener=opener)
+        request = opener.call_args.args[0]
+        self.assertEqual(request.get_header("User-agent"), "Mozilla/5.0")
+        self.assertEqual(request.get_header("Authorization"), "Bearer test-secret")
+        self.assertEqual(json.loads(request.data), {"date": "2026-12-05", "lang": "ko", "zodiac": "aries"})
+        self.assertEqual(result["status"], "ok")
+
     def test_retries_only_failures_after_delay(self):
         clock = Clock()
         calls = []
