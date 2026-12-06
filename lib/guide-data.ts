@@ -1,3 +1,7 @@
+import { GUIDE_JA_A } from './guide-ja-a';
+import { GUIDE_JA_B } from './guide-ja-b';
+import { GUIDE_JA_C } from './guide-ja-c';
+
 export type Lang = 'ko' | 'en' | 'ja' | 'zh';
 
 export interface GuideSection {
@@ -23,7 +27,7 @@ export interface Guide {
   zh: GuideLang;
 }
 
-export const GUIDES: Guide[] = [
+const GUIDE_DRAFTS: Guide[] = [
   {
     slug: 'zodiac-compatibility',
     icon: '💑',
@@ -47,11 +51,11 @@ export const GUIDES: Guide[] = [
           h2: '최고의 궁합 조합 TOP 5',
           body: '점성술사들이 특히 높게 평가하는 조합입니다. 단, 어떤 조합이든 서로의 노력이 가장 중요합니다.',
           items: [
-            { title: '양자리 ♈ × 사자자리 ♌ (궁합도 97%)', desc: '불과 불의 만남. 서로의 열정을 증폭시키며 인생의 모험을 함께합니다.' },
-            { title: '황소자리 ♉ × 처녀자리 ♍ (궁합도 95%)', desc: '땅 원소 황금 커플. 안정적이고 헌신적인 파트너십으로 현실적인 목표를 함께 달성합니다.' },
-            { title: '게자리 ♋ × 전갈자리 ♏ (궁합도 96%)', desc: '물 원소의 깊은 유대. 서로의 내면을 직관적으로 이해하고 강한 신뢰를 쌓습니다.' },
-            { title: '쌍둥이자리 ♊ × 천칭자리 ♎ (궁합도 94%)', desc: '공기 원소 최강 커플. 끝없는 대화와 지적 자극으로 서로에게 영감을 줍니다.' },
-            { title: '사자자리 ♌ × 사수자리 ♐ (궁합도 93%)', desc: '자유로운 불의 영혼들. 함께라면 어디든 모험이 되는 역동적이고 즐거운 커플.' },
+            { title: '양자리 ♈ × 사자자리 ♌ (전통 해석 예시)', desc: '불과 불의 만남. 서로의 열정을 증폭시키며 인생의 모험을 함께합니다.' },
+            { title: '황소자리 ♉ × 처녀자리 ♍ (전통 해석 예시)', desc: '땅 원소 황금 커플. 안정적이고 헌신적인 파트너십으로 현실적인 목표를 함께 달성합니다.' },
+            { title: '게자리 ♋ × 전갈자리 ♏ (전통 해석 예시)', desc: '물 원소의 깊은 유대. 서로의 내면을 직관적으로 이해하고 강한 신뢰를 쌓습니다.' },
+            { title: '쌍둥이자리 ♊ × 천칭자리 ♎ (전통 해석 예시)', desc: '공기 원소 최강 커플. 끝없는 대화와 지적 자극으로 서로에게 영감을 줍니다.' },
+            { title: '사자자리 ♌ × 사수자리 ♐ (전통 해석 예시)', desc: '자유로운 불의 영혼들. 함께라면 어디든 모험이 되는 역동적이고 즐거운 커플.' },
           ],
         },
         {
@@ -82,7 +86,7 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '궁합이 좋아도 흔들리고, 나빠도 오래 가는 이유',
-          body: '별자리 궁합이 90% 이상인 커플이 헤어지는 일은 흔하고, 부딪힌다고 알려진 조합이 오래 사는 일도 흔합니다. 차이를 만드는 것은 갈등이 없는지가 아니라, 갈등이 생겼을 때 각자의 반응이 맞물리는지입니다.',
+          body: '별자리 궁합이 좋다고 소개되는 커플이 헤어지는 일은 흔하고, 부딪힌다고 알려진 조합이 오래 사는 일도 흔합니다. 차이를 만드는 것은 갈등이 없는지가 아니라, 갈등이 생겼을 때 각자의 반응이 맞물리는지입니다.',
           items: [
             { title: '화해의 속도가 비슷한가', desc: '불같은 별자리는 금방 풀고 물의 별자리는 오래 곱씹습니다. 속도가 다르면 한쪽은 이미 잊은 일을 다른 쪽이 계속 꺼내게 됩니다.' },
             { title: '애정을 표현하는 방식이 같은 언어인가', desc: '말로 표현하는 별자리와 행동으로 보여주는 별자리가 만나면, 서로 사랑받고 있다고 느끼지 못하는 일이 생깁니다.' },
@@ -119,11 +123,11 @@ export const GUIDES: Guide[] = [
           h2: 'Top 5 Best Match Combinations',
           body: 'These pairings are especially highly regarded by astrologers. Remember: mutual effort matters most in any relationship.',
           items: [
-            { title: 'Aries ♈ × Leo ♌ (97% match)', desc: 'Fire meets fire. Together they amplify each other\'s passion and embrace life\'s adventures.' },
-            { title: 'Taurus ♉ × Virgo ♍ (95% match)', desc: 'Earth\'s golden couple. Stable, devoted partnership with shared practical goals.' },
-            { title: 'Cancer ♋ × Scorpio ♏ (96% match)', desc: 'Deep water-sign bond. Intuitive understanding and unshakeable trust.' },
-            { title: 'Gemini ♊ × Libra ♎ (94% match)', desc: 'Air\'s power couple. Endless conversation and mutual intellectual inspiration.' },
-            { title: 'Leo ♌ × Sagittarius ♐ (93% match)', desc: 'Free-spirited fire. Together anywhere becomes an adventure.' },
+            { title: 'Aries ♈ × Leo ♌ (traditional example)', desc: 'Fire meets fire. Together they amplify each other\'s passion and embrace life\'s adventures.' },
+            { title: 'Taurus ♉ × Virgo ♍ (traditional example)', desc: 'Earth\'s golden couple. Stable, devoted partnership with shared practical goals.' },
+            { title: 'Cancer ♋ × Scorpio ♏ (traditional example)', desc: 'Deep water-sign bond. Intuitive understanding and unshakeable trust.' },
+            { title: 'Gemini ♊ × Libra ♎ (traditional example)', desc: 'Air\'s power couple. Endless conversation and mutual intellectual inspiration.' },
+            { title: 'Leo ♌ × Sagittarius ♐ (traditional example)', desc: 'Free-spirited fire. Together anywhere becomes an adventure.' },
           ],
         },
         {
@@ -155,11 +159,11 @@ export const GUIDES: Guide[] = [
           h2: 'ベストマッチ TOP 5',
           body: '占星術師が特に高く評価する組み合わせです。ただし、どの組み合わせでも互いの努力が最も重要です。',
           items: [
-            { title: '牡羊座 ♈ × 獅子座 ♌（相性97%）', desc: '火と火の出会い。互いの情熱を高め合い、人生の冒険を共にします。' },
-            { title: '牡牛座 ♉ × 乙女座 ♍（相性95%）', desc: '地のゴールデンカップル。安定した献身的なパートナーシップ。' },
-            { title: '蟹座 ♋ × 蠍座 ♏（相性96%）', desc: '水のサインの深い絆。直感的な理解と揺るぎない信頼。' },
-            { title: '双子座 ♊ × 天秤座 ♎（相性94%）', desc: '風のパワーカップル。尽きない会話と知的インスピレーション。' },
-            { title: '獅子座 ♌ × 射手座 ♐（相性93%）', desc: '自由な炎の魂。一緒にいればどこでも冒険になります。' },
+            { title: '牡羊座 ♈ × 獅子座 ♌（伝統的な解釈例）', desc: '火と火の出会い。互いの情熱を高め合い、人生の冒険を共にします。' },
+            { title: '牡牛座 ♉ × 乙女座 ♍（伝統的な解釈例）', desc: '地のゴールデンカップル。安定した献身的なパートナーシップ。' },
+            { title: '蟹座 ♋ × 蠍座 ♏（伝統的な解釈例）', desc: '水のサインの深い絆。直感的な理解と揺るぎない信頼。' },
+            { title: '双子座 ♊ × 天秤座 ♎（伝統的な解釈例）', desc: '風のパワーカップル。尽きない会話と知的インスピレーション。' },
+            { title: '獅子座 ♌ × 射手座 ♐（伝統的な解釈例）', desc: '自由な炎の魂。一緒にいればどこでも冒険になります。' },
           ],
         },
         {
@@ -191,11 +195,11 @@ export const GUIDES: Guide[] = [
           h2: '最佳配对 TOP 5',
           body: '占星师特别认可的配对组合。任何关系中，相互努力永远是最重要的。',
           items: [
-            { title: '白羊座 ♈ × 狮子座 ♌（配对97%）', desc: '火与火的相遇，互相激励热情，共同迎接人生的冒险。' },
-            { title: '金牛座 ♉ × 处女座 ♍（配对95%）', desc: '土象黄金组合，稳定忠诚，共同实现现实目标。' },
-            { title: '巨蟹座 ♋ × 天蝎座 ♏（配对96%）', desc: '水象深厚纽带，直觉性相互理解，信任牢固。' },
-            { title: '双子座 ♊ × 天秤座 ♎（配对94%）', desc: '风象强力组合，无尽对话和智识灵感。' },
-            { title: '狮子座 ♌ × 射手座 ♐（配对93%）', desc: '自由火焰的灵魂，在一起无处不是冒险。' },
+            { title: '白羊座 ♈ × 狮子座 ♌（传统解读例）', desc: '火与火的相遇，互相激励热情，共同迎接人生的冒险。' },
+            { title: '金牛座 ♉ × 处女座 ♍（传统解读例）', desc: '土象黄金组合，稳定忠诚，共同实现现实目标。' },
+            { title: '巨蟹座 ♋ × 天蝎座 ♏（传统解读例）', desc: '水象深厚纽带，直觉性相互理解，信任牢固。' },
+            { title: '双子座 ♊ × 天秤座 ♎（传统解读例）', desc: '风象强力组合，无尽对话和智识灵感。' },
+            { title: '狮子座 ♌ × 射手座 ♐（传统解读例）', desc: '自由火焰的灵魂，在一起无处不是冒险。' },
           ],
         },
         {
@@ -220,10 +224,10 @@ export const GUIDES: Guide[] = [
       sections: [
         {
           h2: '서양 점성술의 기원: 고대 바빌론',
-          body: '점성술의 역사는 약 4,000년 전 고대 메소포타미아(현재 이라크)의 바빌론으로 거슬러 올라갑니다. 바빌론 사제들은 밤하늘의 별과 행성 움직임을 관찰하며 농사, 전쟁, 왕국의 운명을 예측했습니다. 기원전 7세기경에는 황도 12궁(12별자리)이 정립되었고, 이것이 오늘날 우리가 사용하는 별자리 체계의 원형이 되었습니다.',
+          body: '점성술의 역사는 약 4,000년 전 고대 메소포타미아(현재 이라크)의 바빌론으로 거슬러 올라갑니다. 바빌론 사제들은 밤하늘의 별과 행성 움직임을 관찰하며 농사, 전쟁, 왕국의 운명을 예측했습니다. 기원전 500년경에는 황도 12궁(12별자리)이 정립되었고, 이것이 오늘날 우리가 사용하는 별자리 체계의 원형이 되었습니다.',
           items: [
             { title: '기원전 2000년경', desc: '바빌론에서 천체 관측 기록 시작. 왕의 운명을 별에서 읽음.' },
-            { title: '기원전 7세기', desc: '황도 12궁 확립. 고대 그리스로 점성술 지식 전파.' },
+            { title: '기원전 500년경', desc: '황도 12궁 확립. 고대 그리스로 점성술 지식 전파.' },
             { title: '기원전 4~2세기', desc: '그리스 시대에 개인 운세(호로스코프) 개념 발전. 철학과 결합.' },
           ],
         },
@@ -238,10 +242,10 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '현대 운세: 심리학과 AI의 결합',
-          body: '20세기에 들어 칼 융(Carl Jung)은 점성술을 심리학적 관점에서 재해석하여 "별자리는 우리의 심리적 경향을 보여주는 거울"이라고 했습니다. 오늘날의 운세는 과학적 예측 도구가 아닌 자기 이해와 성찰의 도구로 활용됩니다. AI 기술의 발전으로 이제는 개인화된 AI 운세가 매일 수백만 명에게 제공되고 있습니다.',
+          body: '현대의 일부 점성술 콘텐츠는 개인의 심리나 자기성찰을 강조합니다. 이는 과학적으로 검증된 성격 진단이나 예측 도구라는 뜻이 아닙니다. 신문·웹·앱과 AI 생성 콘텐츠는 전달 방식이 다르므로 작성 주체와 방법론, 실제 자료의 출처를 구분해 읽어야 합니다. 이용자 수나 효과를 검증하지 않은 통계는 여기서 제시하지 않습니다.',
           items: [
             { title: '왜 운세는 사랑받는가', desc: '불확실한 미래 앞에서 방향을 찾고 싶은 인간의 본능적 욕구. 자기 이해를 돕는 도구로서의 가치.' },
-            { title: '운세와 확증 편향', desc: '사람들은 자신에게 해당한다고 생각하는 운세 내용에 더 주목합니다. 이를 "바넘 효과"라 합니다.' },
+            { title: '바넘 효과와 확증 편향', desc: '바넘 효과는 일반적인 설명을 자신에게만 정확히 맞는다고 느끼는 경향입니다. 확증 편향은 자신의 생각을 뒷받침하는 사례를 선택적으로 기억하는 경향입니다.' },
           ],
         },
         {
@@ -249,7 +253,7 @@ export const GUIDES: Guide[] = [
           body: '한국에서 별자리 운세는 전통 사주와 다른 길로 들어왔습니다. 1990년대 신문과 잡지가 별자리 운세 연재를 두기 시작하면서 20~30대 독자에게 익숙해졌고, 2000년대 인터넷 포털의 운세 페이지가 이를 일상으로 옮겼습니다. 스마트폰 앱이 보급된 뒤에는 하루 한 번 확인하는 습관으로 굳었습니다.',
           items: [
             { title: '사주와 별자리가 공존하는 이유', desc: '사주는 태어난 시간을, 별자리는 태양과 행성의 위치를 봅니다. 질문이 다르기 때문에 둘 중 하나를 고르는 문제로 보지 않는 경우가 많습니다.' },
-            { title: '연도별 인기의 변화', desc: '새해 운세, 이직 시기, 연애운처럼 시기별 질문이 생길 때마다 이용이 늘어납니다. 특히 1월과 3월에 관심이 집중되는 경향이 있습니다.' },
+            { title: '연도별 이용 변화', desc: '새해 운세나 이직·연애 관련 질문은 시기에 따라 달라질 수 있지만, 월별 이용량을 확인할 수 있는 검증된 자료는 제시하지 않습니다.' },
             { title: '무료와 유료의 차이', desc: '무료 운세는 대개 일반화된 문장을 쓰고, 유료 상담은 개인의 여러 정보를 조합합니다. 정보가 많다고 반드시 더 정확해지는 것은 아닙니다.' },
           ],
         },
@@ -268,7 +272,7 @@ export const GUIDES: Guide[] = [
           items: [
             { title: '바빌로니아 점성술과 오늘날의 별자리는 같은 건가요?', desc: '뿌리는 같지만 내용은 다릅니다. 12궁의 틀과 행성의 의미는 이어졌고, 심리적 해석은 20세기에 크게 달라졌습니다.' },
             { title: '한국 사주와 서양 별자리 중 무엇이 오래됐나요?', desc: '사주는 중국의 음양오행과 간지 체계에서 출발했고, 서양 점성술은 메소포타미아에서 출발했습니다. 서로 다른 문명에서 각자 발전한 체계입니다.' },
-            { title: '점성술은 언제부터 개인 성격을 다뤘나요?', desc: '대체로 20세기 초반 이후입니다. 그 이전에는 사건과 운명을 다루는 쪽이 중심이었습니다.' },
+            { title: '점성술은 언제부터 개인 성격을 다뤘나요?', desc: '개인의 출생 시점을 다루는 해석은 고대 헬레니즘 시대에도 있었습니다. 현대의 심리 중심 해석과 고대의 사건·운명 해석을 같은 것으로 볼 수는 없습니다.' },
           ],
         },
       ],
@@ -280,10 +284,10 @@ export const GUIDES: Guide[] = [
       sections: [
         {
           h2: 'Origins: Ancient Babylon',
-          body: 'Astrology traces its roots back roughly 4,000 years to ancient Mesopotamia (modern Iraq). Babylonian priests observed the movements of stars and planets to predict harvests, wars, and the fates of kingdoms. By the 7th century BCE, the 12 zodiac signs were established, forming the basis of the system we use today.',
+          body: 'Astrology traces its roots back roughly 4,000 years to ancient Mesopotamia (modern Iraq). Babylonian priests observed the movements of stars and planets to predict harvests, wars, and the fates of kingdoms. By the c. 500 BCE, the 12 zodiac signs were established, forming the basis of the system we use today.',
           items: [
             { title: 'c. 2000 BCE', desc: 'Babylonians begin recording celestial observations to read the king\'s fate.' },
-            { title: '7th century BCE', desc: 'The 12-sign zodiac is established and spreads to ancient Greece.' },
+            { title: 'c. 500 BCE', desc: 'The 12-sign zodiac is established and spreads to ancient Greece.' },
             { title: '4th–2nd century BCE', desc: 'Greek era: personal horoscopes develop; astrology merges with philosophy.' },
           ],
         },
@@ -298,10 +302,10 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: 'Modern Era: Psychology & AI',
-          body: 'In the 20th century, Carl Jung reinterpreted astrology psychologically, suggesting that zodiac signs reflect our psychological tendencies. Today, fortune readings serve as tools for self-reflection rather than literal prediction. With AI, personalized daily readings are now available to millions worldwide.',
+          body: 'Some modern astrology content emphasizes psychology and self-reflection. This does not make it a scientifically validated personality test or prediction tool. Newspapers, websites, apps and AI-generated readings use different production methods; check the author, method and factual sources. No unverified audience or effectiveness statistics are presented here.',
           items: [
             { title: 'Why people love fortune telling', desc: 'An instinctive human desire to find direction amid uncertainty—and a tool for self-understanding.' },
-            { title: 'The Barnum effect', desc: 'People tend to accept vague statements that seem personally relevant. This cognitive bias explains much of horoscope appeal.' },
+            { title: 'The Barnum effect and confirmation bias', desc: 'The Barnum effect is feeling that general descriptions are uniquely accurate for you. Confirmation bias is selectively noticing or remembering examples that support an existing belief.' },
           ],
         },
       ],
@@ -313,10 +317,10 @@ export const GUIDES: Guide[] = [
       sections: [
         {
           h2: '起源：古代バビロン',
-          body: '占星術の歴史は約4,000年前の古代メソポタミア（現在のイラク）に遡ります。バビロンの祭司たちは星と惑星の動きを観察し、農業・戦争・王国の運命を予測しました。紀元前7世紀頃には黄道12宮が確立され、現在の星座体系の原型となりました。',
+          body: '占星術の歴史は約4,000年前の古代メソポタミア（現在のイラク）に遡ります。バビロンの祭司たちは星と惑星の動きを観察し、農業・戦争・王国の運命を予測しました。紀元前500年頃には黄道12宮が確立され、現在の星座体系の原型となりました。',
           items: [
             { title: '紀元前2000年頃', desc: 'バビロンで天体観測記録が始まる。星から王の運命を読む。' },
-            { title: '紀元前7世紀', desc: '黄道12宮が確立され、古代ギリシャへ伝播。' },
+            { title: '紀元前500年頃', desc: '黄道12宮が確立され、古代ギリシャへ伝播。' },
             { title: '紀元前4〜2世紀', desc: 'ギリシャ時代に個人ホロスコープの概念が発展。哲学と融合。' },
           ],
         },
@@ -331,7 +335,7 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '現代の運勢：心理学とAIの融合',
-          body: '20世紀にカール・ユングは占星術を心理学的に再解釈しました。現代の運勢は科学的予測ツールではなく、自己理解と内省のツールとして活用されています。AI技術の進歩により、パーソナライズされたAI占いが毎日数百万人に提供されています。',
+          body: '現代の一部の占星術コンテンツは心理や自己省察を重視しますが、科学的に検証された性格診断や予測手段ではありません。新聞、ウェブ、アプリ、AI生成の占いは制作方法が異なるため、作成者、方法、事実の出典を区別して読みましょう。未確認の利用者数や効果の統計はここでは示しません。',
           items: [
             { title: '運勢が愛される理由', desc: '不確実な未来に方向性を求める人間の本能的欲求。自己理解を助けるツールとしての価値。' },
             { title: 'バーナム効果', desc: '自分に当てはまると思う内容に注目する認知バイアス。星占いの普遍的な魅力を説明します。' },
@@ -364,7 +368,7 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '现代运势：心理学与AI的融合',
-          body: '20世纪荣格从心理学角度重新诠释占星术。现代运势不再是科学预测工具，而是自我理解和反思的工具。AI技术的进步使个性化AI运势每天为数百万人提供服务。',
+          body: '现代部分占星内容强调心理和自我反思，但这不代表科学验证的人格测试或预测工具。报纸、网站、应用和AI内容的制作方式不同，应区分作者、方法和事实来源。这里不提供未经核实的用户数量或效果统计。',
           items: [
             { title: '为什么运势受人喜爱', desc: '在不确定的未来中寻找方向的人类本能需求，以及作为自我理解工具的价值。' },
             { title: '巴纳姆效应', desc: '人们倾向于接受看似与自己相关的模糊描述，这种认知偏差解释了星座运势的广泛吸引力。' },
@@ -423,8 +427,8 @@ export const GUIDES: Guide[] = [
           h2: '안 좋은 카드가 나왔을 때 읽는 법',
           body: '탑이나 죽음 같은 카드가 나오면 겁부터 나기 마련입니다. 그러나 타로에서 무서운 카드는 대개 사건이 아니라 상태를 가리킵니다. 나쁜 카드가 나온 리딩은 대개 무엇을 정리해야 하는지를 알려 주는 쪽으로 읽습니다.',
           items: [
-            { title: '경고와 확정을 구분하기', desc: '카드가 경고하는 것은 지금의 방향을 그대로 두었을 때의 결과입니다. 방향을 바꾸면 결과도 달라진다는 것이 타로의 기본 전제입니다.' },
-            { title: '질문을 바꿔 다시 보기', desc: '예측형 질문은 불안을 키웁니다. 같은 상황을 어떻게 대처할지로 질문을 바꾸면 카드가 훨씬 구체적인 답을 줍니다.' },
+            { title: '상징적 해석으로 읽기', desc: '카드는 미래의 사실을 보여주는 것이 아닙니다. 카드의 상징을 자기 성찰의 재료로 활용하세요.' },
+            { title: '質問を言い換える', desc: '未来を事実として予測するのではなく、カードを自己省察のきっかけとして使います。どう対処するかと問い直すと、自分の考えを整理しやすくなります。' },
             { title: '하루에 한 번으로 제한하기', desc: '같은 질문을 반복하면 카드보다 내 불안이 리딩을 이끌게 됩니다. 결과가 마음에 들지 않아도 하루를 두고 보는 편이 낫습니다.' },
           ],
         },
@@ -546,7 +550,7 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '생명수(Life Path Number) 계산법',
-          body: '가장 중요한 수비학 숫자인 생명수는 생년월일의 모든 숫자를 합산하여 한 자리가 될 때까지 더하는 방식으로 계산합니다. (예: 1990년 3월 25일 → 1+9+9+0+0+3+2+5 = 29 → 2+9 = 11 → 1+1 = 2 → 생명수 2) 단, 11, 22, 33은 "마스터 넘버"로 더 이상 더하지 않습니다.',
+          body: '생명수는 생년월일의 숫자를 합하는 수비학의 문화적 규칙입니다. 예를 들어 1990년 3월 25일의 합은 1+9+9+0+0+3+2+5=29, 2+9=11입니다. 이 가이드에서 마스터 넘버 11·22·33을 유지하는 규칙을 선택하면 여기서 멈춰 11로 읽습니다. 모든 결과를 한 자리로 줄이는 다른 규칙에서는 1+1=2가 됩니다. 두 규칙을 섞지 말고 어떤 방식인지 먼저 밝히세요. 어느 쪽도 성격이나 미래를 과학적으로 측정하는 계산은 아닙니다.',
           items: [
             { title: '생명수 1 — 리더', desc: '독립적이고 야망이 넘치는 선구자. 강한 의지와 창조적 에너지의 소유자.' },
             { title: '생명수 2 — 협력자', desc: '조화와 균형을 추구하는 평화주의자. 뛰어난 감수성과 외교적 능력.' },
@@ -572,7 +576,7 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '생명수 1~9로 보는 관계 궁합',
-          body: '두 사람의 생명수를 나란히 놓으면 관계의 기본 결을 볼 수 있습니다. 생명수는 생년월일의 모든 자릿수를 더해 한 자리가 될 때까지 반복해서 얻습니다. 예를 들어 1990년 3월 14일생은 1+9+9+0+3+1+4=27, 2+7=9로 생명수 9입니다.',
+          body: '두 사람의 생명수를 나란히 놓는 것은 수비학의 해석 예이며, 과학적 궁합 측정은 아닙니다. 이 1~9의 간략 표에는 앞서 설명한 11·22·33 유지 방식과 다른 단일 자릿수 규칙을 적용합니다. 두 규칙을 섞지 말고 어떤 방식을 택했는지 먼저 밝히세요. 예를 들어 1990년 3월 14일은 합계 27, 2+7=9입니다.',
           items: [
             { title: '1 — 개척자', desc: '주도권을 잡으려 합니다. 5·7과 잘 맞고, 2·6과는 결정권을 나누는 연습이 필요합니다.' },
             { title: '2 — 조율자', desc: '관계에서 균형을 중시합니다. 4·8과 안정적으로 가고, 1·5의 속도에 지칠 수 있습니다.' },
@@ -589,7 +593,7 @@ export const GUIDES: Guide[] = [
           h2: '계산할 때 자주 틀리는 지점',
           body: '수비학 계산은 단순하지만, 어느 숫자를 기준으로 삼느냐에 따라 결과가 달라집니다. 서로 다른 생명수를 말하는 사람이 있다면 대개 아래 세 가지 중 하나입니다.',
           items: [
-            { title: '마스터 넘버를 줄여 버리는 경우', desc: '합이 11, 22, 33이면 더 줄이지 않고 그대로 쓰는 것이 서양 수비학의 관례입니다. 29를 2+9=11로 둘지, 2로 볼지에 따라 해석이 달라집니다.' },
+            { title: '계산 규칙을 혼용하는 경우', desc: '11·22·33을 유지하는 방식과 모두 한 자리로 줄이는 방식은 서로 다른 관례입니다. 한 방식을 먼저 선택해 일관되게 사용하고, 어느 쪽도 보편적인 정답이나 오답으로 단정하지 마세요.' },
             { title: '한국식 이름 수리와 섞는 경우', desc: '한국 작명에서 쓰는 획수 수리는 서양 수비학과 계산 체계가 다릅니다. 이름으로 얻은 숫자를 생명수와 같은 표에 넣으면 해석이 어긋납니다.' },
             { title: '음력 생일을 그대로 쓰는 경우', desc: '수비학은 대개 양력 생년월일을 기준으로 합니다. 음력으로 태어났다면 양력으로 변환한 뒤 계산해야 합니다.' },
           ],
@@ -598,7 +602,7 @@ export const GUIDES: Guide[] = [
           h2: '수비학에서 자주 받는 질문',
           body: '',
           items: [
-            { title: '생명수와 운명수는 다른가요?', desc: '둘 다 생년월일에서 나오지만, 생명수는 타고난 성향, 운명수(표현수)는 이름의 철자를 숫자로 바꿔 사회적 재능을 봅니다.' },
+            { title: '생명수와 운명수는 다른가요?', desc: '생명수는 생년월일의 숫자로 계산하고, 운명수(표현수)는 이름의 철자를 숫자로 바꾸는 별도 방식입니다. 각각 성향이나 재능을 설명하는 문화적 해석으로 쓰이며 과학적 측정값은 아닙니다.' },
             { title: '생명수가 11이나 22면 특별한가요?', desc: '마스터 넘버로 따로 다루지만, 특별한 사람이라는 뜻은 아닙니다. 두 자리 숫자의 특성이 함께 나타난다고 이해하면 됩니다.' },
             { title: '숫자로 궁합을 볼 때 가장 중요한 숫자는?', desc: '생명수가 기본입니다. 더 세밀하게 보려면 생일수(태어난 날)와 이름수를 함께 보는 경우가 많습니다.' },
           ],
@@ -617,7 +621,7 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: 'Calculating Your Life Path Number',
-          body: 'Your Life Path Number—the most important numerology number—is found by adding all digits in your birth date until you reach a single digit. Example: March 25, 1990 → 3+2+5+1+9+9+0 = 29 → 2+9 = 11 → 1+1 = 2 → Life Path 2. Note: 11, 22, and 33 are "Master Numbers" and are not reduced further.',
+          body: 'A Life Path number is a cultural numerology convention, not a scientific measure. For March 25, 1990 the digits sum to 29, then 2+9=11. Under the Master Number convention used in this guide, retain 11 (as with 22 or 33). Under a different all-single-digit convention, 1+1 gives 2. State the convention first rather than mixing the two.',
           items: [
             { title: 'Life Path 1 — The Leader', desc: 'Independent, ambitious pioneer with strong will and creative energy.' },
             { title: 'Life Path 2 — The Collaborator', desc: 'A peacemaker seeking harmony. Exceptional sensitivity and diplomacy.' },
@@ -655,7 +659,7 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: 'ライフパスナンバーの計算法',
-          body: '最も重要な数秘術の数字であるライフパスナンバーは、生年月日のすべての数字を一桁になるまで足し合わせて計算します。例：1990年3月25日→3+2+5+1+9+9+0=29→2+9=11→1+1=2→ライフパス2。なお11、22、33は「マスターナンバー」としてそれ以上減らしません。',
+          body: 'ライフパスナンバーは生年月日の数字を足す数秘術の文化的規則であり、科学的な測定ではありません。1990年3月25日は1+9+9+0+0+3+2+5=29、2+9=11です。このガイドで採用するマスターナンバー11・22・33を保持する規則では11で止めます。すべて一桁にする別の規則なら1+1=2です。異なる規則を混ぜず、採用した方式を最初に示しましょう。',
           items: [
             { title: 'ライフパス1 — リーダー', desc: '独立心旺盛で野心的な先駆者。強い意志と創造的エネルギー。' },
             { title: 'ライフパス2 — 協力者', desc: '調和と均衡を求める平和主義者。優れた感受性と外交的能力。' },
@@ -689,7 +693,7 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '生命数字计算方法',
-          body: '最重要的数字命理学数字——生命数字——通过将生日的所有数字相加直到得到个位数来计算。例：1990年3月25日→3+2+5+1+9+9+0=29→2+9=11→1+1=2→生命数字2。注意：11、22、33为"主数字"不再继续相加。',
+          body: '生命数字是数字命理学的文化规则，不是科学测量。1990年3月25日各数字相加为29，再相加得11。本指南采用保留11、22、33主数字的规则，因此停在11；另一种全部缩减至个位数的规则会得到2。应先说明规则，不混用两者。',
           items: [
             { title: '生命数字1 — 领袖', desc: '独立有抱负的先驱者，拥有强大的意志力和创造能量。' },
             { title: '生命数字2 — 合作者', desc: '追求和谐与平衡的和平主义者，拥有出色的感受力和外交能力。' },
@@ -723,7 +727,7 @@ export const GUIDES: Guide[] = [
       sections: [
         {
           h2: '윤회론이란?',
-          body: '윤회(輪廻, Reincarnation)는 사람이 죽은 후 영혼이 다른 몸으로 다시 태어난다는 믿음입니다. 전 세계 종교와 문화권에서 독자적으로 발전한 개념으로, 특히 동양 종교들과 고대 그리스 철학에서 중요하게 다뤄집니다. 세계 인구의 약 51%가 어떤 형태의 윤회를 믿는다는 연구도 있습니다.',
+          body: '윤회(輪廻, Reincarnation)는 사람이 죽은 후 영혼이 다른 몸으로 다시 태어난다는 믿음입니다. 전 세계 종교와 문화권에서 독자적으로 발전한 개념으로, 특히 동양 종교들과 고대 그리스 철학에서 중요하게 다뤄집니다. 세계적 믿음의 유병률을 말할 검증된 수치는 여기서 제시하지 않습니다.',
           items: [],
         },
         {
@@ -738,19 +742,19 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '심리학으로 보는 전생 경험',
-          body: '심리학자들은 전생 기억을 문자 그대로 받아들이지 않지만, 사람들이 전생을 경험하는 현상 자체에는 주목합니다. 버지니아 대학의 이안 스티븐슨 박사는 40년간 3,000건 이상의 전생 기억 사례를 수집했습니다. 이 중 일부는 당시 어린 아이들이 실제로 존재했던 과거의 인물과 장소를 정확히 묘사한 사례들이었습니다.',
+          body: '전생을 떠올렸다는 개인의 보고는 실제 경험에 대한 이야기일 수 있지만, 그 자체로 과거 생의 사실을 검증하지는 않습니다. 장면은 기억, 상상, 문화적 기대 등으로 해석될 수 있으므로 개인의 보고와 사실 확인을 구분해야 합니다.',
           items: [
-            { title: '전생 회귀 요법(PLR)', desc: '최면 상태에서 전생 기억을 탐색하는 심리 치료법. 현재의 공포증, 트라우마, 관계 패턴을 이해하는 데 도움을 줄 수 있습니다.' },
+            { title: '전생 회귀(PLR)', desc: '최면과 연관된 이미지나 이야기를 탐색하는 방식입니다. 공포증이나 트라우마에 효과가 입증된 치료법이 아니며, 심리·의료적 치료를 대신하지 않습니다.' },
             { title: '집단 무의식', desc: '칼 융은 인류 공통의 무의식인 집단 무의식을 제안했습니다. 전생 기억으로 경험되는 것 중 일부는 이 집단 무의식의 원형적 이미지일 수 있습니다.' },
           ],
         },
         {
           h2: '전생 체험 후기에서 되풀이되는 장면',
-          body: '전생 체험을 다룬 기록을 모아 보면, 놀랍게도 비슷한 장면이 반복됩니다. 흥미로운 점은 그 장면들이 대개 현재의 고민과 연결되어 있다는 사실입니다.',
+          body: '전생 체험에 관한 개인의 이야기에는 다음과 같은 장면이 등장하기도 합니다. 이는 측정된 반복 패턴이나 현재의 두려움과 연결된다는 증거가 아니라, 보고와 해석의 예입니다.',
           items: [
-            { title: '물과 관련된 장면', desc: '익사, 배, 홍수처럼 물이 등장하는 기억이 자주 보고됩니다. 물을 무의식적으로 두려워하는 사람에게서 특히 많이 나타납니다.' },
-            { title: '반복되는 이별과 배신', desc: '버려지거나 배신당하는 장면이 반복되면, 현재의 관계 패턴과 겹치는 경우가 많습니다.' },
-            { title: '끝나지 않은 임무', desc: '무언가를 완수하지 못했다는 감각이 남는 유형입니다. 현재의 과업 집착이나 완벽주의와 연결해 해석되곤 합니다.' },
+            { title: '물과 관련된 장면', desc: '익사, 배, 홍수 등이 개인의 이야기에서 언급되기도 합니다. 이는 예시일 뿐, 측정된 빈도나 현재 두려움과의 연관을 보여주는 증거가 아닙니다.' },
+            { title: '반복되는 이별과 배신', desc: '이별이나 배신 장면에 관한 보고도 있습니다. 현재 관계와의 연관은 개인의 해석이지 입증된 사실은 아닙니다.' },
+            { title: '끝나지 않은 임무', desc: '끝내지 못한 일을 느낀다는 이야기도 있습니다. 현재의 일이나 완벽주의와 잇는 것은 개인적 해석의 예입니다.' },
           ],
         },
         {
@@ -780,7 +784,7 @@ export const GUIDES: Guide[] = [
       sections: [
         {
           h2: 'What Is Reincarnation?',
-          body: 'Reincarnation is the belief that after death, the soul is reborn into a new body. The concept emerged independently across world religions and cultures—especially in Eastern traditions and ancient Greek philosophy. Studies suggest that roughly 51% of the world\'s population holds some form of belief in reincarnation.',
+          body: 'Reincarnation is the belief that after death, the soul is reborn into a new body. The concept developed in different religious and cultural traditions, including Eastern traditions and ancient Greek philosophy. No verified global prevalence estimate is claimed here.',
           items: [],
         },
         {
@@ -795,9 +799,9 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: 'Psychology and Past Life Experiences',
-          body: 'Psychologists don\'t take past-life memories at face value, but they study the phenomenon seriously. Dr. Ian Stevenson at the University of Virginia spent 40 years collecting over 3,000 past-life memory cases, some involving young children who accurately described real historical people and places.',
+          body: 'Personal reports of past-life memories describe experiences, but do not by themselves verify a past life or identify a historical person. Such accounts may be interpreted in different ways; reported experience should be distinguished from factual validation.',
           items: [
-            { title: 'Past Life Regression (PLR)', desc: 'A hypnotherapy technique exploring past-life memories. May help understand current phobias, traumas, and relationship patterns.' },
+            { title: 'Past Life Regression (PLR)', desc: 'A hypnosis-associated practice that explores imagery or narratives. It is not an established effective treatment for phobias or trauma and does not replace psychological or medical care.' },
             { title: 'The Collective Unconscious', desc: 'Jung proposed a shared unconscious containing universal archetypes. Some past-life experiences may reflect these archetypal images.' },
           ],
         },
@@ -825,9 +829,9 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '心理学から見た前世体験',
-          body: 'バージニア大学のイアン・スティーブンソン博士は40年間に3,000件以上の前世記憶事例を収集しました。一部では幼い子供が実際に存在した過去の人物や場所を正確に描写した事例もありました。',
+          body: '前世を思い出したという個人の報告は体験談ですが、それだけで過去の生や歴史上の人物を事実として確認するものではありません。報告された経験と事実の検証は区別する必要があります。',
           items: [
-            { title: '前世退行療法（PLR）', desc: '催眠状態で前世の記憶を探る心理療法。現在の恐怖症やトラウマ、関係パターンを理解するのに役立ちます。' },
+            { title: '前世退行（PLR）', desc: '催眠に関連したイメージや物語を探る方法です。恐怖症やトラウマへの有効性が確立した治療法ではなく、心理・医療的ケアの代わりにはなりません。' },
             { title: '集合的無意識', desc: 'ユングは人類共通の集合的無意識を提唱。前世記憶として体験されるものの一部はこの原型的イメージかもしれません。' },
           ],
         },
@@ -840,7 +844,7 @@ export const GUIDES: Guide[] = [
       sections: [
         {
           h2: '什么是轮回？',
-          body: '轮回（Reincarnation）是指人死后灵魂转世投胎到新躯体的信仰。这个概念在世界各地宗教和文化中独立发展，尤其在东方宗教和古希腊哲学中占有重要地位。研究显示全球约51%的人持有某种形式的轮回信仰。',
+          body: '轮回（Reincarnation）是指人死后灵魂转世投胎到新躯体的信仰。这个概念在世界各地宗教和文化中发展，尤其见于东方宗教和古希腊哲学。这里不提供未经核实的全球信仰比例。',
           items: [],
         },
         {
@@ -855,9 +859,9 @@ export const GUIDES: Guide[] = [
         },
         {
           h2: '心理学视角下的前世体验',
-          body: '弗吉尼亚大学的伊恩·史蒂文森博士用40年收集了3000多个前世记忆案例，其中一些案例中的幼童准确描述了真实存在过的历史人物和地点。',
+          body: '个人关于前世记忆的报告是对体验的叙述，但本身不能验证前世或确认历史人物。应区分个人报告、解释与事实核验。',
           items: [
-            { title: '前世回归疗法（PLR）', desc: '在催眠状态下探索前世记忆的心理治疗法，有助于理解现在的恐惧症、创伤和关系模式。' },
+            { title: '前世回归（PLR）', desc: '一种与催眠相关、探索意象或叙事的做法，并非已证实可有效治疗恐惧症或创伤的方法，也不能替代心理或医疗照护。' },
             { title: '集体无意识', desc: '荣格提出人类共有的集体无意识，某些前世记忆体验可能反映了这种原型性意象。' },
           ],
         },
@@ -1037,6 +1041,11 @@ export const GUIDES: Guide[] = [
     },
   },
 ];
+
+const JAPANESE_GUIDES = { ...GUIDE_JA_A, ...GUIDE_JA_B, ...GUIDE_JA_C };
+export const GUIDES: Guide[] = GUIDE_DRAFTS.map((guide) => ({
+  ...guide, ja: JAPANESE_GUIDES[guide.slug] ?? guide.ja,
+}));
 
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);

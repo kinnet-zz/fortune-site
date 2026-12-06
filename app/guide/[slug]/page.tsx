@@ -8,6 +8,9 @@ import { use } from 'react';
 import { getGuide, GUIDES } from '@/lib/guide-data';
 import { useLang } from '@/lib/useLang';
 import AdUnit from '@/components/AdUnit';
+import GuideDiagram from '@/components/GuideDiagram';
+import { EditorialMeta } from '@/components/EditorialMeta';
+import { GUIDE_REFERENCES } from '@/lib/editorial';
 
 const bgStyle = {
   background: '#101620',
@@ -39,12 +42,14 @@ export default function GuidePage({ params }: { params: Promise<{ slug: string }
           <div className="text-5xl mb-4">{guide.icon}</div>
           <h1 className="text-3xl font-bold text-[#f2f0ea] mb-3">{c.title}</h1>
           <p className="text-[#bdc5d1] text-base max-w-xl mx-auto leading-relaxed">{c.subtitle}</p>
+          <EditorialMeta lang={lang} sources={GUIDE_REFERENCES[slug] ?? []} />
         </header>
 
         <div className="space-y-12">
           {c.sections.map((section, si) => (
             <section key={si} aria-labelledby={`s${si}`}>
               <h2 id={`s${si}`} className="text-xl font-bold text-[#f2f0ea] mb-4">{section.h2}</h2>
+              {si === 0 && <GuideDiagram slug={slug} lang={lang} />}
               {section.body && (
                 <p className="text-[#bdc5d1] text-sm leading-relaxed mb-5">{section.body}</p>
               )}

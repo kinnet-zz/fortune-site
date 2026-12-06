@@ -1,3 +1,5 @@
+import { getChineseZodiacYears } from './chinese-zodiac-years';
+
 // 띠별 상세 페이지의 한국어 심화 콘텐츠. 요약 카드(성격·연애·금전·직업)만으로는
 // 설명이 부족해, 띠마다 다른 실제 생활 장면(일·돈·관계·출생 연도 확인)을 따로 적는다.
 // 번역 데이터는 기존 CHINESE_ZODIAC_CONTENT를 그대로 쓰고, 이 파일은 한국어 판에만 쓴다.
@@ -16,9 +18,10 @@ export interface DeepFaq {
 export interface ChineseZodiacDeep {
   sections: DeepSection[];
   faq: DeepFaq[];
+  boundaryTable?: { caption: string; rows: [string, string, string][]; source: string };
 }
 
-export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
+const DEEP_COPY: Record<string, ChineseZodiacDeep> = {
   rat: {
     sections: [
       {
@@ -48,16 +51,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '쥐띠 해는 1924, 1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020년이고 다음 쥐띠 해는 2032년입니다. 주의할 점은 1월 1일이 아니라 설날을 기준으로 띠가 바뀐다는 것입니다. 예를 들어 2020년 1월 25일(설날) 이전에 태어났다면 양력으로는 2020년생이지만 띠는 2019년 돼지띠입니다.',
-          '사주에서는 설날보다 입춘(양력 2월 4일경)을 기준으로 띠를 봅니다. 그래서 2월 초에 태어난 사람은 통상적인 띠와 사주에서 말하는 띠가 다를 수 있습니다. 두 기준 중 하나만 옳은 것은 아니니, 띠를 활용할 때는 "설날 기준"인지 "입춘 기준"인지 먼저 밝히는 것이 좋습니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '쥐띠는 몇 년생인가요?',
-        a: '1924, 1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020년생이 쥐띠이고, 다음은 2032년입니다. 12년마다 돌아오며, 같은 해라도 설날 이전 출생이면 이전 해의 띠가 됩니다.',
+        a: '',
       },
       {
         q: '쥐띠와 가장 잘 맞는 띠는?',
@@ -73,7 +73,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '쥐(子)는 어떤 시간과 상징을 가지나요?',
-        a: '십이지에서 쥐는 밤 11시 30분부터 새벽 1시 30분까지의 자시(子時)에 해당하고, 물(水)의 기운과 부(富), 다산을 상징합니다. 그래서 쥐띠를 재물과 연결해 이야기하는 경우가 많습니다.',
+        a: '',
       },
     ],
   },
@@ -106,16 +106,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '소띠 해는 1925, 1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021년이고 다음은 2033년입니다. 띠는 양력 1월 1일이 아니라 설날에 바뀝니다. 2021년 설날은 2월 12일이었으므로, 2021년 1월에 태어났다면 띠는 쥐띠입니다.',
-          '사주는 입춘(2월 4일경)을 기준으로 삼기 때문에 1~2월 출생자는 두 기준의 결과가 다를 수 있습니다. 가족끼리 띠 이야기를 할 때 서로 다른 띠를 말한다면, 대개 이 기준 차이 때문입니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '소띠는 몇 년생인가요?',
-        a: '1925, 1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021년생이며 다음은 2033년입니다. 설날 이전 출생이면 이전 해 띠(쥐띠)가 됩니다.',
+        a: '',
       },
       {
         q: '소띠와 잘 맞는 띠는?',
@@ -131,7 +128,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '소(丑)는 어떤 시간과 상징을 가지나요?',
-        a: '새벽 1시 30분부터 3시 30분까지의 축시(丑時)에 해당하고, 땅(土)의 기운과 근면, 인내를 상징합니다. 논밭을 가는 소의 이미지처럼 묵묵히 일하는 힘을 뜻합니다.',
+        a: '',
       },
     ],
   },
@@ -164,16 +161,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '호랑이띠 해는 1926, 1938, 1950, 1962, 1974, 1986, 1998, 2010, 2022년이고 다음은 2034년입니다. 2022년 설날은 2월 1일이었으므로, 2022년 1월 출생자는 소띠입니다.',
-          '사주 기준으로는 입춘(2월 4일경)이 해의 경계입니다. 2월 1~3일 사이에 태어났다면 통상 띠와 사주 띠가 갈리는 대표적인 경우입니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '호랑이띠는 몇 년생인가요?',
-        a: '1926, 1938, 1950, 1962, 1974, 1986, 1998, 2010, 2022년생이고 다음은 2034년입니다. 설날 이전 출생은 소띠로 봅니다.',
+        a: '',
       },
       {
         q: '호랑이띠와 잘 맞는 띠는?',
@@ -189,7 +183,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '호랑이(寅)는 어떤 시간과 상징을 가지나요?',
-        a: '새벽 3시 30분부터 5시 30분까지의 인시(寅時)에 해당하고 나무(木)의 기운, 용기와 시작을 상징합니다. 어둠이 걷히며 세상이 움직이기 시작하는 시간이라는 뜻이 담겨 있습니다.',
+        a: '',
       },
     ],
   },
@@ -222,16 +216,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '토끼띠 해는 1927, 1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023년이고 다음은 2035년입니다. 2023년 설날은 1월 22일이었으므로 2023년 1월 초 출생자는 호랑이띠입니다.',
-          '사주에서는 입춘을 기준으로 하기 때문에, 1월 하순~2월 초 출생자는 가족이 기억하는 띠와 다를 수 있습니다. 정확히 알고 싶다면 출생 연도와 생일을 함께 확인해야 합니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '토끼띠는 몇 년생인가요?',
-        a: '1927, 1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023년생이고 다음은 2035년입니다. 설날 이전이면 호랑이띠가 됩니다.',
+        a: '',
       },
       {
         q: '토끼띠와 잘 맞는 띠는?',
@@ -247,7 +238,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '토끼(卯)는 어떤 시간과 상징을 가지나요?',
-        a: '새벽 5시 30분부터 7시 30분까지의 묘시(卯時)에 해당하고 나무(木)의 기운, 성장과 평화를 상징합니다. 해가 뜨며 만물이 깨어나는 시간입니다.',
+        a: '',
       },
     ],
   },
@@ -280,16 +271,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '용띠 해는 1928, 1940, 1952, 1964, 1976, 1988, 2000, 2012, 2024년이고 다음은 2036년입니다. 2024년 설날은 2월 10일이었으므로, 2024년 1월 출생자는 토끼띠입니다.',
-          '흔히 2000년생을 "밀레니엄 용띠"로 부르지만, 2000년 설날은 2월 5일이어서 1월 출생자는 토끼띠입니다. 이 경우가 실제로 자주 헷갈리는 대표 사례입니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '용띠는 몇 년생인가요?',
-        a: '1928, 1940, 1952, 1964, 1976, 1988, 2000, 2012, 2024년생이고 다음은 2036년입니다. 2000년 2월 5일 이전 출생은 토끼띠입니다.',
+        a: '',
       },
       {
         q: '용띠와 잘 맞는 띠는?',
@@ -305,7 +293,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '용(辰)은 어떤 시간과 상징을 가지나요?',
-        a: '오전 7시 30분부터 9시 30분까지의 진시(辰時)에 해당하고 땅(土)의 기운, 변화와 권위를 상징합니다. 십이지에서 유일하게 실재하지 않는 상상의 동물입니다.',
+        a: '',
       },
     ],
   },
@@ -338,16 +326,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '뱀띠 해는 1929, 1941, 1953, 1965, 1977, 1989, 2001, 2013, 2025년이고 다음은 2037년입니다. 2025년 설날은 1월 29일이었으므로 2025년 1월 초 출생자는 용띠입니다.',
-          '십이지에서 뱀은 여섯 번째이고, 사주에서는 입춘을 기준으로 해가 바뀝니다. 1~2월 출생자는 두 기준이 다를 수 있으니 확인이 필요합니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '뱀띠는 몇 년생인가요?',
-        a: '1929, 1941, 1953, 1965, 1977, 1989, 2001, 2013, 2025년생이고 다음은 2037년입니다. 2025년 1월 29일 이전 출생은 용띠입니다.',
+        a: '',
       },
       {
         q: '뱀띠와 잘 맞는 띠는?',
@@ -363,7 +348,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '뱀(巳)은 어떤 시간과 상징을 가지나요?',
-        a: '오전 9시 30분부터 11시 30분까지의 사시(巳時)에 해당하고 불(火)의 기운, 지혜와 변화를 상징합니다. 허물을 벗는 동물이라 재생과 회복의 의미도 함께 갖습니다.',
+        a: '',
       },
     ],
   },
@@ -396,16 +381,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '말띠 해는 1930, 1942, 1954, 1966, 1978, 1990, 2002, 2014, 2026년이고 다음은 2038년입니다. 2026년은 설날이 2월 17일이므로, 2026년 1월 출생자는 여전히 뱀띠입니다.',
-          '흔히 2026년을 "말의 해"라고 부르지만, 설날 이전에 태어난 아이는 뱀띠로 기록된다는 점을 기억해 두면 좋습니다. 사주 기준으로는 입춘(2월 4일경)이 기준입니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '말띠는 몇 년생인가요?',
-        a: '1930, 1942, 1954, 1966, 1978, 1990, 2002, 2014, 2026년생이고 다음은 2038년입니다. 2026년 2월 17일 이전 출생은 뱀띠입니다.',
+        a: '',
       },
       {
         q: '말띠와 잘 맞는 띠는?',
@@ -421,7 +403,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '말(午)은 어떤 시간과 상징을 가지나요?',
-        a: '오전 11시 30분부터 오후 1시 30분까지의 오시(午時)에 해당하고 불(火)의 기운, 활동과 자유를 상징합니다. 해가 가장 높이 뜨는 시간이라는 뜻이 담겨 있습니다.',
+        a: '',
       },
     ],
   },
@@ -454,16 +436,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '양띠 해는 1931, 1943, 1955, 1967, 1979, 1991, 2003, 2015, 2027년이고 다음은 2039년입니다. 2027년 설날은 2월 6일이므로 2027년 1월 출생자는 원숭이띠입니다.',
-          '띠가 바뀌는 기준은 양력 1월 1일이 아니라 설날이며, 사주는 입춘을 씁니다. 1~2월 출생자는 두 기준이 다를 수 있으니 띠를 이야기할 때 기준을 밝히는 것이 좋습니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '양띠는 몇 년생인가요?',
-        a: '1931, 1943, 1955, 1967, 1979, 1991, 2003, 2015, 2027년생이고 다음은 2039년입니다. 2027년 2월 6일 이전 출생은 원숭이띠입니다.',
+        a: '',
       },
       {
         q: '양띠와 잘 맞는 띠는?',
@@ -479,7 +458,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '양(未)은 어떤 시간과 상징을 가지나요?',
-        a: '오후 1시 30분부터 3시 30분까지의 미시(未時)에 해당하고 땅(土)의 기운, 온화함과 풍요를 상징합니다. 무리를 지어 풀을 뜯는 양의 이미지에서 평화의 뜻이 나왔습니다.',
+        a: '',
       },
     ],
   },
@@ -512,16 +491,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '원숭이띠 해는 1932, 1944, 1956, 1968, 1980, 1992, 2004, 2016, 2028년이고 다음은 2040년입니다. 2028년 설날은 1월 26일이므로 2028년 1월 초 출생자는 양띠입니다.',
-          '띠의 경계는 설날이고, 사주는 입춘을 기준으로 합니다. 1~2월생이라면 두 기준을 함께 확인해 보는 것이 정확합니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '원숭이띠는 몇 년생인가요?',
-        a: '1932, 1944, 1956, 1968, 1980, 1992, 2004, 2016, 2028년생이고 다음은 2040년입니다.',
+        a: '',
       },
       {
         q: '원숭이띠와 잘 맞는 띠는?',
@@ -537,7 +513,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '원숭이(申)는 어떤 시간과 상징을 가지나요?',
-        a: '오후 3시 30분부터 5시 30분까지의 신시(申時)에 해당하고 금(金)의 기운, 재치와 민첩함을 상징합니다.',
+        a: '',
       },
     ],
   },
@@ -570,16 +546,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '닭띠 해는 1933, 1945, 1957, 1969, 1981, 1993, 2005, 2017, 2029년이고 다음은 2041년입니다. 2029년 설날은 2월 13일이므로 2029년 1월 출생자는 원숭이띠입니다.',
-          '설날과 입춘 중 어느 기준을 쓰느냐에 따라 1~2월 출생자의 띠가 달라질 수 있습니다. 가족끼리 띠가 다르게 기억되는 흔한 이유입니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '닭띠는 몇 년생인가요?',
-        a: '1933, 1945, 1957, 1969, 1981, 1993, 2005, 2017, 2029년생이고 다음은 2041년입니다.',
+        a: '',
       },
       {
         q: '닭띠와 잘 맞는 띠는?',
@@ -595,7 +568,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '닭(酉)은 어떤 시간과 상징을 가지나요?',
-        a: '오후 5시 30분부터 7시 30분까지의 유시(酉時)에 해당하고 금(金)의 기운, 성실과 정확을 상징합니다. 해가 지며 하루를 마감하는 시간입니다.',
+        a: '',
       },
     ],
   },
@@ -628,16 +601,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '개띠 해는 1934, 1946, 1958, 1970, 1982, 1994, 2006, 2018, 2030년이고 다음은 2042년입니다. 2030년 설날은 2월 3일이므로 2030년 1월 출생자는 닭띠입니다.',
-          '설날 기준과 입춘 기준이 다를 수 있으니, 1~2월 출생자라면 두 기준을 모두 확인하는 것이 정확합니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '개띠는 몇 년생인가요?',
-        a: '1934, 1946, 1958, 1970, 1982, 1994, 2006, 2018, 2030년생이고 다음은 2042년입니다.',
+        a: '',
       },
       {
         q: '개띠와 잘 맞는 띠는?',
@@ -653,7 +623,7 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '개(戌)는 어떤 시간과 상징을 가지나요?',
-        a: '오후 7시 30분부터 9시 30분까지의 술시(戌時)에 해당하고 땅(土)의 기운, 충직과 수호를 상징합니다. 집을 지키는 개의 이미지에서 신뢰의 뜻이 나왔습니다.',
+        a: '',
       },
     ],
   },
@@ -686,16 +656,13 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       {
         icon: '📅',
         title: '내 띠를 정확히 확인하는 법',
-        paragraphs: [
-          '돼지띠 해는 1935, 1947, 1959, 1971, 1983, 1995, 2007, 2019, 2031년이고 다음은 2043년입니다. 2031년 설날은 1월 23일이므로 2031년 1월 초 출생자는 개띠입니다.',
-          '2019년 2월 5일(설날) 이전 출생자도 개띠가 됩니다. 띠를 확인할 때는 출생 연도와 설날 날짜를 함께 보아야 정확합니다.',
-        ],
+        paragraphs: [],
       },
     ],
     faq: [
       {
         q: '돼지띠는 몇 년생인가요?',
-        a: '1935, 1947, 1959, 1971, 1983, 1995, 2007, 2019, 2031년생이고 다음은 2043년입니다.',
+        a: '',
       },
       {
         q: '돼지띠와 잘 맞는 띠는?',
@@ -711,8 +678,40 @@ export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = {
       },
       {
         q: '돼지(亥)는 어떤 시간과 상징을 가지나요?',
-        a: '오후 9시 30분부터 11시 30분까지의 해시(亥時)에 해당하고 물(水)의 기운, 관대함과 풍요를 상징합니다. 하루가 완전히 저문 뒤의 시간입니다.',
+        a: '',
       },
     ],
   },
 };
+
+
+const ANIMAL_ORDER = ['rat','ox','tiger','rabbit','dragon','snake','horse','goat','monkey','rooster','dog','pig'];
+const BRANCH_HOURS = ['23:00–01:00','01:00–03:00','03:00–05:00','05:00–07:00','07:00–09:00','09:00–11:00','11:00–13:00','13:00–15:00','15:00–17:00','17:00–19:00','19:00–21:00','21:00–23:00'];
+// HKO Gregorian–Lunar conversion tables: dates in Hong Kong (UTC+8), NOT birth-boundary instants.
+const BOUNDARIES: Record<string, { year: number; lunar: string; spring: string; previous: string; example: string }> = {
+  monkey: { year: 2016, lunar: '2016-02-08', spring: '2016-02-04', previous: '양띠', example: '2016-02-06은 설날 전이지만 입춘 날짜 후입니다. 설날 기준이라면 양띠, 입춘 기준을 채택한다면 원숭이띠로 해석할 수 있어 결과가 달라지는 사례입니다.' },
+  rooster: { year: 2017, lunar: '2017-01-28', spring: '2017-02-03', previous: '원숭이띠', example: '2017-01-30은 설날 후이지만 입춘 날짜 전입니다. 설날 기준이라면 닭띠, 입춘 기준을 채택한다면 원숭이띠로 해석할 수 있습니다. 연도 숫자 하나로 두 기준의 결과를 합치지 않습니다.' },
+  dog: { year: 2018, lunar: '2018-02-16', spring: '2018-02-04', previous: '닭띠', example: '2018-02-10은 설날 전이지만 입춘 날짜 후입니다. 설날 기준이라면 닭띠, 입춘 기준을 채택한다면 개띠로 해석할 수 있습니다. 입춘과 설날의 순서가 다른 해도 있음을 확인하는 예제입니다.' },
+  pig: { year: 2019, lunar: '2019-02-05', spring: '2019-02-04', previous: '개띠', example: '2019-02-03은 설날·입춘 날짜보다 앞서 두 기준 모두 개띠에 해당하는 예제입니다. 2019-02-06은 두 날짜보다 뒤입니다. 다만 2월 4일 출생은 날짜만으로 입춘 전후를 단정하지 않고 시간대와 정확한 절입 시각을 별도로 확인해야 합니다.' },
+};
+
+/** Every year reference in the displayed deep copy shares the page's explicit date basis. */
+export function getChineseZodiacDeep(slug: string, referenceDate: Date): ChineseZodiacDeep {
+  const raw = DEEP_COPY[slug];
+  if (!raw) throw new RangeError(`Unknown animal: ${slug}`);
+  const sequence = getChineseZodiacYears(slug, referenceDate);
+  const name = raw.faq[0].q.split('는')[0];
+  const yearCopy = `${name}의 달력 연도 예시는 ${sequence.years}년입니다. 기준 연도 다음에 가장 가까운 ${name} 해는 ${sequence.nextYear}년입니다. 이 목록은 12년 순환을 표시한 연도 안내이며, 특정 생일의 띠를 판정한 결과는 아닙니다.`;
+  const boundaryNote = '출생 띠를 확인할 때는 먼저 설날 기준인지 입춘 기준인지 선택해야 합니다. 설날을 해의 경계로 삼는 관습과 입춘을 사용하는 명리 해석은 서로 다릅니다. 1~2월 출생자는 양력 출생연도만으로 단정하지 말고 해당 연도의 공식 역서에서 날짜를 확인하세요. 입춘 당일의 판정에는 정확한 절입 시각과 시간대까지 필요하며, 이 페이지는 확인하지 않은 시각을 계산해 제시하지 않습니다.';
+  const sections = raw.sections.map((section, index) => index === 3 ? { ...section, paragraphs: [yearCopy, boundaryNote] } : section);
+  const faq = raw.faq.map((item, index) => index === 0 ? { ...item, a: `${yearCopy} ${boundaryNote}` } : index === 4 ? { ...item, a: `홍콩 천문대의 전통 시진 대응표에서 이 지지의 명목 구간은 ${BRANCH_HOURS[ANIMAL_ORDER.indexOf(slug)]}입니다. 각 구간은 두 시간이며 자시는 자정을 걸칩니다. 상징은 문화적 해석이지 성격이나 운명을 검증한 결과는 아닙니다. 지역 태양시 보정은 출생지 경도·시간대·균시차에 따라 달라져 일률적으로 30분을 더할 수 없습니다. 이 안내는 출생지 보정을 적용한 판정기가 아닙니다.` } : item);
+  const boundary = BOUNDARIES[slug];
+  if (!boundary) return { sections, faq };
+  sections.push({ icon: '📖', title: `${name} 경계 예제와 시각 기준`, paragraphs: [boundary.example, '아래 날짜는 홍콩 천문대 변환표의 홍콩 기준(UTC+8) 달력일입니다. 한국·일본 출생 시각에 적용하려면 해당 시간대와 절입 시각을 확인해야 합니다. 날짜 표만으로 경계 당일의 분 단위 판정을 하지 않습니다.', `이 지지의 표준 시진 안내는 ${BRANCH_HOURS[ANIMAL_ORDER.indexOf(slug)]}입니다. 시진의 두 시간 구분과 출생지에 따른 태양시 보정은 별개의 단계입니다. 서로 다른 도시의 보정값을 복사하거나 전체 시진을 30분씩 이동시키지 않습니다. 이 페이지는 보정을 적용하지 않은 설명 자료입니다.`] });
+  return { sections, faq, boundaryTable: { caption: `${name}: 설날과 입춘의 다른 경계 — 홍콩 기준 날짜`, source: `https://www.hko.gov.hk/en/gts/time/calendar/text/files/T${boundary.year}e.txt`, rows: [ ['설날', boundary.lunar, `설날 기준에서 ${boundary.previous} 해와 구별하는 날짜`], ['입춘', boundary.spring, '입춘 기준의 날짜; 정확한 경계 시각은 별도 확인'], ['시진', BRANCH_HOURS[ANIMAL_ORDER.indexOf(slug)], '명목 두 시간 구간; 지역 태양시 보정 미적용'] ] } };
+}
+
+// Compatibility snapshot for existing data-only guards; rendered pages pass their own server date.
+export const CHINESE_ZODIAC_DEEP: Record<string, ChineseZodiacDeep> = Object.fromEntries(
+  ANIMAL_ORDER.map((slug) => [slug, getChineseZodiacDeep(slug, new Date())]),
+);

@@ -275,65 +275,66 @@ export const howToReadDailyFortune: BlogArticleContent = {
 };
 
 export const dailyHoroscopeHabit: BlogArticleContent = {
+  related: ['how-to-read-daily-fortune'],
   ko: {
     intro:
-      '맞아서 계속한 게 아니었다. 틀릴 때 오히려 더 많은 것을 배웠다. 4년간 하루도 빠짐없이 운세를 확인한 사람의 솔직한 기록.',
+      '틀린 예측도 기록해 돌아보는 가상 사례를 통해, 운세 습관의 심리와 예측의 한계를 살펴봅니다.',
     cta: '오늘의 운세를 직접 확인해보고 싶다면',
     sections: [
       {
         heading: '시작은 우연이었다',
         blocks: [
-          { t: 'p', text: '2021년 초였다. 당시 나는 이직을 준비하면서 마음이 굉장히 불안정했다. 재직 중인 회사에서의 평가는 나쁘지 않았지만, 3년 넘게 같은 일을 반복하는 것에 지쳐 있었고, 새로운 곳으로 옮겼다가 잘 적응하지 못하면 어떡하나 하는 걱정이 늘 따라다녔다.' },
-          { t: 'p', text: '그 시기에 친구가 운세 앱을 추천해줬다. "야, 너 물병자리잖아. 올해 물병자리 운이 엄청 좋대." 나는 그런 말을 딱히 믿지 않는 편이었다. 통계학을 전공한 사람이 별자리 운세를 진지하게 받아들인다는 게 스스로 우습게 느껴지기도 했다. 그냥 심심풀이로 딱 한 번만 보자고 앱을 깔았다.' },
-          { t: 'p', text: '그게 4년이 됐다. 지금도 매일 아침 커피를 내리면서 그날의 운세를 확인한다.' },
+          { t: 'p', text: '가상 사례의 배경은 2021년 초로 설정한다. 이직을 앞둔 인물은 현재 직장의 평가가 나쁘지 않은데도, 3년 넘게 같은 일을 반복한 데 지쳐 새 직장에 잘 적응할 수 있을지 걱정한다.' },
+          { t: 'p', text: '친구가 “너 물병자리잖아. 올해 물병자리 운이 엄청 좋대”라며 운세 앱을 권한다. 통계학을 전공한 인물은 별자리 운세를 진지하게 믿지는 않지만, 호기심에 한 번 살펴보기로 한다.' },
+          { t: 'p', text: '가상의 사례 속 인물은 4년째 매일 아침 커피를 내리며 그날의 운세를 확인한다고 상상해 보자.' },
           { t: 'image', src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&auto=format&fit=crop&q=80', alt: '아침 커피와 노트', caption: '매일 아침의 루틴 — 커피 한 잔과 함께 시작하는 하루' },
         ],
       },
       {
         heading: '처음 6개월 — 확증 편향의 함정',
         blocks: [
-          { t: 'p', text: '초반에는 솔직히 \'맞는 것만 기억하는\' 패턴에 빠졌다. 운세에서 "오늘 예상치 못한 좋은 소식이 있을 것"이라고 했는데, 점심에 팀장님이 커피를 사줬다. 나는 그걸 맞았다고 기록했다. 반대로 "재물운이 좋지 않으니 지출을 줄이라"고 했는데 지하철에서 지갑을 잃어버렸을 때는 소름이 돋는다고 생각했다.' },
-          { t: 'p', text: '하지만 운세가 "대인관계에서 오해가 생길 수 있다"고 했는데 아무 일도 없이 하루가 끝나면 그냥 넘겼다. 틀린 것은 기억에서 지워버리고 맞은 것만 축적하는 인지 왜곡이 일어났다. 나중에 대학원 수업에서 이게 \'확증 편향(confirmation bias)\'이라는 걸 배우면서 내가 얼마나 운세를 선택적으로 소비했는지 깨달았다.' },
-          { t: 'p', text: '그래서 6개월쯤 됐을 때부터 작은 노트에 운세 내용과 실제 그날 일어난 일을 모두 기록하기 시작했다. 맞았는지 틀렸는지를 객관적으로 추적하기 위해서. 지금도 그 노트가 있는데, 보면 꽤 재미있다.' },
+          { t: 'p', text: '초반에는 “맞는 것만 기억하는” 패턴에 빠질 수 있다. “오늘 예상치 못한 좋은 소식이 있을 것”이라는 운세를 읽은 날 점심에 팀장이 커피를 사면, 이를 적중 사례로 기록하는 식이다. “재물운이 좋지 않으니 지출을 줄이라”는 문구와 지하철에서 지갑을 잃어버린 일을 연결할 수도 있다.' },
+          { t: 'p', text: '반대로 “대인관계에서 오해가 생길 수 있다”는 예측에도 별일 없이 하루가 지나면 이를 넘기기 쉽다. 빗나간 내용은 잊고 맞은 듯한 사례만 쌓는 현상은 확증 편향의 한 예다. 선택적으로 기억하는 습관을 알아차리면 기록 방식을 바꿀 수 있다.' },
+          { t: 'p', text: '예를 들어 6개월쯤 지난 시점부터 작은 노트에 운세 내용과 실제로 일어난 일을 함께 기록할 수 있다. 적중과 빗나간 사례를 모두 남기면 한쪽만 떠올리는 편향을 줄이고, 예측을 더 객관적으로 돌아보는 데 도움이 된다.' },
         ],
       },
       {
         heading: '1년 치 데이터를 분석해보니',
         blocks: [
-          { t: 'p', text: '1년간 운세를 기록하고 나서 분석해봤다. 결론부터 말하면, 운세가 "맞은" 확률은 내가 기대했던 것보다 낮았고, 그게 오히려 좋았다.' },
-          { t: 'p', text: '명확하게 맞아떨어진 경우는 전체의 약 20% 정도였다. 그리고 절반 정도는 너무 모호해서 맞는지 틀린지 판단 자체가 어려웠다. "에너지가 높은 날", "내면의 변화가 있을 것" 같은 표현들은 사실상 어떤 날에도 해당되는 이야기였다. 나머지 30%는 명확하게 틀렸다고 볼 수 있었다.' },
-          { t: 'p', text: '그런데 흥미로운 게 하나 있었다. 운세를 본 날과 안 본 날을 비교했을 때, 운세를 본 날 아침이 훨씬 더 \'의도적인 하루\'를 보냈다는 것이다. 운세에서 "오늘은 발언보다 경청이 중요하다"고 했으면, 나는 그날 회의에서 의식적으로 더 많이 들으려 했다. 결과적으로 그날의 팀 미팅이 더 생산적이었다.' },
-          { t: 'p', text: '운세가 맞아서가 아니라, 운세가 하루의 \'프레임\'을 잡아줬기 때문이었다.' },
+          { t: 'p', text: '1년간 기록을 모아 분석하는 가상 사례를 생각해 보자. 운세가 “맞은” 비율은 기대보다 낮게 나올 수 있으며, 이는 예측의 한계를 확인하는 계기가 된다.' },
+          { t: 'p', text: '가상 기록지는 명확하게 확인되는 내용, 판단하기 어려운 모호한 내용, 실제와 다른 내용을 나누어 적는 양식이다. 이 사례에는 실제 관측 자료나 적중률 수치가 없다. “에너지가 높은 날”, “내면의 변화가 있을 것” 같은 표현은 거의 어느 날에도 적용될 수 있다.' },
+          { t: 'p', text: '흥미로운 점은 예측의 정확성과 별개로 나타날 수 있다. 운세를 읽은 사람이 “오늘은 발언보다 경청이 중요하다”는 문구를 보고 회의에서 더 주의 깊게 들으려 한다면, 하루의 행동이 더 의도적으로 바뀔 수 있다.' },
+          { t: 'p', text: '이런 경우 운세가 결과를 맞힌 것이 아니라, 하루를 바라보는 하나의 틀을 제공한 셈이다.' },
         ],
       },
       {
         heading: '틀렸을 때가 더 유용했다',
         blocks: [
-          { t: 'p', text: '가장 기억에 남는 건 2022년 9월이었다. 당시 중요한 프레젠테이션이 있었는데, 운세는 "오늘 커뮤니케이션 운이 좋지 않으니 중요한 발표나 계약은 미루는 것이 좋다"고 했다. 나는 잠깐 흔들렸다. 미뤄야 하나? 근데 이미 일정이 잡혀 있었고, 상대는 해외에서 온 사람들이었다.' },
-          { t: 'p', text: '발표는 잘 됐다. 오히려 그날 운세가 나쁘다는 걸 알았기 때문에 전날 밤 준비를 더 꼼꼼하게 했다. 운세가 좋다고 했으면 방심했을 수도 있었다. 아이러니하게도 나쁜 운세가 더 좋은 결과를 만들었다.' },
-          { t: 'p', text: '그 이후로 나는 나쁜 운세를 두려워하지 않게 됐다. "오늘 조심하라"는 말을 \'오늘 더 철저히 준비하라\'는 신호로 받아들이기 시작했다. 운세를 예언이 아닌 리마인더로 쓰는 방식으로 바뀐 것이다.' },
-          { t: 'image', src: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&auto=format&fit=crop&q=80', alt: '손으로 쓴 일기와 노트', caption: '운세와 실제 하루를 비교 기록한 노트 — 4년이 쌓이면 패턴이 보인다' },
+          { t: 'p', text: '가상의 사례에서 2022년 9월, 중요한 발표를 앞둔 인물이 “오늘 커뮤니케이션 운이 좋지 않으니 중요한 발표나 계약은 미루는 것이 좋다”는 운세를 읽는다. 일정은 이미 확정되어 있고 참석자들은 해외에서 온 상황이다.' },
+          { t: 'p', text: '발표는 무사히 끝난다. 운세가 좋지 않다는 문구를 본 인물은 전날 밤 준비를 더 꼼꼼히 한다. 이는 나쁜 운세가 좋은 결과를 보장했다는 뜻이 아니다. 경고처럼 보이는 문구가 준비를 점검하는 계기로 쓰일 수 있다는 뜻이다.' },
+          { t: 'p', text: '이 사례에서 “오늘 조심하라”는 말은 “오늘 더 철저히 준비하라”는 알림으로 해석된다. 운세를 예언이 아니라 행동을 돌아보게 하는 신호로 활용하는 방식이다.' },
+          { t: 'image', src: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&auto=format&fit=crop&q=80', alt: '손으로 쓴 일기와 노트', caption: '운세와 하루를 비교해 기록하는 가상 사례의 노트 — 기록을 돌아보며 질문을 찾는다' },
         ],
       },
       {
-        heading: '4년이 지난 지금 내가 생각하는 것',
+        heading: '4년을 가정한 사례에서 생각해 볼 점',
         blocks: [
-          { t: 'p', text: '4년간 매일 운세를 봤지만, 나는 여전히 운세가 과학적으로 검증된 예측 도구라고 생각하지 않는다. 별자리와 천체의 위치가 내 금전운을 직접적으로 결정한다는 인과관계는 없다고 본다. 적어도 내가 아는 물리학의 범위 안에서는.' },
-          { t: 'p', text: '그럼에도 4년째 하고 있는 이유는, 운세가 하루를 시작하는 \'마음의 준비\' 역할을 하기 때문이다. 마치 출근 전 날씨를 확인하는 것과 비슷하다. 비가 온다고 해서 하루가 망하는 건 아니지만, 우산을 챙기게 된다. 운세도 그런 것이다.' },
-          { t: 'p', text: '가끔 주변 사람들이 "그걸 진짜 믿어?"라고 물을 때, 나는 이렇게 대답한다. "믿는다기보다는, 활용한다." 그 차이가 중요하다. 운세를 믿는 사람은 좋은 운세에 안주하고 나쁜 운세에 두려워한다. 운세를 활용하는 사람은 그것을 하루의 방향성을 잡는 도구로 쓴다.' },
-          { t: 'p', text: '어쩌면 가장 좋은 운세는, 스스로 오늘을 어떻게 살고 싶은지를 생각하게 만드는 운세일지도 모른다.' },
+          { t: 'p', text: '이 가상 사례는 운세를 과학적으로 검증된 예측 도구로 취급하지 않는다. 별자리와 천체의 위치가 개인의 금전운을 직접 결정한다는 인과관계가 입증된 것은 아니다.' },
+          { t: 'p', text: '사례 속 인물이 4년째 이어간다고 가정하는 이유는, 운세가 하루를 시작하는 “마음의 준비” 역할을 할 수 있기 때문이다. 출근 전 날씨를 확인하는 일과 비슷하다. 비 예보가 하루의 결과를 결정하지는 않지만, 우산을 챙길지 생각하게 한다.' },
+          { t: 'p', text: '“그걸 진짜 믿어?”라는 질문에는 “믿는다기보다 활용한다”는 답이 가능하다. 차이는 중요하다. 운세에 의존하면 좋은 운세에 안주하거나 나쁜 운세를 두려워할 수 있지만, 참고 자료로 삼으면 하루의 방향을 생각하는 계기로 쓸 수 있다.' },
+          { t: 'p', text: '가장 유용한 운세는 하루를 어떤 태도로 보내고 싶은지 생각하게 하는 계기일 수 있다.' },
         ],
       },
       {
-        heading: '실용적인 운세 활용 팁 — 4년의 경험에서',
+        heading: '가상 사례를 통해 살펴보는 실용적인 운세 활용 팁',
         blocks: [
           {
             t: 'cards',
             items: [
-              { title: '01. 아침에 확인하라', text: '저녁에 확인하면 하루가 이미 끝난 뒤라 의미가 없다. 운세는 그날의 태도를 잡아주는 것이기 때문에 반드시 아침에 봐야 한다.' },
-              { title: '02. 나쁜 운세를 두려워하지 마라', text: '나쁜 운세는 \'조심하라\'는 신호가 아니라 \'더 준비하라\'는 신호다. 운이 좋은 날은 도전하고, 운이 나쁜 날은 철저히 준비하라.' },
-              { title: '03. 운세를 이유로 삼지 마라', text: '"오늘 운이 나빠서 못했다"는 말은 금지다. 운세는 핑계가 되어선 안 된다. 책임은 항상 자신에게 있다.' },
-              { title: '04. 기록하면 패턴이 보인다', text: '3개월 이상 운세와 실제 일을 함께 기록하면, 어떤 운세 표현이 자신의 삶과 더 잘 맞는지 감이 생긴다. 그게 진짜 개인화된 운세다.' },
+              { title: '01. 아침에 확인하기', text: '아침에 읽으면 하루를 시작하기 전에 생각할 거리를 얻을 수 있다. 정해진 시간에 봐야 한다는 뜻은 아니며, 저녁에 돌아보는 용도로 활용해도 된다.' },
+              { title: '02. 나쁜 운세를 두려워하지 않기', text: '운세의 경고 문구를 사실로 단정하지 말고, 필요하다면 준비 사항을 점검하는 계기로 삼는다.' },
+              { title: '03. 운세로 결정을 대신하지 않기', text: '“오늘 운이 나빠서 못했다”처럼 운세를 결과의 원인이나 핑계로 단정하지 않는다. 중요한 선택은 실제 정보와 판단을 바탕으로 한다.' },
+              { title: '04. 기록하며 편향을 살피기', text: '운세의 문구와 실제 일을 함께 기록하면, 맞은 사례뿐 아니라 빗나간 사례와 모호한 표현도 돌아볼 수 있다. 기록은 예측의 정확성을 증명하지 않으며, 선택적 기억을 점검하는 자료다.' },
             ],
           },
         ],
@@ -342,63 +343,63 @@ export const dailyHoroscopeHabit: BlogArticleContent = {
   },
   en: {
     intro:
-      'I did not keep going because it was right. I learned more when it was wrong. An honest record from someone who checked a daily fortune every single day for four years.',
+      'A hypothetical case uses recorded misses to explore the psychology of a horoscope habit and the limits of prediction.',
     cta: 'Want to check today’s fortune for yourself?',
     sections: [
       {
         heading: 'It started by accident',
         blocks: [
-          { t: 'p', text: 'It was early 2021. I was preparing to change jobs and my mind was not steady. My reviews at the company were fine, but three years of the same work had worn me down, and I kept worrying that a new place might not fit me either.' },
-          { t: 'p', text: 'Around then a friend recommended a fortune app. "You’re an Aquarius, right? Apparently Aquarius has a great year." I was not the type to believe that. A statistics graduate taking star signs seriously felt a little ridiculous even to me. I installed the app to look once, for fun.' },
-          { t: 'p', text: 'That was four years ago. I still check the day’s fortune while the coffee brews every morning.' },
+          { t: 'p', text: 'Set the hypothetical case in early 2021. A person preparing to change jobs is tired of repeating the same work for more than three years. Although their current performance reviews are fine, they worry about fitting in at a new workplace.' },
+          { t: 'p', text: 'A friend recommends a horoscope app: “You’re an Aquarius, right? Apparently Aquarius has a great year.” The statistics graduate in this example is skeptical of zodiac predictions, but decides to look once out of curiosity.' },
+          { t: 'p', text: 'Imagine a fictional reader who checks the day’s horoscope while coffee brews each morning, continuing this routine for four years.' },
           { t: 'image', src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&auto=format&fit=crop&q=80', alt: 'Morning coffee and a notebook', caption: 'The morning routine — a day that begins with one cup of coffee' },
         ],
       },
       {
         heading: 'The first six months — the confirmation trap',
         blocks: [
-          { t: 'p', text: 'Early on I fell, honestly, into remembering only what fit. The reading said unexpected good news might come, and at lunch my manager bought coffee. I wrote that down as a hit. When it warned me to cut spending because money energy was poor and I lost my wallet on the subway, I felt a chill and counted that as a hit too.' },
-          { t: 'p', text: 'But when it said a misunderstanding could arise and nothing happened, I let the day pass. Wrong predictions were deleted from memory and only hits accumulated — a cognitive distortion. Later, in a graduate seminar, I learned the name for it: confirmation bias. I realised how selectively I had been consuming fortunes.' },
-          { t: 'p', text: 'So after about six months I started writing both the reading and what actually happened into a small notebook, to track hits and misses objectively. I still have that notebook, and it is good fun to read.' },
+          { t: 'p', text: 'At first, the reader may fall into the “remembering only what fits” pattern. If a reading predicts unexpected good news and a manager buys coffee at lunch, that coincidence can be recorded as a hit. A warning about money followed by a lost wallet may feel like another match.' },
+          { t: 'p', text: 'But when a prediction of misunderstanding is followed by an uneventful day, it is easy to move on without noting the miss. Forgetting misses while accumulating apparent hits is an example of confirmation bias. Recognizing selective memory makes it possible to change how the readings are tracked.' },
+          { t: 'p', text: 'For example, after about six months the reader could record both the horoscope and the day’s actual events in a small notebook. Keeping misses as well as hits makes it easier to review predictions without recalling only one side.' },
         ],
       },
       {
         heading: 'What a year of records showed',
         blocks: [
-          { t: 'p', text: 'After a year I analysed the notes. The conclusion, up front: the share that clearly "came true" was lower than I expected — and that turned out to be the good news.' },
-          { t: 'p', text: 'Roughly 20% matched clearly. About half was so vague that judging it right or wrong was impossible: "a high-energy day", "a change inside you" could apply to any day at all. The remaining 30% was clearly wrong.' },
-          { t: 'p', text: 'One thing did interest me. Comparing days I read a fortune with days I did not, the mornings I read one led to a far more deliberate day. If the reading said listening would matter more than speaking, I consciously listened more in that day’s meeting, and the team meeting really was more productive.' },
-          { t: 'p', text: 'Not because the fortune was right, but because it set a frame for the day.' },
+          { t: 'p', text: 'Consider a hypothetical review of a year of records. The share of readings that clearly “came true” may be lower than expected, offering a chance to see the limits of prediction.' },
+          { t: 'p', text: 'The hypothetical worksheet separates clear matches, statements too vague to judge, and clear misses. This example contains no observed dataset or measured accuracy rate. Phrases such as “a high-energy day” or “a change inside you” could fit almost any day.' },
+          { t: 'p', text: 'Something else may be worth noticing, separate from predictive accuracy. A reader who sees “listening matters more than speaking today” might choose to listen more attentively in a meeting, making the day more deliberate.' },
+          { t: 'p', text: 'In that case, the reading did not predict the outcome; it supplied a frame through which to approach the day.' },
         ],
       },
       {
         heading: 'Being wrong was more useful',
         blocks: [
-          { t: 'p', text: 'The one I remember best is September 2022. I had an important presentation, and the reading said communication energy was poor and a major presentation or contract would be better postponed. I wavered for a moment. Postpone it? The date was already set, and the audience was visiting from abroad.' },
-          { t: 'p', text: 'The presentation went well. If anything, knowing the day looked bad made me prepare more carefully the night before. Had the reading promised a good day, I might have been complacent. Ironically, the bad reading produced the better result.' },
-          { t: 'p', text: 'Since then I have stopped being afraid of a bad reading. I began to take "be careful today" as a signal to prepare more thoroughly today. A fortune became a reminder rather than a prophecy.' },
-          { t: 'image', src: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&auto=format&fit=crop&q=80', alt: 'A handwritten diary and notes', caption: 'The notebook comparing readings with real days — after four years, patterns appear' },
+          { t: 'p', text: 'In the hypothetical case, it is September 2022 and a reader has an important presentation. The horoscope says communication energy is poor and that a major presentation or contract should be postponed. The date is already set, and the audience is visiting from abroad.' },
+          { t: 'p', text: 'The presentation goes well. Seeing the negative reading prompts the person to prepare more carefully the night before. This does not mean a bad horoscope caused a good result; a cautionary phrase can simply prompt a preparation check.' },
+          { t: 'p', text: 'Here, “be careful today” is interpreted as “prepare more thoroughly today.” The reading functions as a reminder to consider one’s actions, not as a prophecy.' },
+          { t: 'image', src: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&auto=format&fit=crop&q=80', alt: 'A handwritten diary and notes', caption: 'A fictional notebook comparing readings with daily life — a prompt to reflect on patterns' },
         ],
       },
       {
-        heading: 'What I think now, four years on',
+        heading: 'What a hypothetical four-year habit can illustrate',
         blocks: [
-          { t: 'p', text: 'Four years of daily reading have not convinced me that a fortune is a scientifically verified prediction. I do not see a causal link by which the signs and the positions of the planets decide my finances — not within the physics I know, at least.' },
-          { t: 'p', text: 'I keep doing it because a fortune works as mental preparation for starting a day, much like checking the weather before leaving. Rain does not ruin the day, but it makes you take an umbrella. A fortune is like that.' },
-          { t: 'p', text: 'When people ask whether I really believe it, I answer: "I don’t so much believe it as use it." The difference matters. Someone who believes a fortune settles into a good one and fears a bad one. Someone who uses one makes it a tool for setting the day’s direction.' },
-          { t: 'p', text: 'Perhaps the best fortune is the one that makes you think about how you want to live today.' },
+          { t: 'p', text: 'This hypothetical case does not treat a horoscope as a scientifically verified prediction. No established causal link shows that zodiac signs or planetary positions directly determine a person’s finances.' },
+          { t: 'p', text: 'The assumed daily habit may serve as mental preparation for starting the day, much like checking the weather before leaving. A rain forecast does not determine how the day will go, but it may prompt someone to take an umbrella.' },
+          { t: 'p', text: 'When asked “Do you really believe it?”, a fictional reader might answer, “It is less a belief than a prompt for reflection.” The distinction matters: relying on a reading can lead someone to settle into a good forecast or fear a bad one, while treating it as a reference can make it a prompt for considering the day’s direction.' },
+          { t: 'p', text: 'Perhaps the most useful reading is one that prompts a person to consider how they want to approach the day.' },
         ],
       },
       {
-        heading: 'Practical tips from four years',
+        heading: 'Practical tips illustrated by a hypothetical habit',
         blocks: [
           {
             t: 'cards',
             items: [
-              { title: '01. Check it in the morning', text: 'In the evening the day is already over and it means nothing. A fortune sets the day’s attitude, so it has to be read in the morning.' },
-              { title: '02. Do not fear a bad reading', text: 'A bad reading is not a warning to be careful but a signal to prepare more. Challenge on a good day; prepare thoroughly on a bad one.' },
-              { title: '03. Never use it as an excuse', text: '"I couldn’t do it because my luck was bad" is out. A fortune must not become an excuse. Responsibility is always yours.' },
-              { title: '04. Keep notes and patterns appear', text: 'Write the reading and the real day together for three months or more, and you get a feel for which phrasing fits your life. That is genuinely personal fortune.' },
+              { title: '01. Check it in the morning', text: 'Reading in the morning can offer a prompt before the day begins. A fixed time is not necessary; the reading can also be used for reflection in the evening.' },
+              { title: '02. Do not fear a bad reading', text: 'Do not treat a cautionary phrase as fact. If useful, take it as a prompt to check preparation.' },
+              { title: '03. Do not let it decide', text: 'Avoid treating a horoscope as the cause of an outcome or an excuse. Important choices should rely on real information and judgment.' },
+              { title: '04. Keep notes to examine bias', text: 'Recording the reading alongside actual events makes it possible to review misses and vague wording as well as apparent hits. Such notes do not prove predictive accuracy; they help check selective memory.' },
             ],
           },
         ],
@@ -407,63 +408,63 @@ export const dailyHoroscopeHabit: BlogArticleContent = {
   },
   ja: {
     intro:
-      '当たったから続けたのではありません。外れたときのほうが多くを学びました。四年間、毎日欠かさず運勢を見た人の正直な記録です。',
+      '外れた予測の記録も含む仮想事例から、運勢習慣の心理と予測の限界を考えます。',
     cta: '今日の運勢を自分でも見てみたいなら',
     sections: [
       {
         heading: '始まりは偶然だった',
         blocks: [
-          { t: 'p', text: '2021年の初めでした。当時、転職を準備していて気持ちがとても落ち着きませんでした。在籍していた会社での評価は悪くなかったものの、三年以上同じ仕事を繰り返すことに疲れていて、新しい場所に移ってうまくなじめなかったらどうしようという心配がいつもついて回っていました。' },
-          { t: 'p', text: 'その時期に友人が運勢アプリを勧めてきました。「お前、水瓶座だろ。今年の水瓶座はすごく運がいいらしいぞ」。私はそういう話をとくに信じるほうではありませんでした。統計学を専攻した人間が星座占いを真に受けるのは、自分でも少しおかしく思えるほどでした。ただ暇つぶしに一度だけ見てみようと、アプリを入れたのです。' },
-          { t: 'p', text: 'それが四年になりました。今でも毎朝コーヒーを淹れながら、その日の運勢を確認しています。' },
+          { t: 'p', text: '仮想事例の舞台は2021年初め。転職を考える人物は、現在の職場での評価は悪くないものの、三年以上同じ仕事を続けたことに疲れ、新しい職場になじめるか不安を感じています。' },
+          { t: 'p', text: '友人が「水瓶座なら今年は運がいいらしい」と運勢アプリを勧めます。統計学を専攻したこの人物は星座占いを真剣には信じていませんが、好奇心から一度見てみることにします。' },
+          { t: 'p', text: '仮想の人物が、毎朝コーヒーを淹れながら運勢を確認する習慣を四年間続けたと想像してみましょう。' },
           { t: 'image', src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&auto=format&fit=crop&q=80', alt: '朝のコーヒーとノート', caption: '毎朝の習慣 — コーヒー一杯とともに始まる一日' },
         ],
       },
       {
         heading: '最初の半年 — 確証バイアスの罠',
         blocks: [
-          { t: 'p', text: '最初のうちは、正直に言えば「当たったことだけを覚える」パターンにはまっていました。運勢が「今日は思いがけない良い知らせがあるでしょう」と言い、昼に上司がコーヒーをごちそうしてくれた。私はそれを当たりとして記録しました。逆に「金運が良くないので支出を控えて」と言われた日に地下鉄で財布を落としたときは、鳥肌が立つと思ったものです。' },
-          { t: 'p', text: 'けれど「人間関係で誤解が生じるかもしれません」と言われて何も起きずに一日が終わると、そのまま流していました。外れたことは記憶から消し、当たったものだけを積み上げる認知の歪みが起きていたのです。のちに大学院の授業でこれが「確証バイアス」だと学び、自分がどれだけ選択的に運勢を消費していたかに気づきました。' },
-          { t: 'p', text: 'そこで半年ほどたったころから、小さなノートに運勢の内容とその日に実際に起きたことを両方書き始めました。当たりか外れかを客観的に追うためです。そのノートは今も残っていて、見返すとけっこう面白い。' },
+          { t: 'p', text: '初めは「当たったことだけを覚える」パターンに陥りがちです。「思いがけない良い知らせがある」と読んだ日に上司がコーヒーをごちそうしてくれれば、その偶然を的中例として記録するかもしれません。金運への注意と、地下鉄で財布を落とした出来事を結びつけることもあります。' },
+          { t: 'p', text: '一方、「人間関係で誤解が生じるかもしれない」と言われても何事もなく一日が終われば、外れを記録せずに済ませがちです。外れを忘れて当たったように見える例だけを積み上げるのは、確証バイアスの一例です。選択的な記憶に気づけば、記録方法を見直せます。' },
+          { t: 'p', text: '例えば半年ほどたった時点から、小さなノートに運勢の内容と実際に起きたことの両方を記録できます。的中と外れの両方を残せば、一方だけを思い出す偏りを抑え、予測を振り返りやすくなります。' },
         ],
       },
       {
         heading: '一年分のデータを分析すると',
         blocks: [
-          { t: 'p', text: '一年間記録してから分析しました。結論から言えば、運勢が「当たった」割合は期待したより低く、それがむしろ良かったのです。' },
-          { t: 'p', text: 'はっきり当たったのは全体のおよそ20%でした。そして半分ほどは漠然としすぎて、当たりか外れかを判断すること自体が難しいものでした。「エネルギーが高い日」「内面の変化があるでしょう」といった表現は、実際にはどの日にも当てはまる話でした。残りの30%ははっきり外れと言えました。' },
-          { t: 'p', text: 'ところが興味深いことが一つありました。運勢を見た日と見なかった日を比べると、見た日の朝のほうがずっと「意図のある一日」を過ごしていたのです。運勢が「今日は発言より傾聴が大切」と言えば、その日の会議で意識して多く聞こうとしました。結果としてその日のチームミーティングはより生産的でした。' },
-          { t: 'p', text: '運勢が当たったからではなく、運勢が一日の「枠組み」を与えてくれたからでした。' },
+          { t: 'p', text: '一年分の記録を見直す仮想例を考えてみましょう。運勢が「当たった」割合は期待より低いかもしれません。それは予測の限界を考えるきっかけになります。' },
+          { t: 'p', text: 'この仮想記録用紙では、確認できる内容、曖昧で判断できない内容、実際とは異なる内容を分けて書きます。この事例に実際の観測データや測定された的中率はありません。「エネルギーが高い日」「内面の変化があるでしょう」といった表現は、ほとんどどの日にも当てはまり得ます。' },
+          { t: 'p', text: '予測の正確さとは別に注目できる点もあります。「今日は発言より傾聴が大切」という文を読んだ人が、会議で意識してよく聞こうとするなら、一日の行動がより意図的になる可能性があります。' },
+          { t: 'p', text: 'この場合、運勢が結果を言い当てたのではなく、一日の捉え方に枠組みを与えたことになります。' },
         ],
       },
       {
         heading: '外れたときのほうが役に立った',
         blocks: [
-          { t: 'p', text: 'いちばん記憶に残っているのは2022年9月です。大事なプレゼンがあり、運勢は「今日はコミュニケーション運が良くないので、重要な発表や契約は延ばすのが良い」と言いました。一瞬ためらいました。延ばすべきか。でも日程はすでに決まっていて、相手は海外から来た人たちでした。' },
-          { t: 'p', text: '発表はうまくいきました。むしろその日の運勢が悪いと知っていたからこそ、前の晩にいっそう念入りに準備しました。運勢が良いと言われていたら油断していたかもしれません。皮肉なことに、悪い運勢のほうが良い結果を生みました。' },
-          { t: 'p', text: 'それ以来、悪い運勢を恐れなくなりました。「今日は気をつけて」という言葉を「今日はもっと徹底して備えよ」という合図として受け取るようになったのです。運勢を予言ではなくリマインダーとして使う形に変わりました。' },
-          { t: 'image', src: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&auto=format&fit=crop&q=80', alt: '手書きの日記とノート', caption: '運勢と実際の一日を比べて記録したノート — 四年積み重なるとパターンが見える' },
+          { t: 'p', text: '仮想事例では、2022年9月に大事なプレゼンを控えた人物がいます。運勢には「今日はコミュニケーション運が良くないので、重要な発表や契約は延ばすのが良い」とあります。日程はすでに決まり、相手は海外から来る予定です。' },
+          { t: 'p', text: '発表は無事に終わります。運勢の注意書きを見た人物は、前夜に念入りに準備します。悪い運勢が良い結果を生んだという意味ではありません。注意を促す表現が、準備を確認するきっかけになったという例です。' },
+          { t: 'p', text: 'この例では「今日は気をつけて」を「今日はもっと徹底して備えよう」と読み替えています。運勢を予言ではなく、行動を振り返る合図として使う方法です。' },
+          { t: 'image', src: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&auto=format&fit=crop&q=80', alt: '手書きの日記とノート', caption: '運勢と日々を比べる仮想事例のノート — 記録を振り返り、問いを見つける' },
         ],
       },
       {
-        heading: '四年たった今、思うこと',
+        heading: '四年間の仮想事例から考えること',
         blocks: [
-          { t: 'p', text: '四年間毎日見てきましたが、運勢が科学的に検証された予測の道具だとは今も思いません。星座や天体の位置が自分の金運を直接決めるという因果関係はないと考えています。少なくとも私が知る物理学の範囲では。' },
-          { t: 'p', text: 'それでも続けているのは、運勢が一日を始める「心の準備」の役割を果たすからです。出勤前に天気を確かめるのと似ています。雨が降るからといって一日が台無しになるわけではありませんが、傘を持って出ます。運勢もそんなものです。' },
-          { t: 'p', text: '周りから「それ、本当に信じてるの？」と聞かれたら、こう答えます。「信じるというより、使っている」。その差は大きい。運勢を信じる人は良い運勢に安住し、悪い運勢を恐れます。運勢を使う人は、それを一日の方向を定める道具にします。' },
-          { t: 'p', text: 'もしかすると、いちばん良い運勢とは、今日をどう生きたいかを自分で考えるきっかけになる運勢なのかもしれません。' },
+          { t: 'p', text: 'この仮想事例では、運勢を科学的に検証された予測の道具として扱いません。星座や天体の位置が個人の金運を直接決めるという因果関係は確立されていません。' },
+          { t: 'p', text: '人物が運勢を毎日確認すると仮定するのは、一日を始める「心の準備」に役立つ可能性があるからです。出勤前に天気を確かめるのと似ています。雨予報が一日の結果を決めるわけではありませんが、傘を持つか考えるきっかけになります。' },
+          { t: 'p', text: '「本当に信じているの？」と聞かれたら、仮想事例の人物は「信じるというより、使っている」と答えるかもしれません。この違いは大切です。運勢に頼ると、良い結果に安住したり悪い結果を恐れたりすることがあります。参考資料として使えば、一日の方向を考えるきっかけにできます。' },
+          { t: 'p', text: 'もっとも役立つ運勢とは、その日をどのように過ごしたいか考えるきっかけになるものかもしれません。' },
         ],
       },
       {
-        heading: '四年の経験から — 実用的な使い方',
+        heading: '仮想事例から考える — 運勢の実用的な使い方',
         blocks: [
           {
             t: 'cards',
             items: [
-              { title: '01. 朝に確認する', text: '夜に見ると一日はもう終わっていて意味がありません。運勢はその日の姿勢を決めるものなので、必ず朝に見ます。' },
-              { title: '02. 悪い運勢を恐れない', text: '悪い運勢は「気をつけて」ではなく「もっと備えて」という合図です。運が良い日は挑み、悪い日は徹底して準備する。' },
-              { title: '03. 運勢を理由にしない', text: '「今日は運が悪いからできなかった」は禁止です。運勢が言い訳になってはいけません。責任はいつも自分にあります。' },
-              { title: '04. 記録すればパターンが見える', text: '三か月以上、運勢と実際の出来事をあわせて記録すると、どんな表現が自分の暮らしに合うかがつかめてきます。それが本当の意味で個人化された運勢です。' },
+              { title: '01. 朝に確認する', text: '朝に読めば、一日を始める前に考えるきっかけになります。決まった時間に見る必要はなく、夜に振り返るために使う方法もあります。' },
+              { title: '02. 悪い運勢を恐れない', text: '警告のような表現を事実と決めつけず、必要に応じて準備を確認するきっかけにします。' },
+              { title: '03. 運勢を決断の理由にしない', text: '「今日は運が悪いからできなかった」のように、運勢を結果の原因や言い訳と決めつけないこと。重要な選択は実際の情報と判断に基づいて行います。' },
+              { title: '04. 記録して偏りを振り返る', text: '運勢の文言と実際の出来事を一緒に記録すると、当たった例だけでなく、外れた例や曖昧な表現も振り返れます。記録は予測の正確さを証明するものではなく、選択的な記憶を点検するための資料です。' },
             ],
           },
         ],

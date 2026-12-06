@@ -1,11 +1,13 @@
 'use client';
 
+import React from 'react';
 import Link from 'next/link';
 import { useLang } from '@/lib/useLang';
 import { t } from '@/lib/i18n';
 import { siteCopy } from '@/lib/site-copy';
 import type { ChineseZodiacEntry } from '@/lib/chinese-zodiac-data';
-import { CHINESE_ZODIAC_DEEP } from '@/lib/chinese-zodiac-deep';
+import { getChineseZodiacDeep } from '@/lib/chinese-zodiac-deep';
+import { EditorialMeta } from '@/components/EditorialMeta';
 import type { Lang } from '@/lib/i18n';
 
 export interface ChineseAnimalKo {
@@ -51,11 +53,13 @@ const bgStyle = {
 
 export default function ChineseZodiacDetailView({
   data,
+  referenceDate,
   localized,
   index,
   otherAnimals,
 }: {
   data: ChineseAnimalKo;
+  referenceDate: string;
   localized: Record<Lang, ChineseZodiacEntry>;
   index: number;
   otherAnimals: { slug: string; emoji: string; name: Record<Lang, string> }[];
@@ -68,7 +72,7 @@ export default function ChineseZodiacDetailView({
   const unit = lang === 'ja' || lang === 'zh' ? '年' : '';
   const displayName = `${tr.chineseZodiacAnimals[index]}${unit}`;
   const element = isKo ? data.element : ELEMENT_NAMES[data.element]?.[lang as Exclude<Lang, 'ko'>] ?? data.element;
-  const deep = isKo ? CHINESE_ZODIAC_DEEP[data.slug] : undefined;
+  const deep = isKo ? getChineseZodiacDeep(data.slug, new Date(referenceDate)) : undefined;
   const faqStructuredData = deep
     ? {
         '@context': 'https://schema.org',
@@ -100,6 +104,11 @@ export default function ChineseZodiacDetailView({
               📅 {isKo ? `다음 ${data.name} 해: ${data.nextYear}년` : `${data.nextYear}`}
             </span>
           </div>
+          <EditorialMeta lang={lang} contentBasisDate={new Date(new Date(referenceDate).getTime() + 9 * 3600_000).toISOString().slice(0, 10)} sources={[
+            { label: 'Hong Kong Observatory — Gregorian–Lunar calendar tables', href: 'https://www.hko.gov.hk/en/gts/time/conversion.htm' },
+            { label: 'Hong Kong Observatory — Stems, branches and two-hour periods', href: 'https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm' },
+            { label: 'Hong Kong Observatory — Apparent solar time', href: 'https://www.hko.gov.hk/en/gts/time/basicterms-apparentsolartime.htm' },
+          ]} />
         </header>
 
         {/* 해당 연도 */}
@@ -212,6 +221,14 @@ export default function ChineseZodiacDetailView({
               </section>
             ))}
 
+            {deep.boundaryTable && <div className="my-8 overflow-x-auto">
+              <table className="w-full text-sm text-left border-collapse">
+                <caption className="text-left mb-3 font-semibold">{deep.boundaryTable.caption}</caption>
+                <thead><tr>{['기준', '날짜·구간', '판정 시 주의'].map((label) => <th key={label} scope="col" className="border border-white/20 p-3">{label}</th>)}</tr></thead>
+                <tbody>{deep.boundaryTable.rows.map(([label, date, note]) => <tr key={label}><th scope="row" className="border border-white/20 p-3">{label}</th><td className="border border-white/20 p-3">{date}</td><td className="border border-white/20 p-3">{note}</td></tr>)}</tbody>
+              </table>
+              <a className="underline text-sm" href={deep.boundaryTable.source}>공식 연도별 변환표 (홍콩 천문대)</a>
+            </div>}
             <section className="mb-6 p-6 rounded-2xl bg-[#101620]/[0.04] border border-white/10">
               <h2 className="text-lg font-bold text-[#f2f0ea] mb-4">❓ 자주 묻는 질문</h2>
               <dl className="space-y-4">

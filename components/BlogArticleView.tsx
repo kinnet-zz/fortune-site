@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { EditorialMeta } from '@/components/EditorialMeta';
 import type { ReactNode } from 'react';
 import type { BlogArticle } from '@/lib/blog-articles';
 import { formatArticleDate } from '@/lib/blog-articles';
@@ -210,6 +211,7 @@ export default function BlogArticleView({ article, content, related = [] }: Blog
             {article.title[lang]}
           </h1>
           <p className="text-[#bdc5d1] text-base leading-relaxed">{body.intro}</p>
+          <EditorialMeta lang={lang} publishedAt={article.date} sources={body.sections.flatMap((section) => section.blocks.flatMap((block) => block.t === 'links' ? block.items.map(({label, href}) => ({label, href})) : []))} />
         </header>
 
         <div className="space-y-8 text-sm leading-relaxed">

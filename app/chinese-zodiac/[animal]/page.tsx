@@ -1,18 +1,21 @@
 export const runtime = 'edge';
 
+import React, { cache } from 'react';
 import type { Metadata } from 'next';
+import { getChineseZodiacYears } from '@/lib/chinese-zodiac-years';
 import { notFound } from 'next/navigation';
 import ChineseZodiacDetailView from '@/components/ChineseZodiacDetailView';
 import { CHINESE_ZODIAC_CONTENT } from '@/lib/chinese-zodiac-data';
 import { t, VALID_LANGS, type Lang } from '@/lib/i18n';
+
+// React request memoization shares a single date between metadata and page rendering.
+const referenceDateForRequest = cache(() => new Date());
 
 const CHINESE_ZODIAC = [
   {
     slug: 'rat',
     name: '쥐띠',
     emoji: '🐭',
-    years: '1924, 1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020',
-    nextYear: '2032',
     element: '물',
     color: '#38bdf8',
     personality: '쥐띠는 영리하고 기민한 성격을 가지고 있습니다. 관찰력이 뛰어나고 주변 상황을 빠르게 파악하는 능력이 있습니다. 사교적이고 인간관계를 잘 구축하며, 어떤 환경에서도 잘 적응합니다. 표면적으로는 온순해 보이지만 내면에는 강한 의지와 야망이 숨어 있습니다.',
@@ -29,8 +32,6 @@ const CHINESE_ZODIAC = [
     slug: 'ox',
     name: '소띠',
     emoji: '🐮',
-    years: '1925, 1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021',
-    nextYear: '2033',
     element: '흙',
     color: '#a3a3a3',
     personality: '소띠는 성실하고 끈기 있는 성격으로 유명합니다. 어떤 일이든 처음부터 끝까지 책임감 있게 수행합니다. 말보다 행동으로 보여주는 유형이며, 신뢰와 안정을 중시합니다. 변화를 싫어하고 전통을 중요시합니다.',
@@ -47,8 +48,6 @@ const CHINESE_ZODIAC = [
     slug: 'tiger',
     name: '호랑이띠',
     emoji: '🐯',
-    years: '1926, 1938, 1950, 1962, 1974, 1986, 1998, 2010, 2022',
-    nextYear: '2034',
     element: '나무',
     color: '#f97316',
     personality: '호랑이띠는 용감하고 자신감 넘치는 성격입니다. 타고난 리더십으로 주변 사람들을 이끄는 카리스마가 있습니다. 정의감이 강하고 불의를 참지 못하며, 어떤 도전도 두려워하지 않습니다. 강렬하고 열정적인 삶을 살아갑니다.',
@@ -65,8 +64,6 @@ const CHINESE_ZODIAC = [
     slug: 'rabbit',
     name: '토끼띠',
     emoji: '🐰',
-    years: '1927, 1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023',
-    nextYear: '2035',
     element: '나무',
     color: '#ec4899',
     personality: '토끼띠는 온화하고 우아한 성격으로 주변의 사랑을 받습니다. 감수성이 풍부하고 예술적 재능이 있으며, 아름다운 것에 대한 안목이 뛰어납니다. 갈등을 싫어하고 평화로운 환경을 선호합니다.',
@@ -83,8 +80,6 @@ const CHINESE_ZODIAC = [
     slug: 'dragon',
     name: '용띠',
     emoji: '🐲',
-    years: '1928, 1940, 1952, 1964, 1976, 1988, 2000, 2012, 2024',
-    nextYear: '2036',
     element: '흙',
     color: '#eab308',
     personality: '용띠는 12지신 중 유일한 상상의 동물로, 특별한 운명을 타고난 별자리입니다. 자신감 넘치고 카리스마 있으며, 주변에 강렬한 인상을 남깁니다. 이상이 높고 완벽주의 성향이 있으며, 불가능한 것도 가능하게 만드는 에너지를 가집니다.',
@@ -101,8 +96,6 @@ const CHINESE_ZODIAC = [
     slug: 'snake',
     name: '뱀띠',
     emoji: '🐍',
-    years: '1929, 1941, 1953, 1965, 1977, 1989, 2001, 2013, 2025',
-    nextYear: '2037',
     element: '불',
     color: '#7c3aed',
     personality: '뱀띠는 지혜롭고 신중한 성격을 가졌습니다. 직관력이 뛰어나 상황을 꿰뚫어 보는 능력이 있으며, 말보다는 행동으로 보여주는 조용한 카리스마가 있습니다. 신비롭고 매력적인 분위기로 주변의 관심을 끌며, 깊은 사고력을 가지고 있습니다.',
@@ -119,8 +112,6 @@ const CHINESE_ZODIAC = [
     slug: 'horse',
     name: '말띠',
     emoji: '🐴',
-    years: '1930, 1942, 1954, 1966, 1978, 1990, 2002, 2014, 2026',
-    nextYear: '2038',
     element: '불',
     color: '#ef4444',
     personality: '말띠는 자유롭고 활동적인 성격으로 유명합니다. 에너지가 넘치고 열정적이며, 새로운 모험을 즐깁니다. 타고난 소통 능력으로 어디서나 인기를 끌며, 독립심이 강해 자유로운 환경에서 최고의 능력을 발휘합니다.',
@@ -137,8 +128,6 @@ const CHINESE_ZODIAC = [
     slug: 'goat',
     name: '양띠',
     emoji: '🐑',
-    years: '1931, 1943, 1955, 1967, 1979, 1991, 2003, 2015, 2027',
-    nextYear: '2039',
     element: '흙',
     color: '#84cc16',
     personality: '양띠는 온화하고 친절한 성격으로 주변을 편안하게 만듭니다. 예술적 감수성이 풍부하고 창의적인 분야에서 재능을 발휘합니다. 강한 감수성으로 다른 사람의 감정을 잘 이해하며, 집단 내에서 조화를 추구합니다.',
@@ -155,8 +144,6 @@ const CHINESE_ZODIAC = [
     slug: 'monkey',
     name: '원숭이띠',
     emoji: '🐒',
-    years: '1932, 1944, 1956, 1968, 1980, 1992, 2004, 2016, 2028',
-    nextYear: '2040',
     element: '금',
     color: '#f59e0b',
     personality: '원숭이띠는 지능이 높고 재치 있는 성격으로 유명합니다. 빠른 두뇌 회전과 창의적인 아이디어로 어떤 문제도 해결해 냅니다. 유머감각이 뛰어나고 사교적이며, 어디서나 분위기를 띄우는 재주가 있습니다.',
@@ -173,8 +160,6 @@ const CHINESE_ZODIAC = [
     slug: 'rooster',
     name: '닭띠',
     emoji: '🐓',
-    years: '1933, 1945, 1957, 1969, 1981, 1993, 2005, 2017, 2029',
-    nextYear: '2041',
     element: '금',
     color: '#f97316',
     personality: '닭띠는 부지런하고 관찰력이 뛰어난 성격입니다. 세심하고 꼼꼼하게 일을 처리하며, 외모와 이미지에 신경을 많이 씁니다. 직설적이고 솔직한 성격으로 생각을 거침없이 표현하며, 완벽을 추구하는 경향이 있습니다.',
@@ -191,8 +176,6 @@ const CHINESE_ZODIAC = [
     slug: 'dog',
     name: '개띠',
     emoji: '🐶',
-    years: '1934, 1946, 1958, 1970, 1982, 1994, 2006, 2018, 2030',
-    nextYear: '2042',
     element: '흙',
     color: '#92400e',
     personality: '개띠는 충성스럽고 정직한 성격으로 많은 사랑을 받습니다. 한번 인연을 맺으면 끝까지 함께하는 의리가 있으며, 불의를 보면 참지 못하는 정의감이 강합니다. 겸손하고 성실하게 자신의 역할을 다하는 유형입니다.',
@@ -209,8 +192,6 @@ const CHINESE_ZODIAC = [
     slug: 'pig',
     name: '돼지띠',
     emoji: '🐷',
-    years: '1935, 1947, 1959, 1971, 1983, 1995, 2007, 2019, 2031',
-    nextYear: '2043',
     element: '물',
     color: '#ec4899',
     personality: '돼지띠는 12지신 중 마지막이지만, 복과 행운을 상징합니다. 순수하고 솔직한 성격으로 주변에 좋은 영향을 미칩니다. 사교적이고 관대하며, 주변 사람들을 위해 아낌없이 베풉니다. 낙천적인 성격으로 어떤 상황에서도 긍정적인 면을 찾습니다.',
@@ -232,8 +213,9 @@ export async function generateMetadata({
   params: Promise<{ animal: string }>;
 }): Promise<Metadata> {
   const { animal } = await params;
-  const data = CHINESE_ZODIAC.find((a) => a.slug === animal);
-  if (!data) return {};
+  const base = CHINESE_ZODIAC.find((a) => a.slug === animal);
+  if (!base) return {};
+  const data = { ...base, ...getChineseZodiacYears(animal, referenceDateForRequest()) };
   return {
     title: `${data.name} 성격 특징 완벽 가이드 | StarFate`,
     description: `${data.name} 성격, 연애운, 금전운, 직업운 완벽 분석. ${data.name} 해당 연도: ${data.years}. 궁합 잘 맞는 띠와 주의해야 할 띠 총정리.`,
@@ -265,13 +247,15 @@ export default async function ChineseZodiacAnimalPage({
   const { animal } = await params;
   const index = CHINESE_ZODIAC.findIndex((a) => a.slug === animal);
   if (index < 0) notFound();
-  const data = CHINESE_ZODIAC[index];
+  const referenceDate = referenceDateForRequest().toISOString();
+  const sequence = getChineseZodiacYears(animal, new Date(referenceDate));
+  const data = { ...CHINESE_ZODIAC[index], years: sequence.years, nextYear: String(sequence.nextYear) };
 
   const localized = Object.fromEntries(
     VALID_LANGS.map((lang) => [lang, CHINESE_ZODIAC_CONTENT[lang][index]]),
   ) as Record<Lang, (typeof CHINESE_ZODIAC_CONTENT)['ko'][number]>;
 
   return (
-    <ChineseZodiacDetailView data={data} localized={localized} index={index} otherAnimals={OTHER_ANIMALS} />
+    <ChineseZodiacDetailView data={data} referenceDate={referenceDate} localized={localized} index={index} otherAnimals={OTHER_ANIMALS} />
   );
 }

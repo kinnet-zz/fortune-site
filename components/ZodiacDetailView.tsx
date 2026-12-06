@@ -1,5 +1,7 @@
 'use client';
 
+import React from 'react';
+import { EditorialMeta } from '@/components/EditorialMeta';
 import Link from 'next/link';
 import ConstellationIcon from '@/components/Constellation';
 import { useLang } from '@/lib/useLang';
@@ -122,6 +124,11 @@ export default function ZodiacDetailView({
       </section>
 
       <div className="mx-auto max-w-3xl px-5 py-12 text-[var(--ink-soft)]">
+        <EditorialMeta lang={lang} sources={[{ label: 'Encyclopaedia Britannica — Zodiac: cultural system and scientific limits', href: 'https://www.britannica.com/topic/zodiac' }]} />
+        {deep && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ko-KR',
+          mainEntity: deep.faq.map(({q, a}) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        }).replace(/</g, '\u003c') }} />}
         {/* 핵심 특성 */}
         <section className="mb-10">
           <div className="mb-4 flex flex-wrap gap-2">
