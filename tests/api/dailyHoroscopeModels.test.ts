@@ -31,16 +31,16 @@ describe('Gemini model recovery', () => {
     vi.stubGlobal('fetch', fetcher);
     const result = await getDailyHoroscope('aries', date, { generate: true });
     expect(result.source).toBe('ai');
-    expect(result.model).toBe('gemini-2.5-flash');
+    expect(result.model).toBe('gemini-3.5-flash-lite');
     expect(result.attempts?.map((a) => [a.model, a.upstreamStatus])).toEqual([
-      ['gemini-3.1-flash-lite', 503], ['gemini-2.5-flash-lite', 429], ['gemini-2.5-flash', undefined],
+      ['gemini-3.1-flash-lite', 503], ['gemini-2.5-flash-lite', 429], ['gemini-3.5-flash-lite', undefined],
     ]);
     expect(fetcher.mock.calls.map(([url]) => url.split('/models/')[1].split(':')[0]))
       .toEqual(result.attempts?.map((a) => a.model));
     const stored = JSON.parse(kv.put.mock.calls[0][1]);
-    expect(stored._generationModel).toBe('gemini-2.5-flash');
+    expect(stored._generationModel).toBe('gemini-3.5-flash-lite');
     kv.get.mockResolvedValue(JSON.stringify(stored));
-    expect((await getDailyHoroscope('aries', date)).model).toBe('gemini-2.5-flash');
+    expect((await getDailyHoroscope('aries', date)).model).toBe('gemini-3.5-flash-lite');
     expect(fetcher).toHaveBeenCalledTimes(3);
   });
 
@@ -55,7 +55,7 @@ describe('Gemini model recovery', () => {
     expect(fetcher).toHaveBeenCalledTimes(4);
     expect(result.source).toBe('fallback');
     expect(result.attempts?.map((a) => a.model)).toEqual([
-      'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash',
+      'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.5-flash-lite',
     ]);
     expect(result.upstreamStatus).toBe(429);
     expect(kv.put).toHaveBeenCalledWith('horoscope:fallback:v5:ko:2026-12-05:aries', expect.any(String), { expirationTtl: 300 });
@@ -98,7 +98,7 @@ describe('Gemini model recovery', () => {
     const start = Date.now();
     const pending = getDailyHoroscope('aries', date, { generate: true });
     await vi.runAllTimersAsync();
-    expect(await pending).toMatchObject({ source: 'fallback', generationError: 'timeout', model: 'gemini-2.5-flash' });
+    expect(await pending).toMatchObject({ source: 'fallback', generationError: 'timeout', model: 'gemini-3.5-flash-lite' });
     expect(Date.now() - start).toBe(90000);
     expect(fetcher).toHaveBeenCalledTimes(4);
   });

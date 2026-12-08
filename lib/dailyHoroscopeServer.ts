@@ -80,7 +80,11 @@ const FALLBACK_CACHE_TTL_SECONDS = 300;
 // part of the daily batch was aborted mid-generation and every zodiac fell back
 // to the same static template, so the timeout leaves room for a full response.
 const GEMINI_TIMEOUT_MS = 25000;
-const GEMINI_MODELS = ['gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'] as const;
+// The last entry is the safety net when the two cheaper models are overloaded
+// or out of quota. gemini-2.5-flash was retired (404 NOT_FOUND: "no longer
+// available to new users"), and the provider's own message points at
+// gemini-3.5-flash-lite, so the chain ends on a model that is still served.
+const GEMINI_MODELS = ['gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.5-flash-lite'] as const;
 const GENERATION_BUDGET_MS = 90000;
 
 function aiCacheTtl(date: string): number {
