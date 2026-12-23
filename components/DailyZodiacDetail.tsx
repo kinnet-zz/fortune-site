@@ -8,7 +8,13 @@ import {
   type DailyZodiacSlug,
   type HoroscopeLang,
 } from '@/lib/dailyHoroscope';
-import { DAILY_DETAIL_COPY, ZODIAC_STATIC_INFO } from '@/lib/daily-zodiac-info';
+import {
+  DAILY_DETAIL_COPY,
+  DAILY_PRACTICE_GUIDANCE_KO,
+  DAILY_SIGN_GUIDANCE,
+  ZODIAC_STATIC_INFO,
+} from '@/lib/daily-zodiac-info';
+import { dailyIssueInstant, dailyModifiedInstant } from '@/lib/content-ledger';
 import { DAILY_PRACTICE } from '@/lib/zodiac-deep';
 import { normalizeLang } from '@/lib/i18n';
 import { useLang } from '@/lib/useLang';
@@ -81,6 +87,8 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
   const { lang: rawLang } = useLang();
   const lang = normalizeLang(rawLang);
   const copy = DAILY_DETAIL_COPY[lang];
+  const guidance = DAILY_SIGN_GUIDANCE[lang][slug];
+  const practiceGuide = DAILY_PRACTICE_GUIDANCE_KO[slug];
   const reading = readings[lang] ?? readings.ko;
   const info = ZODIAC_STATIC_INFO[slug][lang];
   const catalog = DAILY_ZODIACS.find((z) => z.slug === slug);
@@ -96,8 +104,8 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
       '@type': 'Article',
       headline: `${formattedDate} ${copy.headline(name)}`,
       description: reading.summary,
-      datePublished: `${date}T00:00:00+09:00`,
-      dateModified: reading.generatedAt,
+      datePublished: dailyIssueInstant(date),
+      dateModified: dailyModifiedInstant(date, reading.generatedAt),
       mainEntityOfPage: pageUrl,
       author: { '@type': 'Organization', name: copy.structuredAuthor },
       publisher: { '@type': 'Organization', name: 'StarFate', url: 'https://starfate.day' },
@@ -208,9 +216,9 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
 
         {practice && (
         <section className="mt-10">
-          <h2 className="text-[#f2f0ea] font-bold text-lg mb-2">오늘의 실전 가이드</h2>
+          <h2 className="text-[#f2f0ea] font-bold text-lg mb-2">{practiceGuide.title}</h2>
           <p className="text-[#9aa3b2] text-xs leading-relaxed mb-4">
-            운세 점수는 하루의 방향을 정하는 참고값입니다. 아래는 오늘 바로 적용할 수 있는 시간대별 활용법과 주의할 습관을 정리한 것입니다.
+            {practiceGuide.intro}
           </p>
           <div className="space-y-4">
             {practice.sections.map((section) => (
@@ -236,7 +244,7 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
             className="mt-4 rounded-2xl p-5"
             style={{ background: 'rgba(206,220,238,0.09)', border: '1px solid rgba(206,220,238,0.28)' }}
           >
-            <h3 className="text-[#f2f0ea] font-semibold text-sm mb-3">자주 묻는 질문</h3>
+            <h3 className="text-[#f2f0ea] font-semibold text-sm mb-3">{practiceGuide.faqTitle}</h3>
             <dl className="space-y-3">
               {practice.faq.map((item) => (
                 <div key={item.q}>
@@ -305,15 +313,15 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
             <div className="space-y-2 text-sm text-[#bdc5d1]">
               <div className="flex gap-2">
                 <span className="text-[#e6ecf5] flex-shrink-0">▸</span>
-                <span><strong className="text-[#f2f0ea]/72">{copy.scoreGuideTitle}</strong> {copy.scoreGuideBody}</span>
+                <span><strong className="text-[#f2f0ea]/72">{copy.scoreGuideTitle}</strong> {guidance.scoreGuide}</span>
               </div>
               <div className="flex gap-2">
                 <span className="text-[#e6ecf5] flex-shrink-0">▸</span>
-                <span><strong className="text-[#f2f0ea]/72">{copy.luckyGuideTitle}</strong> {copy.luckyGuideBody}</span>
+                <span><strong className="text-[#f2f0ea]/72">{copy.luckyGuideTitle}</strong> {guidance.luckyGuide}</span>
               </div>
               <div className="flex gap-2">
                 <span className="text-[#e6ecf5] flex-shrink-0">▸</span>
-                <span><strong className="text-[#f2f0ea]/72">{copy.noticeTitle}</strong> {copy.noticeBody}</span>
+                <span><strong className="text-[#f2f0ea]/72">{copy.noticeTitle}</strong> {guidance.notice}</span>
               </div>
             </div>
           </div>
@@ -362,7 +370,7 @@ export default function DailyZodiacDetail({ slug, date, readings }: DailyZodiacD
 
         <footer className="mt-8 border-t border-white/10 pt-5 text-sm leading-relaxed text-[#f2f0ea]/72">
           <p>{copy.updated(formattedDate)}</p>
-          <p className="mt-2">{copy.footerNote}</p>
+          <p className="mt-2">{guidance.footerNote}</p>
           <p className="mt-2 text-xs text-[#9aa3b2]">
             {copy.byline} ·{' '}
             <Link href="/about" className="text-[#e6ecf5] hover:text-[#e6ecf5] underline underline-offset-2">

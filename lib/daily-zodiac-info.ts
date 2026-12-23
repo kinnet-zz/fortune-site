@@ -239,11 +239,8 @@ export interface DailyDetailCopy {
   guideLink: (name: string) => string;
   tipTitle: (name: string) => string;
   scoreGuideTitle: string;
-  scoreGuideBody: string;
   luckyGuideTitle: string;
-  luckyGuideBody: string;
   noticeTitle: string;
-  noticeBody: string;
   ctaLead: string;
   ctaButton: string;
   relatedTitle: (name: string) => string;
@@ -251,7 +248,6 @@ export interface DailyDetailCopy {
   relatedCompatibility: string;
   relatedHowToRead: string;
   updated: (date: string) => string;
-  footerNote: string;
   headline: (name: string) => string;
   structuredAuthor: string;
   aboutKeywords: (name: string) => string[];
@@ -279,11 +275,8 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
     guideLink: (name) => `${name} 상세 가이드 보기 →`,
     tipTitle: (name) => `💡 ${name} 일일운세 활용 팁`,
     scoreGuideTitle: '운세 점수 해석:',
-    scoreGuideBody: '80점 이상은 에너지가 매우 좋은 날, 65~79점은 보통, 64점 이하는 신중하게 행동해야 하는 날입니다.',
     luckyGuideTitle: '행운 아이템 활용:',
-    luckyGuideBody: '오늘의 행운 색과 아이템을 일상에 작게 접목해보세요. 긍정적 의도를 설정하는 데 도움이 됩니다.',
     noticeTitle: '운세 안내:',
-    noticeBody: '본 운세는 별자리·띠·날짜를 기반으로 매일 새롭게 제공되는 오락 목적의 콘텐츠입니다. 실제 미래를 예측하지 않습니다.',
     ctaLead: '생년월일로 별자리·띠 종합 운세 보기',
     ctaButton: '🔮 나의 오늘 운세 무료로 보기 →',
     relatedTitle: (name) => `${name} 운세와 함께 보기`,
@@ -291,7 +284,6 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
     relatedCompatibility: '💞 별자리 궁합 알아보기',
     relatedHowToRead: '📖 운세를 건강하게 읽는 법',
     updated: (date) => `업데이트: ${date} · 작성 및 검토: StarFate 편집팀`,
-    footerNote: '별자리 운세는 오락과 자기성찰을 위한 참고 콘텐츠입니다. 건강·금전·법률 등 중요한 결정은 실제 정보와 전문가의 조언을 기준으로 판단하세요.',
     headline: (name) => `${name} 오늘의 운세`,
     structuredAuthor: 'StarFate 편집팀',
     aboutKeywords: (name) => [name, '오늘의 운세', '별자리 운세'],
@@ -317,11 +309,8 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
     guideLink: (name) => `Open the full ${name} guide →`,
     tipTitle: (name) => `💡 Getting more from the ${name} daily reading`,
     scoreGuideTitle: 'Reading the score:',
-    scoreGuideBody: '80 or above is a day of very good energy, 65–79 is ordinary, and 64 or below calls for careful, deliberate action.',
     luckyGuideTitle: 'Using the lucky item:',
-    luckyGuideBody: 'Bring today\'s lucky colour or item into your day in a small way. It helps set a positive intention.',
     noticeTitle: 'About this reading:',
-    noticeBody: 'This reading is entertainment content renewed each day from the sign, the animal and the date. It does not predict actual events.',
     ctaLead: 'See your full sign-and-animal fortune from your birth date',
     ctaButton: '🔮 See my fortune for today, free →',
     relatedTitle: (name) => `Read alongside the ${name} reading`,
@@ -329,7 +318,6 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
     relatedCompatibility: '💞 Check zodiac compatibility',
     relatedHowToRead: '📖 How to read a fortune well',
     updated: (date) => `Updated ${date} · Written and reviewed by the StarFate editorial team`,
-    footerNote: 'Horoscope content is reference material for entertainment and self-reflection. For health, money or legal decisions, rely on real information and professional advice.',
     headline: (name) => `${name} — today's horoscope`,
     structuredAuthor: 'StarFate editorial team',
     aboutKeywords: (name) => [name, 'daily horoscope', 'zodiac reading'],
@@ -355,11 +343,8 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
     guideLink: (name) => `${name}の詳しいガイドを見る →`,
     tipTitle: (name) => `💡 ${name}の今日の運勢を活かすヒント`,
     scoreGuideTitle: 'スコアの見方：',
-    scoreGuideBody: '80以上はエネルギーがとても良い日、65〜79はふつう、64以下は慎重に行動したい日です。',
     luckyGuideTitle: 'ラッキーアイテムの使い方：',
-    luckyGuideBody: '今日のラッキーカラーやアイテムを、日常に小さく取り入れてみてください。前向きな意図を定める助けになります。',
     noticeTitle: '運勢について：',
-    noticeBody: '本運勢は星座・干支・日付をもとに毎日新しく提供される娯楽目的のコンテンツです。実際の未来を予測するものではありません。',
     ctaLead: '生年月日から星座と干支の総合運を見る',
     ctaButton: '🔮 自分の今日の運勢を無料で見る →',
     relatedTitle: (name) => `${name}の運勢とあわせて読む`,
@@ -367,7 +352,6 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
     relatedCompatibility: '💞 星座の相性を見る',
     relatedHowToRead: '📖 運勢を健全に読む方法',
     updated: (date) => `更新：${date}・執筆・校閲：StarFate編集チーム`,
-    footerNote: '星座の運勢は娯楽と自己省察のための参考コンテンツです。健康・お金・法律などの重要な判断は、実際の情報と専門家の助言を基準にしてください。',
     headline: (name) => `${name}の今日の運勢`,
     structuredAuthor: 'StarFate編集チーム',
     aboutKeywords: (name) => [name, '今日の運勢', '星座占い'],
@@ -378,3 +362,311 @@ export const DAILY_DETAIL_COPY: Record<SupportedLang, DailyDetailCopy> = {
 
 // Kept for callers that only need the localized sign name record.
 export type ZodiacNameRecord = Localized;
+
+// ---------------------------------------------------------------------------
+// Per-sign guidance copy for /blog/daily/[zodiac] (P0-3 de-duplication).
+// Previously the score guide, lucky-item guide, notice and closing note were
+// four identical blocks on all twelve daily pages. Each sign now carries its
+// own wording with a concrete condition and example, in Korean, English and
+// Japanese. The shared labels (scoreGuideTitle etc.) stay in DAILY_DETAIL_COPY.
+// ---------------------------------------------------------------------------
+
+export interface DailySignGuidance {
+  /** How to read today's score for this sign (condition + example). */
+  scoreGuide: string;
+  /** How to use today's lucky colour/item for this sign (example). */
+  luckyGuide: string;
+  /** Entertainment/self-reflection notice in this sign's wording. */
+  notice: string;
+  /** Closing note with the health/money/legal disclaimer for this sign. */
+  footerNote: string;
+}
+
+export const DAILY_SIGN_GUIDANCE: Record<SupportedLang, Record<DailyZodiacSlug, DailySignGuidance>> = {
+  ko: {
+    aries: {
+      scoreGuide: '80점 이상이면 미뤄 둔 연락이나 제안을 먼저 꺼내는 날, 65~79점이면 하던 일을 마무리하는 날, 64점 이하이면 결정을 하루 미루는 날로 읽어 보세요.',
+      luckyGuide: '오늘의 행운 색을 소품으로 하나 더해 보거나, 양자리에게 어울리는 운동화처럼 몸을 움직일 때 쓰는 물건으로 골라 보세요.',
+      notice: '양자리 오늘의 운세는 날짜와 불 원소의 상징을 바탕으로 쓰는 오락·자기성찰용 참고 문장이며, 실제 일을 예측하지 않습니다.',
+      footerNote: '양자리 운세는 오락과 자기성찰을 위한 참고 콘텐츠입니다. 건강·금전·법률처럼 중요한 결정은 실제 정보와 전문가의 조언을 기준으로 판단하세요.',
+    },
+    taurus: {
+      scoreGuide: '80점 이상일 때는 사고 싶은 것을 천천히 골라도 좋고, 65~79점이면 계획대로 쓰는 데 집중하고, 64점 이하이면 지출을 한 번 더 확인하는 날로 보면 됩니다.',
+      luckyGuide: '행운 색을 차 잔이나 노트 표지처럼 오래 쓰는 물건에 붙이면 황소자리의 감각이 더 편안하게 느껴집니다.',
+      notice: '황소자리 오늘의 운세는 흙 원소와 금성의 상징을 놓고 쓴 오락용 참고 문장입니다. 미래의 일을 단정하지 않습니다.',
+      footerNote: '황소자리 운세는 하루를 돌아보는 참고용 오락 콘텐츠입니다. 돈이나 건강처럼 중요한 일은 실제 자료와 전문가의 조언을 확인해 결정하세요.',
+    },
+    gemini: {
+      scoreGuide: '80점 이상이면 대화나 제안을 꺼내 보기 좋고, 65~79점이면 하던 일을 정리하고, 64점 이하이면 새 약속을 잡기 전에 일정을 한 번 확인하세요.',
+      luckyGuide: '행운 색을 책갈피나 메모 앱 색으로 골라 두면, 쌍둥이자리가 오늘 옮겨 적을 내용을 정리하는 데 도움이 됩니다.',
+      notice: '쌍둥이자리 오늘의 운세는 날짜와 공기 원소의 상징으로 매일 새로 쓰는 오락·자기성찰용 문장이며, 미래를 예측하지 않습니다.',
+      footerNote: '쌍둥이자리 운세는 자기성찰을 돕는 오락 콘텐츠입니다. 건강·금전·법률 문제는 실제 정보와 전문가의 조언을 바탕으로 판단하세요.',
+    },
+    cancer: {
+      scoreGuide: '80점 이상이면 가까운 사람에게 마음을 전하기 좋고, 65~79점이면 평소 루틴을 지키며, 64점 이하이면 큰 결정을 미루고 회복 시간을 먼저 챙기세요.',
+      luckyGuide: '행운 색을 꽃 한 송이나 손수건처럼 가까이 두는 물건에 맞춰 보면, 게자리의 마음이 한결 따뜻해집니다.',
+      notice: '게자리 오늘의 운세는 달과 물 원소의 상징을 참고해 쓴 오락용 문장입니다. 실제 사건을 예측하거나 단정하지 않습니다.',
+      footerNote: '게자리 운세는 기분을 돌아보는 참고용 오락 콘텐츠입니다. 건강이나 금전, 법률처럼 중요한 결정은 전문가의 조언을 우선하세요.',
+    },
+    leo: {
+      scoreGuide: '80점 이상이면 발표나 제안처럼 사람 앞에 서는 일에 나서고, 65~79점이면 준비를 다듬고, 64점 이하이면 주목받는 자리를 내일로 미루는 편이 좋습니다.',
+      luckyGuide: '행운 색을 오늘 입는 옷이나 손거울 같은 소품에 하나 넣어 보세요. 사자자리에게는 눈에 보이는 작은 포인트가 잘 맞습니다.',
+      notice: '사자자리 오늘의 운세는 날짜와 불 원소·태양의 상징을 바탕으로 쓴 오락·자기성찰용 문장이며, 미래를 단정하지 않습니다.',
+      footerNote: '사자자리 운세는 오락과 자기성찰을 위한 참고 문장입니다. 중요한 선택은 실제 정보와 전문가의 조언을 기준으로 판단하세요.',
+    },
+    virgo: {
+      scoreGuide: '80점 이상이면 중요한 분석이나 정리를 시작하고, 65~79점이면 하던 일의 마무리에 집중하고, 64점 이하이면 완벽을 미루고 쉬는 것을 우선하세요.',
+      luckyGuide: '행운 색을 노트나 펜처럼 매일 쓰는 물건에 맞추면, 처녀자리가 책상에서 리듬을 잡기 좋습니다.',
+      notice: '처녀자리 오늘의 운세는 날짜와 흙 원소의 상징을 놓고 쓴 오락용 참고 문장입니다. 실제 일의 결과를 예측하지 않습니다.',
+      footerNote: '처녀자리 운세는 하루의 리듬을 점검하는 오락 콘텐츠입니다. 건강·금전·법률에 관한 결정은 실제 자료와 전문가의 설명을 확인하세요.',
+    },
+    libra: {
+      scoreGuide: '80점 이상이면 협상이나 화해를 시도하기 좋고, 65~79점이면 기준을 적어 두며, 64점 이하이면 혼자 결정하지 말고 신뢰하는 사람과 상의하세요.',
+      luckyGuide: '행운 색을 꽃이나 손수건처럼 분위기를 만드는 물건에 골라 보세요. 천칭자리는 아름다운 작은 변화에 민감하게 반응합니다.',
+      notice: '천칭자리 오늘의 운세는 공기 원소와 금성의 상징을 참고해 매일 새로 쓰는 오락·자기성찰용 문장이며, 미래를 예측하지 않습니다.',
+      footerNote: '천칭자리 운세는 관계와 균형을 돌아보는 참고용 오락 콘텐츠입니다. 중요한 결정은 실제 정보와 전문가의 조언을 따르세요.',
+    },
+    scorpio: {
+      scoreGuide: '80점 이상이면 집중이 필요한 일에 시간을 주고, 65~79점이면 확인하며 진행하고, 64점 이하이면 의심이 앞설 때 결론을 미루는 편이 낫습니다.',
+      luckyGuide: '행운 색을 일기장이나 이어폰 케이스처럼 혼자 쓰는 물건에 넣어 두면, 전갈자리가 집중을 이어 가기 편합니다.',
+      notice: '전갈자리 오늘의 운세는 날짜와 물 원소의 상징을 바탕으로 쓴 오락용 문장입니다. 일어날 일을 단정하지 않습니다.',
+      footerNote: '전갈자리 운세는 내면을 살피는 오락·자기성찰용 콘텐츠입니다. 건강이나 금전, 법률 문제는 실제 정보와 전문가의 조언을 기준으로 판단하세요.',
+    },
+    sagittarius: {
+      scoreGuide: '80점 이상이면 새로운 배움이나 시도를 시작하기 좋고, 65~79점이면 약속을 하나로 줄이고, 64점 이하이면 충동적인 지출과 약속을 미루세요.',
+      luckyGuide: '행운 색을 책이나 운동화 같은 이동의 물건에 붙여 보세요. 사수자리에게는 밖으로 나갈 때 챙기는 것이 잘 어울립니다.',
+      notice: '사수자리 오늘의 운세는 불 원소와 목성의 상징을 참고해 쓴 오락·자기성찰용 문장이며, 실제 미래를 예측하지 않습니다.',
+      footerNote: '사수자리 운세는 배움과 선택을 돌아보는 참고용 오락 콘텐츠입니다. 중요한 일은 실제 자료와 전문가의 조언을 확인해 결정하세요.',
+    },
+    capricorn: {
+      scoreGuide: '80점 이상이면 중요한 결정이나 계획을 검토하기 좋고, 65~79점이면 할 일을 작게 나누며, 64점 이하이면 책임을 나누고 휴식을 먼저 챙기세요.',
+      luckyGuide: '행운 색을 노트나 텀블러처럼 업무 자리에 두는 물건에 맞추면, 염소자리가 목표에 집중하기 좋습니다.',
+      notice: '염소자리 오늘의 운세는 날짜와 흙 원소의 상징을 놓고 매일 새로 쓰는 오락용 참고 문장입니다. 미래의 일을 예측하지 않습니다.',
+      footerNote: '염소자리 운세는 계획을 점검하는 오락 콘텐츠입니다. 건강·금전·법률처럼 중요한 결정은 실제 정보와 전문가의 조언을 기준으로 하세요.',
+    },
+    aquarius: {
+      scoreGuide: '80점 이상이면 아이디어를 꺼내 사람들과 나누기 좋고, 65~79점이면 설명을 다듬고, 64점 이하이면 혼자 결정하기보다 한 번 더 확인하세요.',
+      luckyGuide: '행운 색을 이어폰이나 책처럼 생각을 정리할 때 쓰는 물건에 더해 보세요. 물병자리에게는 새로운 시각에 색을 입히는 셈입니다.',
+      notice: '물병자리 오늘의 운세는 공기 원소와 천왕성의 상징을 바탕으로 쓴 오락·자기성찰용 문장이며, 미래를 단정하지 않습니다.',
+      footerNote: '물병자리 운세는 생각을 정리하는 참고용 오락 콘텐츠입니다. 중요한 결정은 실제 정보와 전문가의 조언을 확인해 내리세요.',
+    },
+    pisces: {
+      scoreGuide: '80점 이상이면 창작이나 감상처럼 감수성을 쓰는 일에 좋고, 65~79점이면 하던 일 하나에 집중하고, 64점 이하이면 남의 감정과 내 일을 나누는 경계를 먼저 세우세요.',
+      luckyGuide: '행운 색을 꽃이나 일기장처럼 감정을 담아 두는 물건에 골라 보세요. 물고기자리의 상상력이 편안하게 머물 자리가 됩니다.',
+      notice: '물고기자리 오늘의 운세는 물 원소와 해왕성의 상징을 참고해 쓴 오락용 문장입니다. 실제 일을 예측하지 않습니다.',
+      footerNote: '물고기자리 운세는 감정을 돌아보는 오락·자기성찰용 콘텐츠입니다. 건강·금전·법률 문제는 실제 정보와 전문가의 조언을 우선하세요.',
+    },
+  },
+  en: {
+    aries: {
+      scoreGuide: 'Read 80+ as a day to send the message or proposal you have been holding back, 65–79 as a day to finish what is open, and 64 or below as a day to leave the decision until tomorrow.',
+      luckyGuide: 'Add today’s lucky colour as a small item, or choose something you use when moving, like sneakers.',
+      notice: 'Today’s Aries reading is entertainment and self-reflection drawn from the date and the fire element; it does not predict real events.',
+      footerNote: 'The Aries reading is reference content for entertainment and self-reflection. For health, money or legal decisions, rely on real information and professional advice.',
+    },
+    taurus: {
+      scoreGuide: 'At 80+ you can choose slowly what to buy, at 65–79 focus on spending to plan, and at 64 or below check a purchase one more time.',
+      luckyGuide: 'Put today’s lucky colour on something you keep, like a tea cup or a notebook cover.',
+      notice: 'Today’s Taurus reading is an entertainment reference built from the earth element and Venus; it does not settle what will happen.',
+      footerNote: 'The Taurus reading is light entertainment for looking back on your day. For money or health, check real facts and advice from a professional.',
+    },
+    gemini: {
+      scoreGuide: 'At 80+ it is a good day to start a conversation or pitch; at 65–79 tidy the work in progress; at 64 or below check your calendar before adding a new promise.',
+      luckyGuide: 'Use the lucky colour for a bookmark or a note colour to help sort what you jot down today.',
+      notice: 'Today’s Gemini reading is a daily self-reflection note written from the date and the air element; it does not predict the future.',
+      footerNote: 'The Gemini reading is entertainment that supports self-reflection. For health, money or legal matters, judge by real information and professional advice.',
+    },
+    cancer: {
+      scoreGuide: 'At 80+ share feelings with someone close; at 65–79 keep your usual routine; at 64 or below postpone a big decision and make recovery time first.',
+      luckyGuide: 'Match the lucky colour with something close to you, such as a single flower or a handkerchief.',
+      notice: 'Today’s Cancer reading is entertainment drawn from the Moon and the water element; it does not predict or settle real events.',
+      footerNote: 'The Cancer reading is entertainment for checking in with your mood. For health, money or legal decisions, put professional advice first.',
+    },
+    leo: {
+      scoreGuide: 'At 80+ step forward to present or propose; at 65–79 polish the preparation; at 64 or below move the spotlight to tomorrow.',
+      luckyGuide: 'Wear the lucky colour as one small accent, or add it to an item like a pocket mirror.',
+      notice: 'Today’s Leo reading is entertainment and self-reflection written from the date, the fire element and the Sun; it does not predict what will happen.',
+      footerNote: 'The Leo reading is reference text for entertainment and self-reflection. For important choices, rely on actual information and professional advice.',
+    },
+    virgo: {
+      scoreGuide: 'At 80+ start the important analysis or clean-up; at 65–79 focus on finishing; at 64 or below set perfection aside and rest first.',
+      luckyGuide: 'Choose the lucky colour for something you use daily, like a pen or a notebook.',
+      notice: 'Today’s Virgo reading is an entertainment reference based on the date and the earth element; it does not forecast real outcomes.',
+      footerNote: 'The Virgo reading is entertainment for reviewing the rhythm of your day. For health, money or legal questions, verify real sources and talk to a professional.',
+    },
+    libra: {
+      scoreGuide: 'At 80+ try the negotiation or reconciliation; at 65–79 write your criteria down; at 64 or below talk a decision through with someone you trust instead of deciding alone.',
+      luckyGuide: 'Pick the lucky colour for something that sets the mood, such as a flower or a handkerchief.',
+      notice: 'Today’s Libra reading is a daily self-reflection note drawn from the air element and Venus; it does not predict the future.',
+      footerNote: 'The Libra reading is entertainment for reflecting on relationships and balance. For important decisions, follow real information and professional advice.',
+    },
+    scorpio: {
+      scoreGuide: 'At 80+ give time to work that needs focus; at 65–79 move ahead while checking; at 64 or below wait on conclusions when suspicion gets loud.',
+      luckyGuide: 'Put the lucky colour on something you use alone, like a diary or an earphone case.',
+      notice: 'Today’s Scorpio reading is entertainment written from the date and the water element; it does not settle events to come.',
+      footerNote: 'The Scorpio reading is entertainment for looking inward. For health, money or legal issues, rely on real information and professional advice.',
+    },
+    sagittarius: {
+      scoreGuide: 'At 80+ start a new lesson or trial; at 65–79 cut your promises to one; at 64 or below hold off on impulse spending and new commitments.',
+      luckyGuide: 'Attach the lucky colour to something you carry out, like a book or sneakers.',
+      notice: 'Today’s Sagittarius reading is entertainment and self-reflection drawn from the fire element and Jupiter; it does not predict real events.',
+      footerNote: 'The Sagittarius reading is entertainment for reflecting on learning and choices. For big decisions, check real facts and advice from a professional.',
+    },
+    capricorn: {
+      scoreGuide: 'At 80+ review an important decision or plan; at 65–79 break the task into smaller steps; at 64 or below share responsibility and rest first.',
+      luckyGuide: 'Set the lucky colour on a work item, such as a notebook or a tumbler.',
+      notice: 'Today’s Capricorn reading is a daily entertainment reference built from the date and the earth element; it does not predict what will happen.',
+      footerNote: 'The Capricorn reading is entertainment for reviewing your plans. For health, money or legal decisions, rely on real information and professional advice.',
+    },
+    aquarius: {
+      scoreGuide: 'At 80+ bring out the idea and share it; at 65–79 refine your explanation; at 64 or below check once more before deciding alone.',
+      luckyGuide: 'Add the lucky colour to something used for thinking, like earphones or a book.',
+      notice: 'Today’s Aquarius reading is entertainment and self-reflection written from the air element and Uranus; it does not settle the future.',
+      footerNote: 'The Aquarius reading is entertainment for sorting your thoughts. Check real information and professional advice before important decisions.',
+    },
+    pisces: {
+      scoreGuide: 'At 80+ spend time on creative or sensory work; at 65–79 focus on one task; at 64 or below set the boundary between others’ feelings and your work first.',
+      luckyGuide: 'Choose the lucky colour for something that holds feeling, like a flower or a diary.',
+      notice: 'Today’s Pisces reading is entertainment drawn from the water element and Neptune; it does not predict real events.',
+      footerNote: 'The Pisces reading is entertainment for reflecting on feelings. For health, money or legal issues, put professional advice and real information first.',
+    },
+  },
+  ja: {
+    aries: {
+      scoreGuide: '80以上なら保留していた連絡や提案を先に出す日、65〜79なら進んでいる仕事を仕上げる日、64以下なら決断を明日に延ばす日として読んでみてください。',
+      luckyGuide: '今日のラッキーカラーを小物に一つ足すか、スニーカーのように体を動かすときに使う物から選んでみましょう。',
+      notice: '牡羊座の今日の運勢は、日付と火の元素の象徴から書いた娯楽・自己省察用の文章で、実際の出来事を予測するものではありません。',
+      footerNote: '牡羊座の運勢は娯楽と自己省察のための参考コンテンツです。健康・お金・法律のように大事な判断は、実際の情報と専門家の助言を基準にしてください。',
+    },
+    taurus: {
+      scoreGuide: '80以上なら買いたいものをゆっくり選んでよく、65〜79なら計画どおりに使うことに集中し、64以下なら支出をもう一度確かめる日です。',
+      luckyGuide: 'ラッキーカラーを茶碗やノートの表紙など、長く使う物に合わせると心地よく感じられます。',
+      notice: '牡牛座の今日の運勢は、地の元素と金星の象徴をもとにした娯楽用の参考文です。未来の出来事を断定しません。',
+      footerNote: '牡牛座の運勢は一日を振り返るための娯楽コンテンツです。お金や健康のように大事なことは、実際の資料と専門家の助言を確かめて決めてください。',
+    },
+    gemini: {
+      scoreGuide: '80以上なら会話や提案を出しやすい日、65〜79なら進行中の仕事を整理する日、64以下なら新しい約束の前に予定を一度確認しましょう。',
+      luckyGuide: 'ラッキーカラーをしおりやメモの色にすると、今日書き留める内容を整理しやすくなります。',
+      notice: '双子座の今日の運勢は、日付と風の元素の象徴から毎日新しく書く娯楽・自己省察用の文章で、未来を予測しません。',
+      footerNote: '双子座の運勢は自己省察を助ける娯楽コンテンツです。健康・お金・法律のことは、実際の情報と専門家の助言をもとに判断してください。',
+    },
+    cancer: {
+      scoreGuide: '80以上なら近しい人に気持ちを伝えやすい日、65〜79ならいつもの習慣を守る日、64以下なら大きな決断を延ばして回復の時間を先に取りましょう。',
+      luckyGuide: 'ラッキーカラーを花ひと枝やハンカチのように身近に置く物に合わせてみましょう。',
+      notice: '蟹座の今日の運勢は、月と水の元素の象徴を参考に書いた娯楽用の文章です。実際の出来事を予測したり断定したりしません。',
+      footerNote: '蟹座の運勢は気分を振り返るための参考娯楽コンテンツです。健康やお金、法律のように大事な決断は専門家の助言を優先してください。',
+    },
+    leo: {
+      scoreGuide: '80以上なら発表や提案など人前に出る場に踏み出し、65〜79なら準備を整え、64以下なら注目される場は明日に回すとよいでしょう。',
+      luckyGuide: 'ラッキーカラーを服のワンポイントや手鏡のような小物に一つ入れてみてください。',
+      notice: '獅子座の今日の運勢は、日付と火の元素・太陽の象徴から書いた娯楽・自己省察用の文章で、未来を断定しません。',
+      footerNote: '獅子座の運勢は娯楽と自己省察のための参考文です。大事な選択は実際の情報と専門家の助言を基準に判断してください。',
+    },
+    virgo: {
+      scoreGuide: '80以上なら大事な分析や整理を始める日、65〜79なら仕上げに集中する日、64以下なら完璧をいったん置いて休むことを優先しましょう。',
+      luckyGuide: 'ラッキーカラーをペンやノートなど毎日使う物に合わせると、机の上のリズムが整います。',
+      notice: '乙女座の今日の運勢は、日付と地の元素の象徴をもとにした娯楽用の参考文です。実際の結果を予測しません。',
+      footerNote: '乙女座の運勢は一日のリズムを点検する娯楽コンテンツです。健康・お金・法律の判断は、実際の資料と専門家の説明を確かめてください。',
+    },
+    libra: {
+      scoreGuide: '80以上なら交渉や仲直りを試しやすい日、65〜79なら基準を書き留める日、64以下なら一人で決めず信頼できる人と相談しましょう。',
+      luckyGuide: 'ラッキーカラーを花やハンカチのように雰囲気をつくる物に選んでみましょう。',
+      notice: '天秤座の今日の運勢は、風の元素と金星の象徴を参考に毎日新しく書く娯楽・自己省察用の文章で、未来を予測しません。',
+      footerNote: '天秤座の運勢は関係とバランスを振り返るための参考娯楽コンテンツです。大事な決断は実際の情報と専門家の助言に従ってください。',
+    },
+    scorpio: {
+      scoreGuide: '80以上なら集中が必要な仕事に時間を割く日、65〜79なら確かめながら進める日、64以下なら疑いが先立つときは結論を急がないでください。',
+      luckyGuide: 'ラッキーカラーを日記帳やイヤホンケースのように一人で使う物に取り入れてみてください。',
+      notice: '蠍座の今日の運勢は、日付と水の元素の象徴から書いた娯楽用の文章です。起こることを断定しません。',
+      footerNote: '蠍座の運勢は内面を見つめる娯楽・自己省察用コンテンツです。健康やお金、法律の問題は実際の情報と専門家の助言を基準に判断してください。',
+    },
+    sagittarius: {
+      scoreGuide: '80以上なら新しい学びや試みを始めやすい日、65〜79なら約束を一つに絞る日、64以下なら衝動的な支出と新しい約束は控えましょう。',
+      luckyGuide: 'ラッキーカラーを本やスニーカーなど持ち歩く物に合わせてみましょう。',
+      notice: '射手座の今日の運勢は、火の元素と木星の象徴を参考に書いた娯楽・自己省察用の文章で、実際の未来を予測しません。',
+      footerNote: '射手座の運勢は学びと選択を振り返るための参考娯楽コンテンツです。大事なことは実際の資料と専門家の助言を確かめて決めてください。',
+    },
+    capricorn: {
+      scoreGuide: '80以上なら大事な決断や計画を見直しやすい日、65〜79ならやることを小さく分ける日、64以下なら責任を分けて休憩を先に取りましょう。',
+      luckyGuide: 'ラッキーカラーをノートやタンブラーなど仕事の机に置く物に合わせてみてください。',
+      notice: '山羊座の今日の運勢は、日付と地の元素の象徴をもとに毎日新しく書く娯楽用の参考文です。未来の出来事を予測しません。',
+      footerNote: '山羊座の運勢は計画を点検する娯楽コンテンツです。健康・お金・法律のように大事な決断は、実際の情報と専門家の助言を基準にしましょう。',
+    },
+    aquarius: {
+      scoreGuide: '80以上ならアイデアを人に話しやすい日、65〜79なら説明を整える日、64以下なら一人で決めずもう一度確かめましょう。',
+      luckyGuide: 'ラッキーカラーをイヤホンや本など考えるときに使う物に足してみましょう。',
+      notice: '水瓶座の今日の運勢は、風の元素と天王星の象徴から書いた娯楽・自己省察用の文章で、未来を断定しません。',
+      footerNote: '水瓶座の運勢は考えを整理するための参考娯楽コンテンツです。大事な決断は実際の情報と専門家の助言を確かめて下してください。',
+    },
+    pisces: {
+      scoreGuide: '80以上なら創作や鑑賞のように感受性を使う作業に向く日、65〜79なら一つの仕事に集中する日、64以下なら人の感情と自分の仕事の境界を先に引きましょう。',
+      luckyGuide: 'ラッキーカラーを花や日記帳のように気持ちを預ける物に選んでみてください。',
+      notice: '魚座の今日の運勢は、水の元素と海王星の象徴を参考に書いた娯楽用の文章です。実際の出来事を予測しません。',
+      footerNote: '魚座の運勢は感情を振り返る娯楽・自己省察用コンテンツです。健康・お金・法律の問題は実際の情報と専門家の助言を優先してください。',
+    },
+  },
+};
+
+/** Korean-only practical-guide headings/intro for /blog/daily/[zodiac]. */
+export const DAILY_PRACTICE_GUIDANCE_KO: Record<DailyZodiacSlug, { title: string; intro: string; faqTitle: string }> = {
+  aries: {
+    title: '양자리 오늘의 실전 가이드',
+    intro: '양자리가 오늘 오전과 오후의 속도를 어떻게 나눌지, 어떤 말을 삼킬지 정리한 실전 가이드입니다. 점수는 참고값으로만 읽어 보세요.',
+    faqTitle: '양자리, 오늘 자주 묻는 질문',
+  },
+  taurus: {
+    title: '황소자리 오늘의 실전 가이드',
+    intro: '황소자리가 오늘 확인하고 결정하는 순서, 참는 타이밍을 놓치지 않는 법을 담았습니다. 점수는 방향을 정하는 참고값입니다.',
+    faqTitle: '황소자리, 오늘 자주 묻는 질문',
+  },
+  gemini: {
+    title: '쌍둥이자리 오늘의 실전 가이드',
+    intro: '쌍둥이자리가 오늘 정보를 고르고 말의 양을 조절하는 법을 시간대별로 정리했습니다. 점수는 읽는 순서의 참고값입니다.',
+    faqTitle: '쌍둥이자리, 오늘 자주 묻는 질문',
+  },
+  cancer: {
+    title: '게자리 오늘의 실전 가이드',
+    intro: '게자리가 오늘 감정의 파도를 어떻게 쉬어 갈지, 가까운 사람과 어떻게 말할지 정리했습니다. 점수는 하루의 참고값입니다.',
+    faqTitle: '게자리, 오늘 자주 묻는 질문',
+  },
+  leo: {
+    title: '사자자리 오늘의 실전 가이드',
+    intro: '사자자리가 오늘 무대와 뒷정리를 어떻게 나눌지, 자존심이 앞서기 쉬운 순간을 정리했습니다. 점수는 참고값으로 읽어 보세요.',
+    faqTitle: '사자자리, 오늘 자주 묻는 질문',
+  },
+  virgo: {
+    title: '처녀자리 오늘의 실전 가이드',
+    intro: '처녀자리가 오늘 정리하고 사람을 만나는 순서, 완벽주의를 내려놓는 법을 담았습니다. 점수는 방향을 정하는 참고값입니다.',
+    faqTitle: '처녀자리, 오늘 자주 묻는 질문',
+  },
+  libra: {
+    title: '천칭자리 오늘의 실전 가이드',
+    intro: '천칭자리가 오늘 결정하고 조율하는 순서, 모두에게 맞추지 않는 법을 정리했습니다. 점수는 참고값으로만 읽어 보세요.',
+    faqTitle: '천칭자리, 오늘 자주 묻는 질문',
+  },
+  scorpio: {
+    title: '전갈자리 오늘의 실전 가이드',
+    intro: '전갈자리가 오늘 관찰하고 한마디를 건네는 타이밍, 집착을 내려놓는 법을 담았습니다. 점수는 하루의 참고값입니다.',
+    faqTitle: '전갈자리, 오늘 자주 묻는 질문',
+  },
+  sagittarius: {
+    title: '사수자리 오늘의 실전 가이드',
+    intro: '사수자리가 오늘 몸을 움직이고 실행하고 기록하는 순서, 말이 앞서지 않는 법을 정리했습니다. 점수는 참고값입니다.',
+    faqTitle: '사수자리, 오늘 자주 묻는 질문',
+  },
+  capricorn: {
+    title: '염소자리 오늘의 실전 가이드',
+    intro: '염소자리가 오늘 중요한 일과 사람을 만나는 순서, 책임을 나누는 법을 담았습니다. 점수는 방향을 정하는 참고값입니다.',
+    faqTitle: '염소자리, 오늘 자주 묻는 질문',
+  },
+  aquarius: {
+    title: '물병자리 오늘의 실전 가이드',
+    intro: '물병자리가 오늘 아이디어를 꺼내고 설명하는 순서, 혼자 결정하지 않는 법을 정리했습니다. 점수는 참고값으로 읽어 보세요.',
+    faqTitle: '물병자리, 오늘 자주 묻는 질문',
+  },
+  pisces: {
+    title: '물고기자리 오늘의 실전 가이드',
+    intro: '물고기자리가 오늘 천천히 시작하고 하나만 고르는 법, 감정을 지키는 경계를 담았습니다. 점수는 하루의 참고값입니다.',
+    faqTitle: '물고기자리, 오늘 자주 묻는 질문',
+  },
+};

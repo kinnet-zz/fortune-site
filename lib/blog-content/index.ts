@@ -1,4 +1,5 @@
 import type { BlogArticle } from '../blog-articles';
+import { BLOG_ARTICLE_LEDGER } from '../content-ledger';
 import { BLOG_ARTICLES, getBlogArticle } from '../blog-articles';
 import type { BlogArticleContent } from './types';
 
@@ -62,7 +63,8 @@ export const BLOG_CONTENT: Record<string, BlogArticleContent> = {
 export const EXTRA_ARTICLES: Record<string, BlogArticle> = {
   'daily-horoscope-habit': {
     slug: 'daily-horoscope-habit',
-    date: '2025-07-29',
+    date: BLOG_ARTICLE_LEDGER['daily-horoscope-habit'].publishedAt,
+    updatedAt: BLOG_ARTICLE_LEDGER['daily-horoscope-habit'].updatedAt,
     minutes: 10,
     emoji: '🌤️',
     title: {

@@ -1,4 +1,5 @@
 import type { Lang } from './i18n';
+import { BLOG_ARTICLE_LEDGER } from './content-ledger';
 
 // Editorial index used by /blog and the home "guide" cards. Titles and
 // summaries are provided in every stored language so the language switch also
@@ -7,7 +8,10 @@ import type { Lang } from './i18n';
 
 export interface BlogArticle {
   slug: string;
-  date: string; // ISO date, formatted per language at render time
+  /** First publication date from the content ledger (ISO YYYY-MM-DD). */
+  date: string; // formatted per language at render time
+  /** Last verified content-update date from the content ledger (ISO YYYY-MM-DD). */
+  updatedAt: string;
   minutes: number;
   emoji: string;
   title: Record<Lang, string>;
@@ -42,20 +46,29 @@ type CategoryKey = keyof typeof CATEGORY;
 
 function article(
   slug: string,
-  date: string,
   minutes: number,
   emoji: string,
   category: CategoryKey,
   title: Record<Lang, string>,
   description: Record<Lang, string>,
 ): BlogArticle {
-  return { slug, date, minutes, emoji, category: CATEGORY[category], title, description };
+  const dates = BLOG_ARTICLE_LEDGER[slug];
+  if (!dates) throw new Error(`Missing content ledger entry for ${slug}`);
+  return {
+    slug,
+    date: dates.publishedAt,
+    updatedAt: dates.updatedAt,
+    minutes,
+    emoji,
+    category: CATEGORY[category],
+    title,
+    description,
+  };
 }
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   article(
     'what-is-astrology',
-    '2025-03-01',
     8,
     '🔮',
     'basics',
@@ -74,7 +87,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'zodiac-compatibility-guide',
-    '2025-03-05',
     10,
     '💞',
     'chemistry',
@@ -93,7 +105,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'chinese-vs-western-zodiac',
-    '2025-03-10',
     9,
     '☯️',
     'compare',
@@ -112,7 +123,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'how-to-read-daily-fortune',
-    '2025-03-15',
     7,
     '📅',
     'use',
@@ -131,7 +141,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'planets-and-zodiac-signs',
-    '2025-03-20',
     11,
     '🪐',
     'planets',
@@ -150,7 +159,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'zodiac-career-guide',
-    '2025-03-25',
     12,
     '💼',
     'career',
@@ -169,7 +177,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'moon-sign-guide',
-    '2025-04-01',
     9,
     '🌙',
     'moon',
@@ -188,7 +195,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'rising-sign-guide',
-    '2025-04-05',
     8,
     '⬆️',
     'rising',
@@ -207,7 +213,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'chinese-zodiac-compatibility',
-    '2025-04-10',
     10,
     '🐉',
     'chinese',
@@ -226,7 +231,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'numerology-lucky-numbers',
-    '2025-04-15',
     8,
     '🔢',
     'numerology',
@@ -245,7 +249,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'zodiac-blood-type',
-    '2025-04-20',
     7,
     '🩸',
     'personality',
@@ -264,7 +267,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'zodiac-myths-facts',
-    '2026-08-01',
     5,
     '🌌',
     'culture',
@@ -283,7 +285,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'chinese-zodiac-2026',
-    '2025-05-10',
     15,
     '🐉',
     'yearly',
@@ -302,7 +303,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     '2026-yearly-horoscope',
-    '2025-05-15',
     14,
     '⭐',
     'yearly',
@@ -321,7 +321,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'barnum-effect-astrology',
-    '2025-07-08',
     11,
     '🧠',
     'psychology',
@@ -340,7 +339,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'morning-fortune-ritual',
-    '2025-07-15',
     8,
     '🌅',
     'ritual',
@@ -359,7 +357,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'nasa-ophiuchus-13th-zodiac',
-    '2025-07-22',
     9,
     '🐍',
     'astronomy',
@@ -378,7 +375,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'twin-study-astrology',
-    '2025-08-05',
     10,
     '👯',
     'data',
@@ -397,7 +393,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'ancient-egypt-astronomy',
-    '2025-08-12',
     12,
     '🏛️',
     'history',
@@ -416,7 +411,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'zodiac-in-medieval-art',
-    '2026-11-02',
     10,
     '🖼️',
     'history',
@@ -435,7 +429,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'lunar-calendar-rule',
-    '2026-11-07',
     11,
     '🌘',
     'calendar',
@@ -454,7 +447,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'saturn-return-psychology',
-    '2026-11-11',
     9,
     '🪐',
     'psychology',
@@ -473,7 +465,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'star-name-etymology',
-    '2026-11-16',
     10,
     '✨',
     'culture',
@@ -492,7 +483,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'islamic-astronomy-legacy',
-    '2026-11-19',
     12,
     '🕌',
     'history',
@@ -511,7 +501,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'my-chinese-zodiac-sign',
-    '2026-11-30',
     9,
     '🐉',
     'calendar',
@@ -530,7 +519,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'zodiac-sign-dates',
-    '2026-11-30',
     8,
     '♈',
     'basics',
@@ -549,7 +537,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   ),
   article(
     'saju-terms-guide',
-    '2026-11-30',
     11,
     '🧭',
     'saju',

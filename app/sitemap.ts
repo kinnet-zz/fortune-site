@@ -1,5 +1,10 @@
 import { MetadataRoute } from 'next';
-import { DAILY_ZODIACS, getTodayKST } from '@/lib/dailyHoroscope';
+import { DAILY_ZODIACS } from '@/lib/dailyHoroscope';
+import {
+  BLOG_ARTICLE_LEDGER,
+  SIGN_CONTENT_BASIS_DATE,
+  ledgerDateToSitemapDate,
+} from '@/lib/content-ledger';
 
 const CHINESE_ZODIAC_SLUGS = [
   'rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake',
@@ -48,10 +53,14 @@ const GUIDE_SLUGS = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://starfate.day';
-  // Only daily pages change on a schedule. Omitting lastModified from
-  // evergreen pages prevents every sitemap request from claiming that all
-  // content changed just now.
-  const dailyLastModified = new Date(`${getTodayKST()}T00:00:00+09:00`);
+  // lastModified is only emitted where the content ledger records a real
+  // modification date: the 28 blog articles (lib/content-ledger.ts)
+  // and the 24 sign pages revised on 2026-12-24. The 12 daily readings change
+  // every day after midnight KST, but a static sitemap would freeze the build
+  // date on them (the old fixed 2026-12-12T15:00:00.000Z value), so they carry
+  // changefreq=daily without a lastModified claim. Their Article JSON-LD does
+  // carry the real datePublished/dateModified. Pages without a recorded date
+  // omit lastModified entirely.
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, changeFrequency: 'daily', priority: 1 },
@@ -71,27 +80,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/terms`, changeFrequency: 'monthly', priority: 0.3 },
   ];
 
-  const blogPages: MetadataRoute.Sitemap = BLOG_SLUGS.map((slug) => ({
-    url: `${baseUrl}/blog/${slug}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
-  }));
+  const signLastModified = ledgerDateToSitemapDate(SIGN_CONTENT_BASIS_DATE);
+
+  const blogPages: MetadataRoute.Sitemap = BLOG_SLUGS.map((slug) => {
+    const ledger = BLOG_ARTICLE_LEDGER[slug];
+    return {
+      url: `${baseUrl}/blog/${slug}`,
+      ...(ledger ? { lastModified: ledgerDateToSitemapDate(ledger.updatedAt) } : {}),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    };
+  });
 
   const zodiacPages: MetadataRoute.Sitemap = DAILY_ZODIACS.map((zodiac) => ({
     url: `${baseUrl}/zodiac/${zodiac.slug}`,
+    lastModified: signLastModified,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
 
   const dailyHoroscopePages: MetadataRoute.Sitemap = DAILY_ZODIACS.map((zodiac) => ({
     url: `${baseUrl}/blog/daily/${zodiac.slug}`,
-    lastModified: dailyLastModified,
     changeFrequency: 'daily' as const,
     priority: 0.9,
   }));
 
   const chineseZodiacPages: MetadataRoute.Sitemap = CHINESE_ZODIAC_SLUGS.map((slug) => ({
     url: `${baseUrl}/chinese-zodiac/${slug}`,
+    lastModified: signLastModified,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));

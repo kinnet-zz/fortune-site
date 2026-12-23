@@ -44,20 +44,23 @@ export interface BlogArticleContent {
 
 export type ArticleLang = SupportedLang;
 
-export const ARTICLE_UI: Record<ArticleLang, { back: string; related: string; ctaButton: string }> = {
+export const ARTICLE_UI: Record<ArticleLang, { back: string; related: string; ctaButton: string; updated: string }> = {
   ko: {
     back: '← 블로그 목록으로',
     related: '관련 글',
     ctaButton: '🔮 오늘의 운세 무료로 보기 →',
+    updated: '수정',
   },
   en: {
     back: '← Back to the blog',
     related: 'Related reading',
     ctaButton: "🔮 See today's fortune free →",
+    updated: 'Updated',
   },
   ja: {
     back: '← ブログ一覧へ',
     related: '関連記事',
     ctaButton: '🔮 今日の運勢を無料で見る →',
+    updated: '更新',
   },
 };

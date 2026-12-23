@@ -695,20 +695,215 @@ const BOUNDARIES: Record<string, { year: number; lunar: string; spring: string; 
   pig: { year: 2019, lunar: '2019-02-05', spring: '2019-02-04', previous: '개띠', example: '2019-02-03은 설날·입춘 날짜보다 앞서 두 기준 모두 개띠에 해당하는 예제입니다. 2019-02-06은 두 날짜보다 뒤입니다. 다만 2월 4일 출생은 날짜만으로 입춘 전후를 단정하지 않고 시간대와 정확한 절입 시각을 별도로 확인해야 합니다.' },
 };
 
+// Per-animal wording for the date-basis sections and FAQ answers (P0-3).
+// Before this table every animal page repeated the same year paragraph, the
+// same 설날/입춘 boundary paragraph (twice on each page) and the same 시진
+// answer, so the twelve pages shared most of their guidance text. Each entry
+// keeps the facts the page must state (years list, next year, the two new-year
+// standards, the two-hour 시진 range, no solar-time correction) in its own
+// wording, and the FAQ answer no longer repeats the section paragraph verbatim.
+interface AnimalDateCopy {
+  relationTitle: string;
+  yearTitle: string;
+  yearParagraph: (years: string, nextYear: number) => string;
+  boundaryParagraph: string;
+  faqYear: (years: string, nextYear: number) => string;
+  faqHour: (hours: string) => string;
+}
+
+const ANIMAL_DATE_COPY: Record<string, AnimalDateCopy> = {
+  rat: {
+    relationTitle: '🤝 쥐띠가 부딪히는 상대와 풀어 가는 법',
+    yearTitle: '📅 쥐띠 해를 확인하는 법 — 설날 기준과 입춘 기준',
+    yearParagraph: (years, nextYear) => `쥐띠 해는 ${years}년에 돌아옵니다. 기준 연도 다음에 찾아오는 쥐띠 해는 ${nextYear}년이고, 이 목록은 12년 순환을 보여 주는 연도 안내일 뿐 특정 생일의 띠를 판정한 결과는 아닙니다.`,
+    boundaryParagraph: '쥐띠 해의 경계는 설날을 기준으로 보는 관습과 입춘을 기준으로 보는 명리 해석에서 서로 달라집니다. 1월과 2월 사이에 태어난 분은 양력 연도 하나로 띠를 단정하지 말고, 해당 연도의 공식 역서에서 날짜를 확인하시길 권합니다. 입춘 당일생이라면 절입 시각과 출생 시간대가 함께 필요하다는 점도 기억해 두세요. 이 글은 그 시각을 직접 계산해 보여 주지 않습니다.',
+    faqYear: (years, nextYear) => `쥐띠 해는 ${years}년입니다. 기준 연도 뒤에 가장 먼저 오는 쥐띠 해는 ${nextYear}년이며, 이 안내는 12년마다 돌아오는 순환을 보여 줄 뿐 생일별 띠 판정은 아닙니다.`,
+    faqHour: (hours) => `쥐(子)의 전통 시진은 ${hours}로 홍콩 천문대의 시진 대응표에 적힌 명목 구간입니다. 두 시간 폭이며 자정을 걸치는 구간이라 날짜가 바뀌는 지점에 주의해야 합니다. 이 시진은 문화적 상징으로 읽는 참고 자료일 뿐 성격이나 운명을 검증한 결과가 아니고, 출생지 경도와 시간대에 따른 태양시 보정도 적용하지 않았습니다.`,
+  },
+  ox: {
+    relationTitle: '🤝 소띠가 힘들어하는 상대와 지내는 법',
+    yearTitle: '📅 소띠 해와 설날·입춘 경계를 확인하는 법',
+    yearParagraph: (years, nextYear) => `소띠 해는 ${years}년입니다. 기준 연도 다음 소띠 해는 ${nextYear}년이며, 이 해 목록은 12년 순환을 안내하는 예시이므로 태어난 날의 띠는 공식 역서에서 따로 확인해 주세요.`,
+    boundaryParagraph: '소띠 해가 시작되는 날을 정할 때 설날을 경계로 삼는 방식과 입춘을 경계로 삼는 방식이 나뉩니다. 두 기준은 특히 1~2월 출생자에게 다른 결과를 낳을 수 있어, 양력 출생연도만으로는 판단하기 어렵습니다. 그 해 공식 역서로 날짜를 확인하고, 입춘 당일이라면 절입 시각과 시간대를 별도로 확인해야 합니다. 이 페이지는 확인하지 않은 시각을 지어내지 않습니다.',
+    faqYear: (years, nextYear) => `소띠에 해당하는 해는 ${years}년이고, 기준 연도 다음 소띠 해는 ${nextYear}년입니다. 12년 주기의 연도 예시이므로 태어난 날의 띠는 별도로 확인해 주세요.`,
+    faqHour: (hours) => `소(丑)의 명목 시진은 ${hours}입니다. 홍콩 천문대의 전통 시진 대응표 기준이며 한 구간이 두 시간이고, 보정 없이 그대로 옮긴 값입니다. 태양시 보정은 출생지의 경도·시간대·균시차에 따라 달라 일률적으로 정할 수 없어 이 안내에는 넣지 않았습니다.`,
+  },
+  tiger: {
+    relationTitle: '🤝 호랑이띠가 부딪히는 순간을 줄이는 법',
+    yearTitle: '📅 호랑이띠 해를 가르는 설날과 입춘',
+    yearParagraph: (years, nextYear) => `호랑이띠 해는 ${years}년에 해당합니다. 기준 연도 다음 호랑이띠 해는 ${nextYear}년이고, 이 표기는 12년 순환을 안내하는 것이지 특정 생일의 판정 결과가 아닙니다.`,
+    boundaryParagraph: '호랑이띠 해의 출발점은 설날 기준과 입춘 기준으로 해석이 갈립니다. 1~2월에 태어난 분이라면 달력의 연도 숫자만 믿지 말고, 해당 연도 공식 역서의 날짜를 직접 확인해 보세요. 입춘이 낀 날은 절입 시각과 출생 시간대까지 함께 살펴야 정확해지며, 이 페이지는 그런 시각 계산을 대신하지 않습니다.',
+    faqYear: (years, nextYear) => `호랑이띠 해는 ${years}년에 해당하며, 기준 연도 다음 호랑이띠 해는 ${nextYear}년입니다. 이 표기는 12년 순환을 안내하는 것이지 특정 생일의 판정 결과가 아닙니다.`,
+    faqHour: (hours) => `호랑이(寅)에게 대응표가 밝히는 시진 구간은 ${hours}입니다. 두 시간을 하나의 지지로 묶은 명목 구간이며, 실제 출생 시각의 태양시 보정은 반영하지 않았습니다. 시진의 상징은 문화적 해석으로 보아야 하며 개인의 성격이나 운명을 확인한 자료가 아닙니다.`,
+  },
+  rabbit: {
+    relationTitle: '🤝 토끼띠가 관계에서 지치는 지점',
+    yearTitle: '📅 토끼띠 해 확인 — 설날 기준과 입춘 기준',
+    yearParagraph: (years, nextYear) => `토끼띠 해는 ${years}년입니다. 기준 연도 이후 처음 찾아오는 토끼띠 해는 ${nextYear}년이며, 이 목록은 12년 주기를 보여 주는 참고용 연도 안내입니다.`,
+    boundaryParagraph: '토끼띠 해를 가르는 기준에는 설날(음력 새해)과 입춘(봄의 시작) 두 가지가 있어 해석에 따라 결과가 달라질 수 있습니다. 특히 1월 말부터 2월에 걸쳐 태어난 분은 양력 연도만으로 결론을 내리지 말고 공식 역서에서 그해의 날짜를 확인하는 것이 안전합니다. 입춘 당일 출생은 절입 시각과 시간대가 필요하며, 여기서는 시각을 추정해 제시하지 않습니다.',
+    faqYear: (years, nextYear) => `토끼띠 해는 ${years}년입니다. 기준 연도 이후 처음 찾아오는 토끼띠 해는 ${nextYear}년이며, 이 목록은 12년 주기를 보여 주는 참고용 연도 안내입니다.`,
+    faqHour: (hours) => `토끼(卯)의 시진은 홍콩 천문대 전통 대응표에서 ${hours}로 제시됩니다. 두 시간 폭의 명목 구간이고, 출생지 경도·시간대·균시차에 따른 태양시 보정은 계산에 넣지 않았습니다. 이 상징은 전통 문화의 해석이지 운명이나 성격을 검증한 결과는 아닙니다.`,
+  },
+  dragon: {
+    relationTitle: '🤝 용띠가 가까운 사람과 어긋나는 지점',
+    yearTitle: '📅 용띠 해를 찾는 법과 두 가지 새해 기준',
+    yearParagraph: (years, nextYear) => `용띠 해는 ${years}년이고, 기준 연도 다음 용띠 해는 ${nextYear}년입니다. 12년마다 반복되는 해를 나열한 것으로, 태어난 날짜의 띠를 확정하는 표는 아닙니다.`,
+    boundaryParagraph: '용띠 해의 경계는 설날을 해의 시작으로 보는 관습과 입춘을 시작으로 보는 명리 해석에서 서로 다릅니다. 1~2월 출생자는 태어난 해의 공식 역서를 펼쳐 설날과 입춘 날짜를 각각 확인해 보시길 권합니다. 입춘 당일에 태어났다면 절입 시각과 시간대까지 확인이 필요하고, 이 페이지는 그 시각을 계산하지 않습니다.',
+    faqYear: (years, nextYear) => `용띠 해는 ${years}년이고, 기준 연도 다음 용띠 해는 ${nextYear}년입니다. 12년마다 반복되는 해를 나열한 것으로, 태어난 날짜의 띠를 확정하는 표는 아닙니다.`,
+    faqHour: (hours) => `용(辰)에 해당하는 명목 시진 구간은 ${hours}입니다. 전통 시진표는 두 시간을 한 단위로 묶으며, 이 수치는 보정을 거치지 않은 값입니다. 지역 태양시 보정은 출생지 조건마다 달라서 이 페이지에서 일괄로 더하거나 빼지 않았고, 상징은 문화적 해석으로만 받아들여 주세요.`,
+  },
+  snake: {
+    relationTitle: '🤝 뱀띠가 가까운 사람과 부딪히는 이유',
+    yearTitle: '📅 뱀띠 해 확인과 설날·입춘의 차이',
+    yearParagraph: (years, nextYear) => `뱀띠 해는 ${years}년에 해당하고, 다음 뱀띠 해는 기준 연도 기준으로 ${nextYear}년입니다. 이 안내는 12년 주기의 연도 예시이며 생일 판정은 아닙니다.`,
+    boundaryParagraph: '뱀띠 해가 언제 시작되는지는 설날 기준인지 입춘 기준인지에 따라 달라집니다. 두 기준이 갈리는 1~2월생은 양력 출생연도만으로 띠를 정하지 말고, 해당 연도의 공식 역서에서 날짜를 확인해 주세요. 입춘일 출생이라면 절입 시각과 시간대를 별도로 확인해야 하며, 이 글은 확인하지 않은 시각을 제시하지 않습니다.',
+    faqYear: (years, nextYear) => `뱀띠 해는 ${years}년에 해당하고, 다음 뱀띠 해는 기준 연도 기준으로 ${nextYear}년입니다. 이 안내는 12년 주기의 연도 예시이며 생일 판정은 아닙니다.`,
+    faqHour: (hours) => `뱀(巳)은 전통 시진표에서 ${hours} 구간에 놓입니다. 한 시진이 두 시간인 명목 구간이며, 출생지에 따른 태양시 보정은 적용하지 않은 수치입니다. 이 구간과 상징은 문화적 참고 자료이고 성격이나 운명의 검증 결과가 아닙니다.`,
+  },
+  horse: {
+    relationTitle: '🤝 말띠가 관계에서 속도를 맞추는 법',
+    yearTitle: '📅 말띠 해와 띠가 바뀌는 두 기준',
+    yearParagraph: (years, nextYear) => `말띠 해는 ${years}년입니다. 기준 연도 다음에 오는 말띠 해는 ${nextYear}년이고, 이는 12년 순환을 보여 주는 연도 안내에 해당합니다.`,
+    boundaryParagraph: '말띠 해의 시작을 설날로 보느냐 입춘으로 보느냐에 따라 1~2월 출생자의 띠가 달라질 수 있습니다. 양력 연도 숫자 하나로 단정하지 말고, 태어난 해 공식 역서에서 설날과 입춘 날짜를 확인하는 편이 정확합니다. 입춘 당일은 절입 시각과 출생 시간대까지 함께 봐야 하며, 이 페이지는 그 시각을 추정하지 않습니다.',
+    faqYear: (years, nextYear) => `말띠 해는 ${years}년입니다. 기준 연도 다음에 오는 말띠 해는 ${nextYear}년이고, 이는 12년 순환을 보여 주는 연도 안내에 해당합니다.`,
+    faqHour: (hours) => `말(午)의 전통 시진 구간은 ${hours}입니다. 홍콩 천문대 대응표의 명목 값으로, 두 시간을 하나로 본 구간이며 태양시 보정은 들어가지 않았습니다. 태양시 보정은 경도·시간대·균시차에 따라 달라 일괄 적용할 수 없다는 점을 함께 기억해 주세요. 상징은 문화적 해석입니다.`,
+  },
+  goat: {
+    relationTitle: '🤝 양띠가 가까운 사람과 부딪히는 지점',
+    yearTitle: '📅 양띠 해를 확인하는 법 — 설날과 입춘',
+    yearParagraph: (years, nextYear) => `양띠 해는 ${years}년이고, 기준 연도 기준 가장 가까운 양띠 해는 ${nextYear}년입니다. 12년 주기를 나타낸 목록이며 특정 생일의 띠를 판정한 것은 아닙니다.`,
+    boundaryParagraph: '양띠 해의 경계에는 설날을 기준으로 하는 관습과 입춘을 기준으로 하는 해석이 함께 존재해 결과가 갈릴 수 있습니다. 1~2월에 태어났다면 양력 연도만으로 판단하지 말고 그 해의 공식 역서에서 날짜를 확인해 보세요. 입춘일 출생자는 절입 시각과 시간대가 추가로 필요하며, 이 페이지는 시각 계산을 하지 않습니다.',
+    faqYear: (years, nextYear) => `양띠 해는 ${years}년이고, 기준 연도 기준 가장 가까운 양띠 해는 ${nextYear}년입니다. 12년 주기를 나타낸 목록이며 특정 생일의 띠를 판정한 것은 아닙니다.`,
+    faqHour: (hours) => `양(未)에게 대응하는 명목 시진은 ${hours}로 적혀 있습니다. 전통 시진표의 두 시간 구간을 그대로 옮긴 것이고, 출생지별 태양시 보정은 하지 않았습니다. 시진과 상징은 문화적 해석으로 읽는 참고이며 성격이나 운명을 검증한 결과는 아닙니다.`,
+  },
+  monkey: {
+    relationTitle: '🤝 원숭이띠가 가까운 사람과 어긋나는 순간',
+    yearTitle: '📅 원숭이띠 해와 경계일을 확인하는 법',
+    yearParagraph: (years, nextYear) => `원숭이띠 해는 ${years}년에 해당합니다. 기준 연도 다음 원숭이띠 해는 ${nextYear}년이며, 이 예시는 12년 순환을 위한 것이지 생일별 판정 결과가 아닙니다.`,
+    boundaryParagraph: '원숭이띠 해의 경계는 설날 기준과 입춘 기준이 서로 다르므로 1~2월 출생자는 두 날짜를 꼭 대조해 봐야 합니다. 양력 출생연도만으로 띠를 결정하지 말고, 태어난 해의 공식 역서에서 설날과 입춘 날짜를 확인하시길 권합니다. 입춘 당일에 태어난 경우에는 절입 시각과 시간대까지 필요하며, 이 페이지는 그 시각을 직접 계산해 보여 주지 않습니다.',
+    faqYear: (years, nextYear) => `원숭이띠 해는 ${years}년에 해당합니다. 기준 연도 다음 원숭이띠 해는 ${nextYear}년이며, 이 예시는 12년 순환을 위한 것이지 생일별 판정 결과가 아닙니다.`,
+    faqHour: (hours) => `원숭이(申)의 명목 시진 구간은 ${hours}입니다. 홍콩 천문대의 전통 대응표를 따랐고 한 구간이 두 시간이며, 태양시 보정은 반영하지 않았습니다. 보정값은 출생지의 경도·시간대·균시차에 따라 달라 일률적으로 정할 수 없고, 상징은 문화적 비유로만 읽어 주세요.`,
+  },
+  rooster: {
+    relationTitle: '🤝 닭띠가 관계에서 오해를 줄이는 말투',
+    yearTitle: '📅 닭띠 해 확인 — 설날 기준, 입춘 기준',
+    yearParagraph: (years, nextYear) => `닭띠 해는 ${years}년이고, 기준 연도 뒤에 오는 닭띠 해는 ${nextYear}년입니다. 12년마다 돌아오는 해를 보여 주는 연도 안내이며 생일 판정표는 아닙니다.`,
+    boundaryParagraph: '닭띠 해가 바뀌는 지점은 설날을 경계로 삼는 관습과 입춘을 경계로 삼는 명리 해석에서 다르게 나타납니다. 1~2월생이라면 양력 연도만 보고 단정하지 말고, 해당 연도 공식 역서에서 설날과 입춘의 날짜를 확인해 보세요. 입춘 당일 출생은 절입 시각과 시간대를 함께 확인해야 하고, 이 글은 확인하지 않은 시각을 계산해 제시하지 않습니다.',
+    faqYear: (years, nextYear) => `닭띠 해는 ${years}년이고, 기준 연도 뒤에 오는 닭띠 해는 ${nextYear}년입니다. 12년마다 돌아오는 해를 보여 주는 연도 안내이며 생일 판정표는 아닙니다.`,
+    faqHour: (hours) => `닭(酉)에 해당하는 전통 시진은 ${hours}입니다. 두 시간 폭의 명목 구간을 그대로 쓴 값이고, 출생지 태양시 보정은 적용하지 않았습니다. 시진의 상징은 전통 문화의 해석이며 성격이나 운명을 검증한 자료가 아닙니다.`,
+  },
+  dog: {
+    relationTitle: '🤝 개띠가 곁을 지키는 사람과 부딪히는 지점',
+    yearTitle: '📅 개띠 해를 확인하는 법과 새해의 경계',
+    yearParagraph: (years, nextYear) => `개띠 해는 ${years}년입니다. 기준 연도 다음 개띠 해는 ${nextYear}년이고, 이 목록은 12년 주기 안내일 뿐 태어난 날의 띠를 확정하지 않습니다.`,
+    boundaryParagraph: '개띠 해의 시작 기준은 설날과 입춘 두 가지로 나뉘어 1~2월 출생자에게 다른 해석을 낳을 수 있습니다. 양력 연도 숫자만으로 띠를 정하지 말고, 태어난 해의 공식 역서에서 날짜를 확인하는 것이 좋습니다. 입춘일생은 절입 시각과 시간대가 더해져야 정확해지며, 이 페이지는 그런 시각을 임의로 계산하지 않습니다.',
+    faqYear: (years, nextYear) => `개띠 해는 ${years}년입니다. 기준 연도 다음 개띠 해는 ${nextYear}년이고, 이 목록은 12년 주기 안내일 뿐 태어난 날의 띠를 확정하지 않습니다.`,
+    faqHour: (hours) => `개(戌)의 시진은 전통 대응표에서 ${hours}로 안내됩니다. 한 지지가 두 시간을 차지하는 명목 구간이고, 지역 태양시 보정은 계산에 넣지 않았습니다. 이 안내와 상징은 문화적 참고일 뿐 개인의 성격이나 운명을 확인한 결과가 아닙니다.`,
+  },
+  pig: {
+    relationTitle: '🤝 돼지띠가 정을 지키며 선을 긋는 법',
+    yearTitle: '📅 돼지띠 해 확인과 설날·입춘 구분',
+    yearParagraph: (years, nextYear) => `돼지띠 해는 ${years}년이며, 기준 연도 다음 돼지띠 해는 ${nextYear}년입니다. 12년 순환을 안내하는 예시이고, 특정 생일의 띠 판정 결과는 아닙니다.`,
+    boundaryParagraph: '돼지띠 해의 경계를 설날로 볼지 입춘으로 볼지에 따라 1~2월에 태어난 분의 띠가 달라질 수 있습니다. 양력 출생연도만으로 결론을 내리지 말고, 해당 연도 공식 역서에서 설날과 입춘 날짜를 각각 확인해 보세요. 입춘 당일생이라면 절입 시각과 시간대까지 필요한데, 이 글은 그 시각을 직접 계산해 보여 주지 않습니다.',
+    faqYear: (years, nextYear) => `돼지띠 해는 ${years}년이며, 기준 연도 다음 돼지띠 해는 ${nextYear}년입니다. 12년 순환을 안내하는 예시이고, 특정 생일의 띠 판정 결과는 아닙니다.`,
+    faqHour: (hours) => `돼지(亥)의 명목 시진 구간은 ${hours}입니다. 홍콩 천문대 전통 시진표 기준의 두 시간 폭 값이며, 출생지 경도·시간대·균시차에 따른 태양시 보정은 적용하지 않았습니다. 시진과 상징은 문화적 해석으로 보아 주세요.`,
+  },
+};
+
+// Boundary-example section copy for the four animals that carry a table.
+// The example sentence comes from BOUNDARIES[slug]; these two notes replace
+// the block that used to be identical on all four pages.
+const BOUNDARY_SECTION_COPY: Record<string, { hkoNote: string; hourNote: string }> = {
+  monkey: {
+    hkoNote: '아래 표의 날짜는 홍콩 천문대 변환표가 쓰는 홍콩 시간(UTC+8) 기준의 달력일입니다. 한국이나 일본에서 태어난 원숭이띠의 경계를 따질 때는 두 지역의 시간대와 그해 절입 시각을 함께 확인해야 하며, 날짜 표만으로 경계 당일의 분 단위 판정을 하지 않습니다.',
+    hourNote: '원숭이(申)의 표준 시진 안내는 15:00–17:00입니다. 시진의 두 시간 구분과 출생지에 따른 태양시 보정은 서로 다른 단계이므로, 다른 도시의 보정값을 그대로 옮기거나 시진 전체를 같은 폭으로 이동시키지 않습니다. 이 페이지는 보정을 적용하지 않은 설명 자료입니다.',
+  },
+  rooster: {
+    hkoNote: '표에 적힌 날짜는 홍콩 천문대의 변환표를 따르는 홍콩 시간(UTC+8) 기준 달력일입니다. 닭띠의 경계를 한국·일본 출생 시각에 적용하려면 그 지역의 시간대와 절입 시각을 따로 확인해야 하고, 이 표만으로 경계 당일을 분 단위로 판정하지는 않습니다.',
+    hourNote: '닭(酉)의 명목 시진은 17:00–19:00입니다. 두 시간 시진의 구분과 출생지별 태양시 보정은 별개의 단계이고, 도시마다 다른 보정값을 복사하거나 시진 전체를 일괄로 옮기지 않습니다. 여기서는 보정을 적용하지 않은 설명만 제공합니다.',
+  },
+  dog: {
+    hkoNote: '아래 날짜는 홍콩 천문대 변환표의 홍콩 기준(UTC+8) 달력일을 옮긴 것입니다. 개띠 경계일을 한국이나 일본 출생 시각에 대입하려면 그 지역의 시간대와 절입 시각을 확인해야 하며, 날짜 표만으로 당일의 분 단위 판정은 하지 않습니다.',
+    hourNote: '개(戌)의 표준 시진은 19:00–21:00으로 안내됩니다. 시진의 두 시간 구분과 출생지 태양시 보정은 따로 봐야 하고, 다른 도시의 보정값을 그대로 복사하거나 시진 전체를 같은 폭으로 이동시키지 않습니다. 이 페이지는 보정을 적용하지 않은 자료입니다.',
+  },
+  pig: {
+    hkoNote: '표의 날짜는 홍콩 천문대 변환표가 기준으로 삼는 홍콩 시간(UTC+8)의 달력일입니다. 돼지띠 경계를 한국·일본 출생 시각에 적용하려면 해당 시간대와 절입 시각을 함께 확인해야 하고, 날짜 표만으로 경계 당일을 분 단위로 판정하지 않습니다.',
+    hourNote: '돼지(亥)의 표준 시진 안내는 21:00–23:00입니다. 시진의 두 시간 구분과 출생지에 따른 태양시 보정은 별개의 단계이므로, 다른 도시의 보정값을 복사하거나 시진 전체를 일률적으로 이동시키지 않습니다. 이 페이지는 보정을 적용하지 않은 설명입니다.',
+  },
+};
+
+const BOUNDARY_TABLE_NOTES: Record<string, { lunar: string; spring: string; hour: string }> = {
+  monkey: {
+    lunar: '2016-02-08 설날을 경계로 그 전날까지는 양띠 해로 봅니다.',
+    spring: '2016-02-04 입춘을 경계로 보며, 절입 시각은 별도로 확인해야 합니다.',
+    hour: '원숭이(申)의 명목 시진은 15:00–17:00이고 지역 태양시 보정은 적용하지 않았습니다.',
+  },
+  rooster: {
+    lunar: '2017-01-28 설날 전날까지는 원숭이띠 해로 구분합니다.',
+    spring: '2017-02-03 입춘 날짜를 기준으로 하며, 정확한 절입 시각은 별도 확인이 필요합니다.',
+    hour: '닭(酉)의 명목 시진은 17:00–19:00이고 지역 태양시 보정은 넣지 않았습니다.',
+  },
+  dog: {
+    lunar: '2018-02-16 설날 이전은 닭띠 해로 구분합니다.',
+    spring: '2018-02-04 입춘은 날짜 기준일 뿐, 경계 시각은 따로 확인해야 합니다.',
+    hour: '개(戌)의 명목 시진은 19:00–21:00이며 지역 태양시 보정은 반영하지 않았습니다.',
+  },
+  pig: {
+    lunar: '2019-02-05 설날 전날까지는 개띠 해에 해당합니다.',
+    spring: '2019-02-04 입춘 당일은 시각과 시간대를 함께 봐야 합니다.',
+    hour: '돼지(亥)의 명목 시진은 21:00–23:00이며 지역 태양시 보정은 적용하지 않았습니다.',
+  },
+};
+
 /** Every year reference in the displayed deep copy shares the page's explicit date basis. */
 export function getChineseZodiacDeep(slug: string, referenceDate: Date): ChineseZodiacDeep {
   const raw = DEEP_COPY[slug];
   if (!raw) throw new RangeError(`Unknown animal: ${slug}`);
+  const copy = ANIMAL_DATE_COPY[slug];
+  if (!copy) throw new RangeError(`Unknown animal date copy: ${slug}`);
   const sequence = getChineseZodiacYears(slug, referenceDate);
   const name = raw.faq[0].q.split('는')[0];
-  const yearCopy = `${name}의 달력 연도 예시는 ${sequence.years}년입니다. 기준 연도 다음에 가장 가까운 ${name} 해는 ${sequence.nextYear}년입니다. 이 목록은 12년 순환을 표시한 연도 안내이며, 특정 생일의 띠를 판정한 결과는 아닙니다.`;
-  const boundaryNote = '출생 띠를 확인할 때는 먼저 설날 기준인지 입춘 기준인지 선택해야 합니다. 설날을 해의 경계로 삼는 관습과 입춘을 사용하는 명리 해석은 서로 다릅니다. 1~2월 출생자는 양력 출생연도만으로 단정하지 말고 해당 연도의 공식 역서에서 날짜를 확인하세요. 입춘 당일의 판정에는 정확한 절입 시각과 시간대까지 필요하며, 이 페이지는 확인하지 않은 시각을 계산해 제시하지 않습니다.';
-  const sections = raw.sections.map((section, index) => index === 3 ? { ...section, paragraphs: [yearCopy, boundaryNote] } : section);
-  const faq = raw.faq.map((item, index) => index === 0 ? { ...item, a: `${yearCopy} ${boundaryNote}` } : index === 4 ? { ...item, a: `홍콩 천문대의 전통 시진 대응표에서 이 지지의 명목 구간은 ${BRANCH_HOURS[ANIMAL_ORDER.indexOf(slug)]}입니다. 각 구간은 두 시간이며 자시는 자정을 걸칩니다. 상징은 문화적 해석이지 성격이나 운명을 검증한 결과는 아닙니다. 지역 태양시 보정은 출생지 경도·시간대·균시차에 따라 달라져 일률적으로 30분을 더할 수 없습니다. 이 안내는 출생지 보정을 적용한 판정기가 아닙니다.` } : item);
+  const hours = BRANCH_HOURS[ANIMAL_ORDER.indexOf(slug)];
+  const sections = raw.sections.map((section, index) => {
+    if (index === 2) return { ...section, title: copy.relationTitle };
+    if (index === 3) {
+      return {
+        ...section,
+        title: copy.yearTitle,
+        paragraphs: [copy.yearParagraph(sequence.years, sequence.nextYear), copy.boundaryParagraph],
+      };
+    }
+    return section;
+  });
+  const faq = raw.faq.map((item, index) => {
+    if (index === 0) return { ...item, a: copy.faqYear(sequence.years, sequence.nextYear) };
+    if (index === 4) return { ...item, a: copy.faqHour(hours) };
+    return item;
+  });
   const boundary = BOUNDARIES[slug];
   if (!boundary) return { sections, faq };
-  sections.push({ icon: '📖', title: `${name} 경계 예제와 시각 기준`, paragraphs: [boundary.example, '아래 날짜는 홍콩 천문대 변환표의 홍콩 기준(UTC+8) 달력일입니다. 한국·일본 출생 시각에 적용하려면 해당 시간대와 절입 시각을 확인해야 합니다. 날짜 표만으로 경계 당일의 분 단위 판정을 하지 않습니다.', `이 지지의 표준 시진 안내는 ${BRANCH_HOURS[ANIMAL_ORDER.indexOf(slug)]}입니다. 시진의 두 시간 구분과 출생지에 따른 태양시 보정은 별개의 단계입니다. 서로 다른 도시의 보정값을 복사하거나 전체 시진을 30분씩 이동시키지 않습니다. 이 페이지는 보정을 적용하지 않은 설명 자료입니다.`] });
-  return { sections, faq, boundaryTable: { caption: `${name}: 설날과 입춘의 다른 경계 — 홍콩 기준 날짜`, source: `https://www.hko.gov.hk/en/gts/time/calendar/text/files/T${boundary.year}e.txt`, rows: [ ['설날', boundary.lunar, `설날 기준에서 ${boundary.previous} 해와 구별하는 날짜`], ['입춘', boundary.spring, '입춘 기준의 날짜; 정확한 경계 시각은 별도 확인'], ['시진', BRANCH_HOURS[ANIMAL_ORDER.indexOf(slug)], '명목 두 시간 구간; 지역 태양시 보정 미적용'] ] } };
+  const boundarySection = BOUNDARY_SECTION_COPY[slug];
+  if (boundarySection) {
+    sections.push({
+      icon: '📖',
+      title: `${name} 경계 예제와 시각 기준`,
+      paragraphs: [boundary.example, boundarySection.hkoNote, boundarySection.hourNote],
+    });
+  }
+  const notes = BOUNDARY_TABLE_NOTES[slug];
+  return {
+    sections,
+    faq,
+    boundaryTable: {
+      caption: `${name}: 설날과 입춘의 다른 경계 — 홍콩 기준 날짜`,
+      source: `https://www.hko.gov.hk/en/gts/time/calendar/text/files/T${boundary.year}e.txt`,
+      rows: [
+        ['설날', boundary.lunar, notes?.lunar ?? `설날 기준에서 ${boundary.previous} 해와 구별하는 날짜`],
+        ['입춘', boundary.spring, notes?.spring ?? '입춘 기준의 날짜; 정확한 경계 시각은 별도 확인'],
+        ['시진', hours, notes?.hour ?? '명목 두 시간 구간; 지역 태양시 보정 미적용'],
+      ],
+    },
+  };
 }
 
 // Compatibility snapshot for existing data-only guards; rendered pages pass their own server date.

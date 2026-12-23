@@ -178,6 +178,7 @@ export default function BlogArticleView({ article, content, related = [] }: Blog
     headline: article.title[lang],
     description: article.description[lang],
     datePublished: article.date,
+    dateModified: article.updatedAt,
     mainEntityOfPage: pageUrl,
     author: { '@type': 'Organization', name: copy.blog.authorName },
     publisher: { '@type': 'Organization', name: 'StarFate', url: 'https://starfate.day' },
@@ -204,14 +205,18 @@ export default function BlogArticleView({ article, content, related = [] }: Blog
               {article.category[lang]}
             </span>
             <span className="text-[#9aa3b2] text-xs">
-              {formatArticleDate(article.date, lang)} · {copy.minutesRead(article.minutes)}
+              {formatArticleDate(article.date, lang)}
+              {article.updatedAt && article.updatedAt !== article.date
+                ? ` · ${ui.updated} ${formatArticleDate(article.updatedAt, lang)}`
+                : ''}
+              {' · '}{copy.minutesRead(article.minutes)}
             </span>
           </div>
           <h1 className="text-3xl font-bold text-[#f2f0ea] mb-4 leading-tight">
             {article.title[lang]}
           </h1>
           <p className="text-[#bdc5d1] text-base leading-relaxed">{body.intro}</p>
-          <EditorialMeta lang={lang} publishedAt={article.date} sources={body.sections.flatMap((section) => section.blocks.flatMap((block) => block.t === 'links' ? block.items.map(({label, href}) => ({label, href})) : []))} />
+          <EditorialMeta lang={lang} publishedAt={article.date} updatedAt={article.updatedAt} contentBasisDate={article.updatedAt} sources={body.sections.flatMap((section) => section.blocks.flatMap((block) => block.t === 'links' ? block.items.map(({label, href}) => ({label, href})) : []))} />
         </header>
 
         <div className="space-y-8 text-sm leading-relaxed">
