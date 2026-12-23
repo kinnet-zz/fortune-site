@@ -187,9 +187,6 @@ export default function IdolClient() {
             <>
               {/* P0-1: 얼굴 사진 분석 기능 임시 중지 안내 (URL 유지, 사진 전송 차단) */}
               <div className="rounded-3xl p-6 text-center" style={{ background: '#121722', border: '1.5px solid rgba(184,199,220,0.18)' }}>
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3" style={{ background: 'rgba(220,180,120,0.12)', border: '1px solid rgba(220,180,120,0.35)', color: '#f0d9b0' }}>
-                  {tr.suspendedBadge}
-                </span>
                 <div className="text-4xl mb-3" aria-hidden="true">🚧</div>
                 <h2 className="text-[#f2f0ea] font-bold text-base mb-2">{tr.suspendedTitle}</h2>
                 <p className="text-[#bdc5d1] text-sm leading-relaxed mb-2 text-keep-all">{tr.suspendedBody}</p>
