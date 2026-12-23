@@ -37,6 +37,12 @@ export interface IdolTranslations {
   genderLabel: string;
   genderFemale: string;
   genderMale: string;
+  suspendedBadge: string;
+  suspendedTitle: string;
+  suspendedBody: string;
+  suspendedDetail: string;
+  suspendedSince: string;
+  privacyLinkLabel: string;
 }
 
 const translations: Record<IdolLang, IdolTranslations> = {
@@ -47,7 +53,7 @@ const translations: Record<IdolLang, IdolTranslations> = {
     uploadDesc: '정면 얼굴 사진이 가장 정확합니다',
     uploadBtn: '사진 선택',
     cameraBtn: '카메라 촬영',
-    privacyNote: '🔒 이미지는 분석 후 즉시 삭제됩니다',
+    privacyNote: '🔒 사진은 분석을 위해 Google Gemini API로 전송되며, 당사 서버에는 저장되지 않습니다',
     analyzeBtn: '소속사 테스트 시작',
     analyzing: '분석 중...',
     analyzingMessages: [
@@ -90,6 +96,12 @@ const translations: Record<IdolLang, IdolTranslations> = {
     genderLabel: '성별 선택',
     genderFemale: '여자',
     genderMale: '남자',
+    suspendedBadge: '서비스 일시 중단',
+    suspendedTitle: '사진 분석 서비스가 일시 중단되었습니다',
+    suspendedBody: '개인정보 보호 기준을 정비할 때까지 K-Pop 소속사 테스트의 얼굴 사진 업로드와 AI 분석을 일시적으로 중단했습니다. 현재는 사진을 업로드할 수 없습니다.',
+    suspendedDetail: '중단 기간에는 이용자의 사진이 Google Gemini 등 제3자 AI 서비스로 전송되지 않습니다. 처리 방침은 개인정보처리방침에서 확인할 수 있습니다.',
+    suspendedSince: '중단 시작일: 2026년 12월 24일',
+    privacyLinkLabel: '개인정보처리방침 보기',
   },
   en: {
     pageTitle: 'Which K-Pop Agency Fits Your Face?',
@@ -98,7 +110,7 @@ const translations: Record<IdolLang, IdolTranslations> = {
     uploadDesc: 'A front-facing photo gives the most accurate result',
     uploadBtn: 'Choose Photo',
     cameraBtn: 'Take Photo',
-    privacyNote: '🔒 Your image is deleted immediately after analysis',
+    privacyNote: '🔒 Your photo is sent to the Google Gemini API for analysis and is not stored on our servers',
     analyzeBtn: 'Analyze My Face',
     analyzing: 'Analyzing...',
     analyzingMessages: [
@@ -141,6 +153,12 @@ const translations: Record<IdolLang, IdolTranslations> = {
     genderLabel: 'Select Gender',
     genderFemale: 'Female',
     genderMale: 'Male',
+    suspendedBadge: 'Service temporarily paused',
+    suspendedTitle: 'Photo analysis is temporarily paused',
+    suspendedBody: 'Until our privacy safeguards are updated, face photo uploads and AI analysis for the K-Pop agency test are paused. Photos cannot be uploaded right now.',
+    suspendedDetail: 'During this pause, your photos are not sent to Google Gemini or any other third-party AI service. See our Privacy Policy for how photo data is handled.',
+    suspendedSince: 'Paused since: December 24, 2026',
+    privacyLinkLabel: 'View Privacy Policy',
   },
   zh: {
     pageTitle: '我是哪个公司的风格？',
@@ -149,7 +167,7 @@ const translations: Record<IdolLang, IdolTranslations> = {
     uploadDesc: '正面照效果最佳',
     uploadBtn: '选择照片',
     cameraBtn: '拍摄照片',
-    privacyNote: '🔒 图片分析后立即删除',
+    privacyNote: '🔒 照片仅为分析目的发送至 Google Gemini API，不会存储在我们的服务器上',
     analyzeBtn: '开始分析',
     analyzing: '分析中...',
     analyzingMessages: [
@@ -192,6 +210,12 @@ const translations: Record<IdolLang, IdolTranslations> = {
     genderLabel: '选择性别',
     genderFemale: '女',
     genderMale: '男',
+    suspendedBadge: '服务暂时停止',
+    suspendedTitle: '照片分析服务暂时停止',
+    suspendedBody: '在完善个人信息保护措施之前，K-Pop 经纪公司测试的人脸照片上传和 AI 分析暂时停止。目前无法上传照片。',
+    suspendedDetail: '暂停期间，您的照片不会发送至 Google Gemini 或其他第三方 AI 服务。照片数据的处理方式请查看隐私政策。',
+    suspendedSince: '暂停开始日期：2026年12月24日',
+    privacyLinkLabel: '查看隐私政策',
   },
   ja: {
     pageTitle: '私はどの事務所スタイル？',
@@ -200,7 +224,7 @@ const translations: Record<IdolLang, IdolTranslations> = {
     uploadDesc: '正面の顔写真が最も正確です',
     uploadBtn: '写真を選ぶ',
     cameraBtn: 'カメラ撮影',
-    privacyNote: '🔒 画像は分析後すぐに削除されます',
+    privacyNote: '🔒 写真は分析のためGoogle Gemini APIへ送信され、当社サーバーには保存されません',
     analyzeBtn: '分析スタート',
     analyzing: '分析中...',
     analyzingMessages: [
@@ -243,6 +267,12 @@ const translations: Record<IdolLang, IdolTranslations> = {
     genderLabel: '性別を選択',
     genderFemale: '女性',
     genderMale: '男性',
+    suspendedBadge: 'サービス一時停止中',
+    suspendedTitle: '写真分析サービスを一時停止しています',
+    suspendedBody: '個人情報保護の基準を整えるまで、K-Pop所属事務所診断の顔写真アップロードおよびAI分析を一時停止しています。現在は写真をアップロードできません。',
+    suspendedDetail: '停止期間中、お客様の写真がGoogle Geminiなどの第三者AIサービスへ送信されることはありません。写真データの取り扱いはプライバシーポリシーでご確認ください。',
+    suspendedSince: '停止開始日：2026年12月24日',
+    privacyLinkLabel: 'プライバシーポリシーを見る',
   },
 };
 

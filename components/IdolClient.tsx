@@ -1,8 +1,10 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { tIdol, AGENCY_COLORS, type IdolLang, type Agency, type Gender } from '@/lib/idol-i18n';
 import { normalizeLang } from '@/lib/i18n';
+import { IDOL_ANALYSIS_ENABLED } from '@/lib/idolConfig';
 import IdolUpload from './IdolUpload';
 import IdolResultCard from './IdolResultCard';
 
@@ -69,7 +71,7 @@ export default function IdolClient() {
   };
 
   const handleAnalyze = async () => {
-    if (!image) return;
+    if (!IDOL_ANALYSIS_ENABLED || !image) return;
     setIsLoading(true);
     setError('');
     setResult(null);
@@ -158,6 +160,14 @@ export default function IdolClient() {
           <p className="text-[#9aa3b2] text-sm sm:text-base max-w-md mx-auto leading-relaxed">
             {tr.pageSubtitle}
           </p>
+          {!IDOL_ANALYSIS_ENABLED && (
+            <p
+              className="inline-block mt-4 px-3 py-1 rounded-full text-xs font-semibold"
+              style={{ background: 'rgba(220,180,120,0.12)', border: '1px solid rgba(220,180,120,0.35)', color: '#f0d9b0' }}
+            >
+              {tr.suspendedBadge}
+            </p>
+          )}
         </div>
       </div>
 
@@ -173,6 +183,42 @@ export default function IdolClient() {
 
         {/* 업로드 + 분석 */}
         {!result && !isLoading && (
+          !IDOL_ANALYSIS_ENABLED ? (
+            <>
+              {/* P0-1: 얼굴 사진 분석 기능 임시 중지 안내 (URL 유지, 사진 전송 차단) */}
+              <div className="rounded-3xl p-6 text-center" style={{ background: '#121722', border: '1.5px solid rgba(184,199,220,0.18)' }}>
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3" style={{ background: 'rgba(220,180,120,0.12)', border: '1px solid rgba(220,180,120,0.35)', color: '#f0d9b0' }}>
+                  {tr.suspendedBadge}
+                </span>
+                <div className="text-4xl mb-3" aria-hidden="true">🚧</div>
+                <h2 className="text-[#f2f0ea] font-bold text-base mb-2">{tr.suspendedTitle}</h2>
+                <p className="text-[#bdc5d1] text-sm leading-relaxed mb-2 text-keep-all">{tr.suspendedBody}</p>
+                <p className="text-[#9aa3b2] text-xs leading-relaxed mb-3 text-keep-all">{tr.suspendedDetail}</p>
+                <p className="text-[#9aa3b2] text-xs mb-4">{tr.suspendedSince}</p>
+                <Link href="/privacy" className="inline-block text-sm font-semibold text-[#e6ecf5] underline decoration-[#3a4a61] underline-offset-2 hover:text-[#dbe6f4]">
+                  {tr.privacyLinkLabel} →
+                </Link>
+              </div>
+
+              {/* 소속사 미리보기 카드 */}
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                {AGENCIES.map((a) => (
+                  <div
+                    key={a}
+                    className="rounded-2xl p-4"
+                    style={{ background: AGENCY_COLORS[a].bg, border: `1px solid ${AGENCY_COLORS[a].border}` }}
+                  >
+                    <div className="flex items-center gap-1.5 mb-0.5">
+                      <span className="text-base leading-none">{AGENCY_INFO[a].emoji}</span>
+                      <span className="font-black text-sm" style={{ color: AGENCY_COLORS[a].text }}>{a}</span>
+                    </div>
+                    <div className="text-[#9aa3b2] text-xs">{tr.agencyDesc[a]}</div>
+                    <div className="text-[#9aa3b2] text-xs mt-1">{AGENCY_INFO[a].idol}</div>
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : (
           <>
             {/* 성별 선택 */}
             <div className="flex gap-3">
@@ -241,6 +287,7 @@ export default function IdolClient() {
               </div>
             )}
           </>
+          )
         )}
 
         {/* 로딩 */}

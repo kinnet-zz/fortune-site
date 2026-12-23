@@ -3,6 +3,7 @@ export const runtime = 'edge';
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { VALID_LANGS } from '@/lib/i18n';
+import { IDOL_ANALYSIS_ENABLED } from '@/lib/idolConfig';
 
 type Agency = 'SM' | 'JYP' | 'YG' | 'HYBE';
 
@@ -34,6 +35,15 @@ const SUB_SCORE_KEYS: (keyof SubScore)[] = ['faceShape', 'eyes', 'noseLips', 'vi
 const AGENCIES: Agency[] = ['SM', 'JYP', 'YG', 'HYBE'];
 
 export async function POST(request: NextRequest) {
+  // P0-1 (2026-12-24): 이용자 동의·고지 없이 얼굴 사진이 Google Gemini로 전송되지 않도록
+  // 임시 중지 기간에는 요청 본문을 읽거나 처리하지 않고 즉시 차단한다.
+  if (!IDOL_ANALYSIS_ENABLED) {
+    return NextResponse.json(
+      { error: 'IDOL_SUSPENDED', message: '얼굴 사진 분석 서비스가 일시 중단되었습니다.' },
+      { status: 503, headers: { 'Cache-Control': 'no-store' } },
+    );
+  }
+
   try {
     const body = await request.json();
     const { image, mimeType, lang = 'ko', gender = 'female' } = body as {

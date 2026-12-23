@@ -6,12 +6,12 @@ import { IdolAgencyInfo } from '@/components/InfoSections';
 
 const ogData = {
   ko: {
-    title: '나는 어느 소속사 스타일? | SM · JYP · YG · HYBE 관상 분석',
-    description: '내 얼굴을 AI가 분석해 SM, JYP, YG, HYBE 중 딱 맞는 소속사를 찾아드립니다. 사진 한 장으로 바로 확인!',
+    title: '나는 어느 소속사 스타일? | SM · JYP · YG · HYBE 소속사 스타일 안내',
+    description: 'SM, JYP, YG, HYBE 각 소속사 아이돌의 외모 특성을 소개합니다. (사진 분석 서비스는 개인정보 보호 기준 정비를 위해 일시 중단 중입니다.)',
   },
   en: {
     title: 'Which K-Pop Agency Fits Your Face? | SM · JYP · YG · HYBE',
-    description: 'AI analyzes your face and finds your perfect K-pop agency match — SM, JYP, YG, or HYBE. Upload a photo and find out!',
+    description: 'Learn the visual traits of SM, JYP, YG, and HYBE idols. (Photo analysis is temporarily paused while we update our privacy safeguards.)',
   },
 };
 
