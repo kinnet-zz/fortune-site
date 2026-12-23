@@ -108,6 +108,8 @@ describe('P0-3 content de-duplication', () => {
       const values = SIGNS.map((slug) => DAILY_PRACTICE_GUIDANCE_KO[slug][field]);
       expect(new Set(values).size, `ko practice ${field} reused`).toBe(SIGNS.length);
     }
+    const introOverlap = pairwiseOverlap(SIGNS.map((slug) => sentences(DAILY_PRACTICE_GUIDANCE_KO[slug].intro)));
+    expect(introOverlap.shared, 'shared sentences inside practice intros').toBe(0);
   });
 
   it('keeps the twelve animal deep readings free of shared template sentences', () => {
@@ -146,5 +148,6 @@ describe('P0-3 content de-duplication', () => {
       expect(note).toMatch(/의학적|진단/);
       expect(note).toMatch(/의료 전문가|전문가/);
     }
+    expect(pairwiseOverlap(health.map((note) => sentences(note))).shared, 'shared sentences across health notes').toBe(0);
   });
 });
