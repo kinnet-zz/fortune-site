@@ -131,6 +131,10 @@ export const GUIDE_RELATED: Record<string, RelatedLink[]> = {
 
 // ---------------------------------------------------------------------------
 // Sign pages -> the sign's own pages first
+//
+// The anchor text carries the sign/animal name on purpose: P0-3 measured
+// sentence overlap between the twelve pages of each group, and identical
+// link labels across all twelve would read as shared template copy there.
 // ---------------------------------------------------------------------------
 
 export function zodiacRelated(slug: string, name: Record<Lang, string>): RelatedLink[] {
@@ -153,9 +157,24 @@ export function zodiacRelated(slug: string, name: Record<Lang, string>): Related
         zh: `${name.zh}适合的职业`,
       },
     },
-    guideLink('zodiac-compatibility'),
-    tools.chinese(),
-    tools.cardDraw(),
+    {
+      href: '/guide/zodiac-compatibility',
+      label: {
+        ko: `${name.ko} 궁합 가이드`,
+        en: `${name.en} compatibility guide`,
+        ja: `${name.ja}の相性ガイド`,
+        zh: `${name.zh}配对指南`,
+      },
+    },
+    {
+      href: '/blog/zodiac-sign-dates',
+      label: {
+        ko: `${name.ko} 날짜와 경계일`,
+        en: `${name.en} dates and cusps`,
+        ja: `${name.ja}の日付とカスプ`,
+        zh: `${name.zh}日期与交界日`,
+      },
+    },
   ];
 }
 
@@ -164,16 +183,39 @@ export function animalRelated(slug: string, name: Record<Lang, string>): Related
     {
       href: '/blog/chinese-zodiac-compatibility',
       label: {
-        ko: `${name.ko} 궁합 보기`,
+        ko: `${name.ko}띠 궁합 보기`,
         en: `${name.en} compatibility`,
-        ja: `${name.ja}の相性`,
-        zh: `${name.zh}配对`,
+        ja: `${name.ja}年の相性`,
+        zh: `${name.zh}年配对`,
       },
     },
-    blogLink('my-chinese-zodiac-sign'),
-    blogLink('lunar-calendar-rule'),
-    tools.zodiac(),
-    tools.home(),
+    {
+      href: '/blog/my-chinese-zodiac-sign',
+      label: {
+        ko: `${name.ko}띠 해와 설날·입춘 기준`,
+        en: `${name.en} years and the Lunar New Year boundary`,
+        ja: `${name.ja}年と旧正月・立春の境界`,
+        zh: `${name.zh}年与春节、立春的分界`,
+      },
+    },
+    {
+      href: '/blog/lunar-calendar-rule',
+      label: {
+        ko: `${name.ko}띠 해와 음력 윤달`,
+        en: `${name.en} years and leap months`,
+        ja: `${name.ja}年と閏月`,
+        zh: `${name.zh}年与闰月`,
+      },
+    },
+    {
+      href: '/chinese-zodiac',
+      label: {
+        ko: `${name.ko}띠를 포함한 12지 전체 보기`,
+        en: `All twelve animal signs, including ${name.en}`,
+        ja: `${name.ja}年を含む十二支一覧`,
+        zh: `包含${name.zh}年的十二生肖一览`,
+      },
+    },
   ];
 }
 

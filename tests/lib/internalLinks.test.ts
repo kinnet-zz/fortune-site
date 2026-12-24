@@ -30,7 +30,7 @@ import { contentSlugs } from '@/lib/blog-content';
 import { GUIDES } from '@/lib/guide-data';
 import { DAILY_ZODIACS } from '@/lib/dailyHoroscope';
 import { INFO_COPY } from '@/lib/info-copy';
-import { VALID_LANGS } from '@/lib/i18n';
+import { VALID_LANGS, t, type Lang } from '@/lib/i18n';
 import { LeaderboardInfo, ZodiacMemoryInfo, TarotInfo, PastLifeInfo, NumerologyInfo, IdolAgencyInfo } from '@/components/InfoSections';
 import ContactPage from '../../app/contact/page';
 import TermsPage from '../../app/terms/page';
@@ -86,6 +86,28 @@ describe('P0-4 contextual internal links', () => {
     }
     for (const slug of ANIMALS) {
       assertResolvable(animalRelated(slug, { ko: '띠', en: 'Sign', ja: '干支', zh: '生肖' }), `animal ${slug}`, `/chinese-zodiac/${slug}`);
+    }
+  });
+
+  it('keeps sign and animal link labels distinct across each group (P0-3 dedup)', () => {
+    const namesAt = (getter: (lang: Lang) => string[], index: number): Record<Lang, string> => ({
+      ko: getter('ko')[index],
+      en: getter('en')[index],
+      ja: getter('ja')[index],
+      zh: getter('zh')[index],
+    });
+    for (const lang of VALID_LANGS) {
+      const signPages = SIGNS.map((slug, index) =>
+        zodiacRelated(slug, namesAt((l) => t(l).zodiacSigns, index)).map((link) => link.label[lang]),
+      );
+      const animalPages = ANIMALS.map((slug, index) =>
+        animalRelated(slug, namesAt((l) => t(l).chineseZodiacAnimals, index)).map((link) => link.label[lang]),
+      );
+      for (const labels of [signPages, animalPages]) {
+        const counts = new Map<string, number>();
+        for (const page of labels) for (const label of Array.from(new Set(page))) counts.set(label, (counts.get(label) ?? 0) + 1);
+        expect(Array.from(counts.values()).every((count) => count === 1), `${lang} repeated link label in a sign group`).toBe(true);
+      }
     }
   });
 
