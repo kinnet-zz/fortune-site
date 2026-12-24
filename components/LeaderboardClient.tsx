@@ -107,7 +107,7 @@ export default function LeaderboardClient() {
             <p className="text-[#f2f0ea]/30 text-sm mt-1">{t.emptyDesc}</p>
             <Link
               href="/number-game"
-              className="inline-block mt-4 px-6 py-2.5 rounded-xl font-bold text-[#f2f0ea] text-sm"
+              className="inline-block mt-4 px-6 py-2.5 rounded-xl font-bold text-[#101620] text-sm"
               style={{ background: 'linear-gradient(135deg, #f4f8fd, #c9d8ea)' }}
             >
               {t.startGame}
@@ -152,7 +152,7 @@ export default function LeaderboardClient() {
         {!loading && entries.length > 0 && (
           <Link
             href="/number-game"
-            className="block mt-6 w-full py-3 rounded-xl font-bold text-[#f2f0ea] text-center transition-all active:scale-95"
+            className="block mt-6 w-full py-3 rounded-xl font-bold text-[#101620] text-center transition-all active:scale-95"
             style={{ background: 'linear-gradient(135deg, #f4f8fd, #c9d8ea)' }}
           >
             {t.challenge}

@@ -6,12 +6,12 @@ import { IdolAgencyInfo } from '@/components/InfoSections';
 
 const ogData = {
   ko: {
-    title: '나는 어느 소속사 스타일? | SM · JYP · YG · HYBE 소속사 스타일 안내',
-    description: 'SM, JYP, YG, HYBE 각 소속사 아이돌의 외모 특성을 소개합니다. (사진 분석 서비스는 개인정보 보호 기준 정비를 위해 일시 중단 중입니다.)',
+    title: 'K-Pop 소속사 테스트 일시 중단 안내 | StarFate',
+    description: '얼굴 사진 분석 서비스는 개인정보 보호 기준 정비를 위해 2026년 12월 24일부터 일시 중단 중이며, 현재 사진을 수집하지 않습니다.',
   },
   en: {
-    title: 'Which K-Pop Agency Fits Your Face? | SM · JYP · YG · HYBE',
-    description: 'Learn the visual traits of SM, JYP, YG, and HYBE idols. (Photo analysis is temporarily paused while we update our privacy safeguards.)',
+    title: 'K-Pop Agency Test Temporarily Paused | StarFate',
+    description: 'Face photo analysis has been temporarily paused since December 24, 2026 while we update our privacy safeguards. We are not currently collecting photos.',
   },
 };
 
@@ -30,6 +30,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    robots: { index: false, follow: true },
     openGraph: {
       title,
       description,

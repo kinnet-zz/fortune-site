@@ -44,10 +44,11 @@ const ANIMALS = ['rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake', 'horse', 'go
 const SIGNS = DAILY_ZODIACS.map((zodiac) => zodiac.slug);
 
 // Every URL a reader can legitimately reach: the sitemap pages plus the
-// noindexed leaderboard that stays live.
+// noindexed leaderboard and suspended idol notice that stay live.
 const KNOWN_PATHS = new Set([
   ...sitemap().map((entry) => new URL(entry.url).pathname),
   '/number-game/leaderboard',
+  '/idol', // P0-5: noindex excludes search indexing, not live internal-link access.
 ]);
 
 function assertResolvable(links: RelatedLink[], where: string, selfPath?: string) {

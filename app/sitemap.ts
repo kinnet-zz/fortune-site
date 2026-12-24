@@ -74,7 +74,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // P0-4: /number-game/leaderboard is a live ranking list with no standalone
     // search value; it is served with noindex and kept out of the sitemap.
     { url: `${baseUrl}/zodiac-memory`, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${baseUrl}/idol`, changeFrequency: 'monthly', priority: 0.6 },
+    // P0-5: /idol is temporarily suspended and noindexed; keep the URL live,
+    // but exclude it from the sitemap while photo analysis is paused.
     { url: `${baseUrl}/about`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/contact`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${baseUrl}/privacy`, changeFrequency: 'monthly', priority: 0.3 },
