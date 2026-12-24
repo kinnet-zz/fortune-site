@@ -8,6 +8,8 @@ import { siteCopy } from '@/lib/site-copy';
 import type { ChineseZodiacEntry } from '@/lib/chinese-zodiac-data';
 import { getChineseZodiacDeep } from '@/lib/chinese-zodiac-deep';
 import { EditorialMeta } from '@/components/EditorialMeta';
+import RelatedLinks from '@/components/RelatedLinks';
+import { animalRelated } from '@/lib/internal-links';
 import type { Lang } from '@/lib/i18n';
 
 export interface ChineseAnimalKo {
@@ -73,6 +75,12 @@ export default function ChineseZodiacDetailView({
   const displayName = `${tr.chineseZodiacAnimals[index]}${unit}`;
   const element = isKo ? data.element : ELEMENT_NAMES[data.element]?.[lang as Exclude<Lang, 'ko'>] ?? data.element;
   const deep = isKo ? getChineseZodiacDeep(data.slug, new Date(referenceDate)) : undefined;
+  const animalName = otherAnimals.find((a) => a.slug === data.slug)?.name ?? {
+    ko: data.name,
+    en: data.name,
+    ja: data.name,
+    zh: data.name,
+  };
   const faqStructuredData = deep
     ? {
         '@context': 'https://schema.org',
@@ -259,6 +267,9 @@ export default function ChineseZodiacDetailView({
             {tr.chineseZodiacCTA} →
           </Link>
         </div>
+
+        {/* 이 띠와 이어지는 페이지 (P0-4 문맥 내부링크) */}
+        <RelatedLinks links={animalRelated(data.slug, animalName)} />
 
         {/* 다른 띠 보기 */}
         <nav className="mt-10">

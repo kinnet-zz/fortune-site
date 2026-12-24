@@ -2,6 +2,7 @@ export const runtime = 'edge';
 
 import type { Metadata } from 'next';
 import ZodiacMemoryClient from '@/components/ZodiacMemoryClient';
+import { ZodiacMemoryInfo } from '@/components/InfoSections';
 
 export const metadata: Metadata = {
   title: '별자리 기억 게임 🌟 | StarFate',
@@ -18,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function ZodiacMemoryPage() {
-  return <ZodiacMemoryClient />;
+  return (
+    <div style={{ background: '#101620', minHeight: '100vh' }}>
+      <ZodiacMemoryClient />
+      <ZodiacMemoryInfo />
+    </div>
+  );
 }

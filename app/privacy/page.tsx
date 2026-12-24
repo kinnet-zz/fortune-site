@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { useLang } from '@/lib/useLang';
+import RelatedLinks from '@/components/RelatedLinks';
+import { AUX_RELATED } from '@/lib/internal-links';
 
 type PrivacyLink = { prefix: string; label: string; href: string; suffix?: string };
 
@@ -29,7 +31,7 @@ const content: Record<'ko' | 'en' | 'zh' | 'ja', PrivacyContent> = {
   ko: {
     back: '← 홈으로',
     title: '개인정보처리방침',
-    lastUpdated: '최종 수정일: 2026년 12월 24일',
+    lastUpdated: '최종 수정일: 2026년 12월 25일',
     sections: [
       {
         title: '1. 개인정보 수집 항목 및 목적',
@@ -141,7 +143,7 @@ const content: Record<'ko' | 'en' | 'zh' | 'ja', PrivacyContent> = {
   en: {
     back: '← Back to Home',
     title: 'Privacy Policy',
-    lastUpdated: 'Last updated: December 24, 2026',
+    lastUpdated: 'Last updated: December 25, 2026',
     sections: [
       {
         title: '1. Personal Information Collected and Purpose',
@@ -253,7 +255,7 @@ const content: Record<'ko' | 'en' | 'zh' | 'ja', PrivacyContent> = {
   zh: {
     back: '← 返回首页',
     title: '隐私政策',
-    lastUpdated: '最后更新：2026年12月24日',
+    lastUpdated: '最后更新：2026年12月25日',
     sections: [
       {
         title: '1. 收集的个人信息及目的',
@@ -361,7 +363,7 @@ const content: Record<'ko' | 'en' | 'zh' | 'ja', PrivacyContent> = {
   ja: {
     back: '← ホームへ',
     title: 'プライバシーポリシー',
-    lastUpdated: '最終更新日：2026年12月24日',
+    lastUpdated: '最終更新日：2026年12月25日',
     sections: [
       {
         title: '1. 収集する個人情報と目的',
@@ -470,7 +472,7 @@ const content: Record<'ko' | 'en' | 'zh' | 'ja', PrivacyContent> = {
   },
 };
 
-const siteName = { ko: '오늘의 운세', en: 'Fortune Teller', zh: '今日运势', ja: '今日の運勢' };
+const siteName = { ko: 'StarFate', en: 'StarFate', zh: 'StarFate', ja: 'StarFate' };
 
 export default function PrivacyPage() {
   const { lang } = useLang();
@@ -540,6 +542,8 @@ export default function PrivacyPage() {
             </section>
           ))}
         </div>
+
+        <RelatedLinks links={AUX_RELATED.privacy} />
       </div>
     </div>
   );

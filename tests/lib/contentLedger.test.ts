@@ -55,9 +55,11 @@ describe('sitemap lastmod honesty', () => {
   const entries = sitemap();
   const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
 
-  it('keeps the 85 canonical URLs', () => {
-    expect(entries).toHaveLength(85);
-    expect(new Set(entries.map((e) => e.url)).size).toBe(85);
+  it('keeps the 84 canonical URLs (85 minus the noindexed leaderboard)', () => {
+    expect(entries).toHaveLength(84);
+    expect(new Set(entries.map((e) => e.url)).size).toBe(84);
+    // P0-4: the live leaderboard is served with noindex and kept out of the sitemap.
+    expect(entries.map((e) => e.url)).not.toContain('https://starfate.day/number-game/leaderboard');
   });
 
   it('emits the ledger update date for every blog article', () => {

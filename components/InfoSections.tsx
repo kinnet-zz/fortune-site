@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useLang } from '@/lib/useLang';
 import { infoCopy } from '@/lib/info-copy';
 import { TAROT_CARDS } from '@/lib/tarot-data';
+import RelatedLinks from '@/components/RelatedLinks';
+import { TOOL_RELATED } from '@/lib/internal-links';
 
 const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
 
@@ -56,6 +58,8 @@ export function TarotInfo() {
           ))}
         </div>
       </div>
+
+      <RelatedLinks links={TOOL_RELATED.cardDraw} />
     </div>
   );
 }
@@ -102,6 +106,8 @@ export function PastLifeInfo() {
           ))}
         </div>
       </div>
+
+      <RelatedLinks links={TOOL_RELATED.pastLife} />
     </div>
   );
 }
@@ -146,6 +152,8 @@ export function NumerologyInfo() {
           {copy.common.ctaButton} →
         </Link>
       </div>
+
+      <RelatedLinks links={TOOL_RELATED.numberGame} />
     </div>
   );
 }
@@ -201,6 +209,105 @@ export function IdolAgencyInfo() {
           {copy.common.ctaButton} →
         </Link>
       </div>
+
+      <RelatedLinks links={TOOL_RELATED.idol} />
+    </div>
+  );
+}
+
+export function LeaderboardInfo() {
+  const { lang } = useLang();
+  const copy = infoCopy(lang).leaderboard;
+
+  return (
+    <div className="max-w-2xl mx-auto px-6 pb-20 space-y-6">
+      <div className="rounded-2xl p-6" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.05)' }}>
+        <h2 className="text-[#f2f0ea] font-bold text-base mb-3">{copy.title}</h2>
+        {copy.paragraphs.map((paragraph, index) => (
+          <p
+            key={index}
+            className={`text-[#bdc5d1] text-sm leading-relaxed ${index < copy.paragraphs.length - 1 ? 'mb-3' : ''} text-keep-all`}
+          >
+            {paragraph}
+          </p>
+        ))}
+      </div>
+
+      <div className="rounded-2xl p-6" style={{ background: 'rgba(206,220,238,0.07)', border: '1px solid rgba(206,220,238,0.15)' }}>
+        <h2 className="text-[#f2f0ea] font-bold text-base mb-3">{copy.howTitle}</h2>
+        <ul className="space-y-2 text-sm text-[#9aa3b2]">
+          {copy.how.map((item) => (
+            <li key={item} className="flex gap-2">
+              <span className="text-[#8fa2bb] flex-shrink-0">▸</span>
+              <span className="text-keep-all">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="rounded-2xl p-5 text-center" style={{ background: 'rgba(0,0,0,0.02)', border: '1px solid rgba(0,0,0,0.05)' }}>
+        <p className="text-[#9aa3b2] text-xs mb-3 text-keep-all">{copy.note}</p>
+        <Link
+          href="/number-game"
+          className="inline-block px-6 py-3 rounded-full font-bold text-[#101620] text-sm"
+          style={{ background: 'linear-gradient(135deg, #e6ecf5 0%, #f4f8fd 100%)' }}
+        >
+          {copy.cta} →
+        </Link>
+      </div>
+
+      <RelatedLinks links={TOOL_RELATED.numberGame} />
+    </div>
+  );
+}
+
+export function ZodiacMemoryInfo() {
+  const { lang } = useLang();
+  const copy = infoCopy(lang).zodiacMemory;
+
+  return (
+    <div className="w-full max-w-2xl mx-auto px-6 pb-20 space-y-6">
+      <div className="rounded-2xl p-6" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.05)' }}>
+        <h2 className="text-[#f2f0ea] font-bold text-base mb-3">{copy.title}</h2>
+        {copy.paragraphs.map((paragraph, index) => (
+          <p
+            key={index}
+            className={`text-[#bdc5d1] text-sm leading-relaxed ${index < copy.paragraphs.length - 1 ? 'mb-3' : ''} text-keep-all`}
+          >
+            {paragraph}
+          </p>
+        ))}
+      </div>
+
+      <div className="rounded-2xl p-6" style={{ background: 'rgba(206,220,238,0.07)', border: '1px solid rgba(206,220,238,0.15)' }}>
+        <h2 className="text-[#f2f0ea] font-bold text-base mb-4">{copy.levelsTitle}</h2>
+        <div className="space-y-2 text-sm text-[#bdc5d1]">
+          {copy.levels.map((item) => (
+            <div key={item} className="rounded-xl px-4 py-2.5" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.05)' }}>
+              {item}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-2xl p-6" style={{ background: 'rgba(0,0,0,0.03)', border: '1px solid rgba(0,0,0,0.05)' }}>
+        <h2 className="text-[#f2f0ea] font-bold text-base mb-3">{copy.scoreTitle}</h2>
+        <p className="text-[#9aa3b2] text-sm leading-relaxed text-keep-all">{copy.scoreParagraph}</p>
+      </div>
+
+      <div className="rounded-2xl p-6" style={{ background: 'rgba(206,220,238,0.07)', border: '1px solid rgba(206,220,238,0.15)' }}>
+        <h2 className="text-[#f2f0ea] font-bold text-base mb-3">{copy.tipsTitle}</h2>
+        <ul className="space-y-2 text-sm text-[#9aa3b2]">
+          {copy.tips.map((tip) => (
+            <li key={tip} className="flex gap-2">
+              <span className="text-[#8fa2bb] flex-shrink-0">▸</span>
+              <span className="text-keep-all">{tip}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <RelatedLinks links={TOOL_RELATED.zodiacMemory} />
     </div>
   );
 }

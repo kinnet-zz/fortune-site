@@ -34,6 +34,24 @@ export interface InfoCopy {
     artistsLabel: string;
     agencies: { emoji: string; name: string; founded: string; style: string; color: string; desc: string; artists: string }[];
   };
+  leaderboard: {
+    title: string;
+    paragraphs: string[];
+    howTitle: string;
+    how: string[];
+    note: string;
+    cta: string;
+  };
+  zodiacMemory: {
+    title: string;
+    paragraphs: string[];
+    levelsTitle: string;
+    levels: string[];
+    scoreTitle: string;
+    scoreParagraph: string;
+    tipsTitle: string;
+    tips: string[];
+  };
 }
 
 const NUMBERS = [
@@ -154,6 +172,46 @@ export const INFO_COPY: Record<Lang, InfoCopy> = {
         },
       ],
     },
+    leaderboard: {
+      title: '🏆 순위는 어떻게 정해지나요?',
+      paragraphs: [
+        '숫자 순서 게임(1부터 차례대로 누르기)의 TOP 100 기록을 모아 보여 주는 페이지입니다. 게임에서 Lv.1을 통과하면 닉네임을 남겨 순위에 등록할 수 있습니다.',
+        '순위는 도달한 레벨이 높은 순서로 정하고, 같은 레벨이면 레벨당 평균 클리어 시간이 짧은 기록이 위에 올라갑니다. 목록에는 닉네임, 도달 레벨, 레벨당 평균 시간, 기록 날짜가 표시됩니다.',
+      ],
+      howTitle: '기록 등록 규칙',
+      how: [
+        '닉네임은 최대 10자까지 입력할 수 있고, 같은 닉네임으로 다시 등록하면 이전 기록을 대신합니다.',
+        '상위 100개 기록만 보관하며, 100위 밖으로 밀린 기록은 목록에서 사라집니다.',
+        '기록은 서비스 저장소(Cloudflare KV)에 보관되며, 이 페이지에서 누구나 볼 수 있습니다.',
+      ],
+      note: '기록이 아직 없다면 첫 번째 도전자가 되어 보세요. 게임은 숫자 순서 게임 페이지에서 바로 시작할 수 있습니다.',
+      cta: '숫자 순서 게임 도전하기',
+    },
+    zodiacMemory: {
+      title: '🌟 별자리 기억 게임이란?',
+      paragraphs: [
+        '같은 별자리 카드 두 장을 짝지어 모두 찾아내는 기억력 게임입니다. 카드를 섞어 놓은 뒤 잠깐 동안 모든 카드를 보여 주고, 그 시간 동안 외운 위치를 떠올려 짝을 맞힙니다.',
+        '카드에 쓰인 별자리는 서양 12별자리(양자리부터 물고기자리까지)이며, 레벨이 오를수록 짝이 늘고 미리보기 시간과 제한 시간이 짧아집니다.',
+      ],
+      levelsTitle: '레벨별 구성',
+      levels: [
+        'Lv.1 — 3쌍 · 미리보기 2.5초 · 시간 제한 없음',
+        'Lv.2 — 4쌍 · 미리보기 2.5초 · 시간 제한 없음',
+        'Lv.3 — 6쌍 · 미리보기 2초 · 시간 제한 없음',
+        'Lv.4 — 8쌍 · 미리보기 2초 · 제한 90초',
+        'Lv.5 — 10쌍 · 미리보기 1.5초 · 제한 90초',
+        'Lv.6 — 12쌍 · 미리보기 1.5초 · 제한 90초',
+        'Lv.7 — 12쌍 · 미리보기 1초 · 제한 60초',
+      ],
+      scoreTitle: '점수와 최고 기록',
+      scoreParagraph: '점수는 클리어까지 걸린 시간(초)에 실수 1번당 5초를 더해 계산하며, 낮을수록 좋은 기록입니다. 레벨별 최고 점수는 이용자 브라우저에만 저장되고 서버로 전송되지 않습니다.',
+      tipsTitle: '기억력을 높이는 팁',
+      tips: [
+        '별자리 순서(양자리 → 물고기자리)를 먼저 알고 있으면 카드 위치를 그 순서대로 묶어 기억하기 쉬워집니다.',
+        '미리보기 동안 왼쪽 위부터 차례로 카드 위치를 짚어 보면, 카드가 다시 뒤집힌 뒤에도 떠올리기 쉬워집니다.',
+        '실수 한 번에 5초가 더해지므로, 확신이 없을 때는 짝을 추측하기보다 이미 본 카드의 위치를 먼저 확인하는 편이 점수에 유리합니다.',
+      ],
+    },
   },
 
   en: {
@@ -237,6 +295,46 @@ export const INFO_COPY: Record<Lang, InfoCopy> = {
           desc: 'Growing from BTS\'s global success, HYBE holds labels including Big Hit, Source Music, Pledis, KOZ and ADOR. Through BTS, TXT, SEVENTEEN, NewJeans and LE SSERAFIM it raised K-pop\'s global standing, with a content strategy that joins music, art and world-building.',
           artists: 'BTS, TXT, SEVENTEEN, NewJeans, LE SSERAFIM, &TEAM, ILLIT',
         },
+      ],
+    },
+    leaderboard: {
+      title: '🏆 How is the ranking decided?',
+      paragraphs: [
+        'This page lists the TOP 100 records of the number order game (tap the numbers from 1 upward). Clear Lv.1 in the game and you can leave a nickname to join the ranking.',
+        'Records are ranked by the highest level reached; ties at the same level go to the shorter average time per level. Each entry shows the nickname, level reached, average seconds per level, and the date of the record.',
+      ],
+      howTitle: 'Entry rules',
+      how: [
+        'Nicknames can be up to 10 characters. Submitting with a nickname you already used replaces the earlier record.',
+        'Only the top 100 records are kept; a record pushed below 100th place drops off the list.',
+        'Records are kept in the service storage (Cloudflare KV) and are visible to anyone on this page.',
+      ],
+      note: 'If the list is still empty, be the first challenger. The game starts right on the number order game page.',
+      cta: 'Play the number order game',
+    },
+    zodiacMemory: {
+      title: '🌟 What is the zodiac memory game?',
+      paragraphs: [
+        'A memory game where you turn over cards and match every pair of the same zodiac sign. The deck is shuffled, shown face up for a moment, and then you recall the positions to find the pairs.',
+        'The cards show the twelve Western zodiac signs, from Aries to Pisces. Each level adds more pairs and shortens the preview and time limit.',
+      ],
+      levelsTitle: 'Level guide',
+      levels: [
+        'Lv.1 — 3 pairs · 2.5s preview · no time limit',
+        'Lv.2 — 4 pairs · 2.5s preview · no time limit',
+        'Lv.3 — 6 pairs · 2s preview · no time limit',
+        'Lv.4 — 8 pairs · 2s preview · 90s limit',
+        'Lv.5 — 10 pairs · 1.5s preview · 90s limit',
+        'Lv.6 — 12 pairs · 1.5s preview · 90s limit',
+        'Lv.7 — 12 pairs · 1s preview · 60s limit',
+      ],
+      scoreTitle: 'Score and best record',
+      scoreParagraph: 'The score is the time taken to clear the level in seconds plus 5 seconds for each mistake, so lower is better. Your best score per level stays in your browser only and is never sent to the server.',
+      tipsTitle: 'Tips for better recall',
+      tips: [
+        'Knowing the order of the zodiac (Aries → Pisces) makes the positions easier to hold in mind, because you can group the cards in that order.',
+        'During the preview, say each card position from the top-left corner in order; recalling that sequence is easier once the cards turn back over.',
+        'Each mistake adds 5 seconds, so when you are unsure, check a card you have already seen before guessing a pair.',
       ],
     },
   },
@@ -324,6 +422,46 @@ export const INFO_COPY: Record<Lang, InfoCopy> = {
         },
       ],
     },
+    leaderboard: {
+      title: '🏆 排名是如何决定的？',
+      paragraphs: [
+        '本页显示数字顺序游戏（从1开始按顺序点击）的TOP 100记录。在游戏中通过Lv.1后，可以留下昵称登上排行榜。',
+        '排名按到达的等级从高到低排列；等级相同时，每级平均通关时间更短的记录排在前面。列表显示昵称、到达等级、每级平均时间和记录日期。',
+      ],
+      howTitle: '记录登记规则',
+      how: [
+        '昵称最多10个字符。使用同一昵称重新登记时，会替换之前的记录。',
+        '只保留前100条记录；被挤出100名之外的记录会从列表中消失。',
+        '记录保存在服务存储（Cloudflare KV）中，任何人都可以在此页面查看。',
+      ],
+      note: '如果还没有记录，欢迎成为第一位挑战者。游戏可在数字顺序游戏页面直接开始。',
+      cta: '挑战数字顺序游戏',
+    },
+    zodiacMemory: {
+      title: '🌟 什么是星座记忆游戏？',
+      paragraphs: [
+        '这是一款翻牌配对、找出所有相同星座卡片的记忆游戏。卡片洗牌后会短暂展示全部正面，随后根据记住的位置找出配对。',
+        '卡片上的星座是西方十二星座（从白羊座到双鱼座）。等级越高，配对数越多，预览时间和限时越短。',
+      ],
+      levelsTitle: '各等级设置',
+      levels: [
+        'Lv.1 — 3对 · 预览2.5秒 · 无时间限制',
+        'Lv.2 — 4对 · 预览2.5秒 · 无时间限制',
+        'Lv.3 — 6对 · 预览2秒 · 无时间限制',
+        'Lv.4 — 8对 · 预览2秒 · 限时90秒',
+        'Lv.5 — 10对 · 预览1.5秒 · 限时90秒',
+        'Lv.6 — 12对 · 预览1.5秒 · 限时90秒',
+        'Lv.7 — 12对 · 预览1秒 · 限时60秒',
+      ],
+      scoreTitle: '分数与最佳记录',
+      scoreParagraph: '分数按通关所用时间（秒）加上每次失误5秒计算，越低越好。各等级的最佳分数只保存在你的浏览器中，不会发送到服务器。',
+      tipsTitle: '提高记忆的小技巧',
+      tips: [
+        '熟悉星座顺序（白羊座→双鱼座）后，可以按顺序把卡片位置分组来记，更容易回想。',
+        '预览时从左上角开始依次念出卡片位置，翻回背面后也更容易想起。',
+        '每次失误加5秒，所以没把握时与其猜一对，不如先确认已经看过的卡片位置，对分数更有利。',
+      ],
+    },
   },
 
   ja: {
@@ -407,6 +545,46 @@ export const INFO_COPY: Record<Lang, InfoCopy> = {
           desc: 'BTSの世界的成功を基に成長したHYBEは、Big Hit、Source Music、Pledis、KOZ、ADORなどのレーベルを持ちます。BTS、TXT、SEVENTEEN、NewJeans、LE SSERAFIMを通じてK-POPの世界的地位を高め、音楽・芸術・世界観を結びつけたコンテンツ戦略を展開しています。',
           artists: 'BTS、TXT、SEVENTEEN、NewJeans、LE SSERAFIM、&TEAM、ILLIT',
         },
+      ],
+    },
+    leaderboard: {
+      title: '🏆 ランキングはどう決まる？',
+      paragraphs: [
+        '数字順ゲーム（1から順番にタップするゲーム）のTOP 100記録を表示するページです。ゲームでLv.1をクリアすると、ニックネームを残してランキングに登録できます。',
+        '順位は到達したレベルの高い順で決まり、同じレベルならレベルあたりの平均クリア時間が短い記録が上になります。一覧にはニックネーム、到達レベル、レベルあたりの平均時間、記録日が表示されます。',
+      ],
+      howTitle: '登録のルール',
+      how: [
+        'ニックネームは10文字まで。同じニックネームで登録し直すと、以前の記録と入れ替わります。',
+        '上位100件の記録のみ保存され、100位より下に押し出された記録は一覧から消えます。',
+        '記録はサービスの保存先（Cloudflare KV）に保管され、このページで誰でも見ることができます。',
+      ],
+      note: 'まだ記録がない場合は、最初の挑戦者になってみてください。ゲームは数字順ゲームのページからすぐに始められます。',
+      cta: '数字順ゲームに挑戦する',
+    },
+    zodiacMemory: {
+      title: '🌟 星座記憶ゲームとは？',
+      paragraphs: [
+        '同じ星座のカード2枚を組み合わせて、すべて見つける記憶力ゲームです。シャッフルしたカードを少しの間だけ表向きに見せ、その間に覚えた位置を思い出してペアを作ります。',
+        'カードの星座は西洋の12星座（牡羊座から魚座まで）です。レベルが上がるほどペアが増え、プレビュー時間と制限時間が短くなります。',
+      ],
+      levelsTitle: 'レベル構成',
+      levels: [
+        'Lv.1 — 3ペア・プレビュー2.5秒・制限時間なし',
+        'Lv.2 — 4ペア・プレビュー2.5秒・制限時間なし',
+        'Lv.3 — 6ペア・プレビュー2秒・制限時間なし',
+        'Lv.4 — 8ペア・プレビュー2秒・制限90秒',
+        'Lv.5 — 10ペア・プレビュー1.5秒・制限90秒',
+        'Lv.6 — 12ペア・プレビュー1.5秒・制限90秒',
+        'Lv.7 — 12ペア・プレビュー1秒・制限60秒',
+      ],
+      scoreTitle: 'スコアとベスト記録',
+      scoreParagraph: 'スコアはクリアまでの時間（秒）に、ミス1回につき5秒を加えて計算し、低いほど良い記録です。レベルごとのベストスコアは利用者のブラウザにだけ保存され、サーバーには送信されません。',
+      tipsTitle: '記憶しやすくするヒント',
+      tips: [
+        '星座の順番（牡羊座→魚座）を知っていると、カードの位置をその順にまとめて覚えやすくなります。',
+        'プレビュー中は左上から順番に位置を声に出して確認すると、カードが裏返ったあとでも思い出しやすくなります。',
+        'ミス1回で5秒加算されるため、自信がないときは無理にペアを選ばず、すでに見たカードの位置を確かめるほうが得点に有利です。',
       ],
     },
   },

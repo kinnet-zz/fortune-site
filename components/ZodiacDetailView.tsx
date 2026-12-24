@@ -12,6 +12,8 @@ import type { ZodiacEntry } from '@/lib/zodiac-data';
 import type { Lang } from '@/lib/i18n';
 import { ZODIAC_DEEP } from '@/lib/zodiac-deep';
 import type { DailyZodiacSlug } from '@/lib/dailyHoroscope';
+import RelatedLinks from '@/components/RelatedLinks';
+import { zodiacRelated } from '@/lib/internal-links';
 
 export interface ZodiacDetailKo {
   slug: string;
@@ -90,6 +92,12 @@ export default function ZodiacDetailView({
   const compatible = isKo ? data.compatible : entry.compatible;
   const lucky = isKo ? data.lucky : entry.lucky;
   const deep = isKo ? ZODIAC_DEEP[data.slug as DailyZodiacSlug] : null;
+  const signName = otherSigns.find((s) => s.slug === data.slug)?.name ?? {
+    ko: data.name,
+    en: data.english,
+    ja: data.name,
+    zh: data.name,
+  };
 
   return (
     <div className="relative min-h-screen">
@@ -290,6 +298,9 @@ export default function ZodiacDetailView({
             {tr.zodiacCTA} <span aria-hidden="true">→</span>
           </Link>
         </div>
+
+        {/* 이 별자리와 이어지는 페이지 (P0-4 문맥 내부링크) */}
+        <RelatedLinks links={zodiacRelated(data.slug, signName)} />
 
         {/* 다른 별자리 링크 */}
         <nav className="mt-12">

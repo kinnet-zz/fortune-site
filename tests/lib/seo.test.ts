@@ -54,7 +54,9 @@ describe('SEO canonical URL rules', () => {
 
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls.every((url) => url === CANONICAL_ORIGIN || url.startsWith(`${CANONICAL_ORIGIN}/`))).toBe(true);
-    expect(urls).toContain(`${CANONICAL_ORIGIN}/number-game/leaderboard`);
+    // P0-4: the leaderboard is a live list with no standalone search value, so it
+    // is noindexed and left out of the sitemap while the URL stays reachable.
+    expect(urls).not.toContain(`${CANONICAL_ORIGIN}/number-game/leaderboard`);
     expect(urls).toContain(`${CANONICAL_ORIGIN}/blog/daily-horoscope-habit`);
   });
 
@@ -78,6 +80,7 @@ describe('SEO canonical URL rules', () => {
     expect(layout).toContain("metadataBase: new URL('https://starfate.day')");
     expect(layout).toMatch(/alternates:\s*\{\s*canonical:\s*'\.\/'/);
     expect(leaderboard).toContain("canonical: '/number-game/leaderboard'");
+    expect(leaderboard).toMatch(/robots:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/);
 
     for (const file of files) {
       expect(readFileSync(file, 'utf8')).not.toContain('https://www.starfate.day');

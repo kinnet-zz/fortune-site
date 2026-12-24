@@ -10,6 +10,8 @@ import { useLang } from '@/lib/useLang';
 import AdUnit from '@/components/AdUnit';
 import GuideDiagram from '@/components/GuideDiagram';
 import { EditorialMeta } from '@/components/EditorialMeta';
+import RelatedLinks from '@/components/RelatedLinks';
+import { GUIDE_RELATED } from '@/lib/internal-links';
 import { GUIDE_REFERENCES } from '@/lib/editorial';
 
 const bgStyle = {
@@ -109,6 +111,8 @@ export default function GuidePage({ params }: { params: Promise<{ slug: string }
             ))}
           </div>
         </section>
+
+        <RelatedLinks links={GUIDE_RELATED[slug] ?? []} />
       </div>
     </div>
   );

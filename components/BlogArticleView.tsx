@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { EditorialMeta } from '@/components/EditorialMeta';
+import RelatedLinks from '@/components/RelatedLinks';
+import { ARTICLE_RELATED } from '@/lib/internal-links';
 import type { ReactNode } from 'react';
 import type { BlogArticle } from '@/lib/blog-articles';
 import { formatArticleDate } from '@/lib/blog-articles';
@@ -172,6 +174,10 @@ export default function BlogArticleView({ article, content, related = [] }: Blog
   const body: ArticleBody = content[lang] ?? content.ko;
   const pageUrl = `https://starfate.day/blog/${article.slug}`;
   const inLanguage = lang === 'ko' ? 'ko-KR' : lang === 'ja' ? 'ja-JP' : 'en-US';
+  // P0-4: link the article to the matching tool, guide or sign hub, skipping
+  // anything already shown in the two related-article cards above it.
+  const relatedHrefs = new Set(related.map((item) => `/blog/${item.slug}`));
+  const contextLinks = (ARTICLE_RELATED[article.slug] ?? []).filter((link) => !relatedHrefs.has(link.href));
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -259,6 +265,8 @@ export default function BlogArticleView({ article, content, related = [] }: Blog
             </div>
           </nav>
         )}
+
+        <RelatedLinks links={contextLinks} />
       </article>
     </div>
   );

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useLang } from '@/lib/useLang';
 import { t } from '@/lib/i18n';
 import { siteCopy } from '@/lib/site-copy';
+import RelatedLinks from '@/components/RelatedLinks';
+import { AUX_RELATED } from '@/lib/internal-links';
 
 const bgStyle = {
   background: 'linear-gradient(160deg, #0a0d14 0%, #07090e 100%)',
@@ -222,7 +224,7 @@ export default function AboutContent() {
               </div>
               <div className="flex gap-4">
                 <dt className="text-[#9aa3b2] w-24 flex-shrink-0">{tr.opLabels.started}</dt>
-                <dd className="text-[#f2f0ea]/72">2025</dd>
+                <dd className="text-[#f2f0ea]/72">2026</dd>
               </div>
               <div className="flex gap-4">
                 <dt className="text-[#9aa3b2] w-24 flex-shrink-0">{tr.opLabels.tech}</dt>
@@ -231,6 +233,8 @@ export default function AboutContent() {
             </dl>
           </div>
         </section>
+
+        <RelatedLinks links={AUX_RELATED.about} />
       </article>
     </div>
   );
